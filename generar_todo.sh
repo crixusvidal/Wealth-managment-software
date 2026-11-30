@@ -63,4 +63,8 @@ python3 informe_final/typst/armar.py         # PDF final: cuerpo en Typst (gráf
 (cd "$ROOT" && python3 contexto_llm/generar.py)             # cifras clave vigentes para el LLM (reemplaza lo anterior)
 
 # Meta (ruta independiente): solo si ya existe el libro de datos de Meta
-if [ -f "$ROOT/meta/modelos/Meta_Datos_Graficos.xlsx" ]; then (cd "$ROOT/meta/graficos" && python3 generar_meta.py ../modelos/Meta_Datos_Graficos.xlsx); fi
+# Meta: figuras del borrador (tipo fijado por figura) y Word del informe con el formato de la pauta del curso
+if [ -f "$ROOT/meta/modelos/Meta_Datos_Graficos.xlsx" ]; then
+  (cd "$ROOT/meta/graficos" && python3 figuras_borrador.py)
+  (cd "$ROOT/meta/informe" && python3 armar_borrador.py)
+fi

@@ -32,3 +32,8 @@ python3 generar_meta.py ../modelos/Meta_Datos_Graficos.xlsx figuras --solo 01,04
 
 ## Estado
 La ruta se probó con un libro sintético (datos inventados, no incluido). Falta el libro real de Meta.
+
+## Borrador del informe (v1)
+- `graficos/figuras_borrador.py`: lee las hojas `Fig_*`/`Res_*` del libro real y dibuja 17 figuras en español (`informe/figuras/`), con la plantilla elegida a mano por figura.
+- `informe/armar_borrador.py`: Word con el formato de la pauta del curso (Times 12, interlineado 1,5, márgenes 2,5 cm, 10 + 5 páginas, portada con rúbrica). Lo pendiente queda resaltado en amarillo.
+- Entradas: `modelos/Meta_Datos_Graficos.xlsx` y `modelos/Meta_Conjeturas_y_Supuestos.docx`.

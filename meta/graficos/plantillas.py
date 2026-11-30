@@ -48,8 +48,10 @@ def barras(categorias, series, lang="en", destacar=None, horizontal=False, forma
         ax.set_xticks(pos, categorias); ax.set_ylim(min(0, min(allv) * 1.2), max(allv) * 1.15)
     ax.tick_params(labelsize=4.4)
     if n > 1:
-        for k, nombre in enumerate(series):
-            fig.text(0.12 + k * 0.28, 0.965, "■ " + nombre, fontsize=4.4, color=serie(k)[0], va="center", fontweight="bold")
+        x = 0.12
+        for k, nombre in enumerate(series):                 # leyenda: cada entrada a continuación de la anterior
+            fig.text(x, 0.965, "■ " + nombre, fontsize=4.4, color=serie(k)[0], va="center", fontweight="bold")
+            x += 0.07 + len(nombre) * 0.036 / ancho
     if unidad:
         ax.set_ylabel(unidad, fontsize=4.2, color=TINTA_SECUNDARIA)
     return fig
