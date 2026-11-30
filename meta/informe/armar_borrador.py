@@ -6,7 +6,11 @@ universidad, título, asignatura, semestre, estudiantes, profesor, ayudante, fec
 Cifras: Meta_Datos_Graficos.xlsx (hojas Fig_*, Res_*, Precio_Objetivo) y Meta_Conjeturas_y_Supuestos.docx.
 Lo pendiente va en amarillo entre [[...]]; **texto** sale en negrita.
 
-Uso: python3 armar_borrador.py [salida.docx]   (antes: python3 ../graficos/figuras_borrador.py)
+Dos formatos con el mismo contenido:
+  python3 armar_borrador.py           → formato de la pauta (Times 12, 1,5)          Meta_Informe_Borrador_v1.docx
+  python3 armar_borrador.py --cfa     → formato CFA: texto 60% a la izquierda y
+                                        gráficos 40% a la derecha, junto a su cita   Meta_Informe_CFA_v2.docx
+(antes: python3 ../graficos/figuras_borrador.py)
 """
 import re
 import sys
@@ -22,13 +26,59 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 
 AQUI = Path(__file__).resolve().parent
 FIGS = AQUI / "figuras"
-SALIDA = AQUI / "Meta_Informe_Borrador_v1.docx"
+CFA = "--cfa" in sys.argv
+SALIDA = AQUI / ("Meta_Informe_CFA_v2.docx" if CFA else "Meta_Informe_Borrador_v1.docx")
+IZQ, DER = Cm(11.3), Cm(7.29)          # CFA: columna de texto (~60%) y de gráficos (~40%) sobre 18,59 cm útiles
+ANCHO_FIG_CFA = Inches(2.75)
 AZUL = RGBColor(0x00, 0x64, 0xE0)
 FUENTE = "Fuente: Bloomberg (extracción al 20-11-2026); elaboración propia. USD nominales."
 
 doc = Document()
 nfig = [0]
 ntab = [0]
+ACT = {"izq": None, "der": None, "anexo": False, "usados": set()}
+
+
+# ------------------------------------------------------------------ bloques CFA (tabla de 2 celdas: texto | gráficos)
+def nuevo_bloque():
+    t = doc.add_table(rows=1, cols=2)
+    sin_bordes(t)
+    t.autofit = False
+    for g, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), (IZQ, DER)):
+        g.set(qn("w:w"), str(int(w.twips)))
+    lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); t._tbl.tblPr.append(lay)
+    izq, der = t.rows[0].cells
+    izq.width, der.width = IZQ, DER
+    for c, (l, r) in ((izq, (0, 230)), (der, (115, 0))):
+        mar = OxmlElement("w:tcMar")
+        for lado, v in (("left", l), ("right", r), ("top", 0), ("bottom", 0)):
+            e = OxmlElement(f"w:{lado}"); e.set(qn("w:w"), str(v)); e.set(qn("w:type"), "dxa"); mar.append(e)
+        c._tc.get_or_add_tcPr().append(mar)
+    ACT["izq"], ACT["der"] = izq, der
+
+
+def cerrar():
+    ACT["izq"] = ACT["der"] = None
+
+
+def cont():
+    """Dónde va el texto: el documento (pauta) o la celda izquierda del bloque actual (CFA)."""
+    if not CFA or ACT["anexo"]:
+        return doc
+    if ACT["izq"] is None:
+        nuevo_bloque()
+    return ACT["izq"]
+
+
+def nuevo_par(c, style=None):
+    """Párrafo nuevo en el contenedor; en una celda reutiliza su primer párrafo vacío."""
+    if c is not doc and id(c._tc) not in ACT["usados"]:
+        ACT["usados"].add(id(c._tc))
+        p = c.paragraphs[0]
+        if style:
+            p.style = doc.styles[style]
+        return p
+    return c.add_paragraph(style=style) if style else c.add_paragraph()
 
 
 # ------------------------------------------------------------------ formato base
@@ -36,16 +86,16 @@ def base():
     s = doc.sections[0]
     s.page_width, s.page_height = Cm(21.59), Cm(27.94)          # carta
     for m in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
-        setattr(s, m, Cm(2.5))
+        setattr(s, m, Cm(1.5 if CFA else 2.5))
     st = doc.styles["Normal"]
     st.font.name = "Times New Roman"
     st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
-    st.font.size = Pt(12)
+    st.font.size = Pt(10 if CFA else 12)
     pf = st.paragraph_format
-    pf.line_spacing = 1.5
+    pf.line_spacing = 1.15 if CFA else 1.5
     pf.space_after = Pt(2)
     pf.space_before = Pt(0)
-    for n, tam in (("Heading 1", 14), ("Heading 2", 12)):
+    for n, tam in (("Heading 1", 12.5 if CFA else 14), ("Heading 2", 10.5 if CFA else 12)):
         h = doc.styles[n]
         h.font.name = "Times New Roman"
         h.element.rPr.rFonts.set(qn("w:ascii"), "Times New Roman")
@@ -80,7 +130,7 @@ def runs(p, texto, tam=None, color=None):
 
 
 def par(texto, just=True, **kw):
-    p = runs(doc.add_paragraph(), texto, **kw)
+    p = runs(nuevo_par(cont()), texto, **kw)
     if just:
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     return p
@@ -88,14 +138,14 @@ def par(texto, just=True, **kw):
 
 def vinetas(items):
     for t in items:
-        p = runs(doc.add_paragraph(style="List Bullet"), t)
+        p = runs(nuevo_par(cont(), "List Bullet"), t)
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p.paragraph_format.space_after = Pt(1)
 
 
 def captura(texto):
     """Recuadro de la evidencia que exige la pauta (captura de la fuente original)."""
-    p = doc.add_paragraph()
+    p = nuevo_par(cont())
     p.paragraph_format.line_spacing = 1.0
     r = p.add_run(f"[CAPTURA PENDIENTE: {texto}]")
     r.font.size = Pt(9); r.italic = True; r.font.highlight_color = WD_COLOR_INDEX.YELLOW
@@ -123,7 +173,7 @@ def celda_fondo(c, color):
 
 
 def leyenda(contenedor, texto, tam=10, negrita=True, antes=0):
-    p = contenedor.add_paragraph() if contenedor is not doc else doc.add_paragraph()
+    p = nuevo_par(contenedor)
     p.paragraph_format.line_spacing = 1.0
     p.paragraph_format.space_before = Pt(antes)
     p.paragraph_format.space_after = Pt(2)
@@ -136,7 +186,22 @@ def leyenda(contenedor, texto, tam=10, negrita=True, antes=0):
 
 
 def figuras(*pares):
-    """Una o dos figuras lado a lado: pares = (archivo, título). Numera en orden de aparición."""
+    """Una o dos figuras lado a lado: pares = (archivo, título). Numera en orden de aparición.
+    En CFA (cuerpo) se apilan en la columna derecha del bloque actual, junto al texto que las cita."""
+    if CFA and not ACT["anexo"]:
+        cont()
+        der = ACT["der"]
+        for archivo, titulo in pares:
+            nfig[0] += 1
+            p = nuevo_par(der); p.paragraph_format.line_spacing = 1.0
+            p.paragraph_format.space_before = Pt(0 if len(der.paragraphs) == 1 else 6)
+            p.paragraph_format.keep_with_next = True
+            runs(p, f"**Figura {nfig[0]}: {titulo}**", tam=8.5, color=AZUL)
+            q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0; q.paragraph_format.keep_with_next = True
+            q.add_run().add_picture(str(FIGS / f"{archivo}.png"), width=ANCHO_FIG_CFA)
+            q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0
+            runs(q, FUENTE, tam=7)
+        return nfig[0]
     ancho = Inches(3.0) if len(pares) == 2 else Inches(3.4)
     t = doc.add_table(rows=1, cols=len(pares))
     sin_bordes(t)
@@ -156,6 +221,8 @@ def figuras(*pares):
 
 
 def tabla(titulo, enc, filas, anchos=None, tam=9, nota=FUENTE, resaltar=()):
+    cerrar()
+    tam = min(tam, 8) if CFA else tam
     ntab[0] += 1
     leyenda(doc, f"Tabla {ntab[0]}: {titulo}", tam=9.5, antes=4)
     t = doc.add_table(rows=1 + len(filas), cols=len(enc))
@@ -181,6 +248,10 @@ def tabla(titulo, enc, filas, anchos=None, tam=9, nota=FUENTE, resaltar=()):
                     r.bold = True
             if anchos:
                 c.width = Cm(anchos[j])
+    for fila in t.rows[:-1]:                     # la tabla no se parte entre páginas
+        for celda in fila.cells:
+            for q in celda.paragraphs:
+                q.paragraph_format.keep_with_next = True
     if anchos:                                   # anchos fijos (LibreOffice ignora el ancho de celda sin la grilla)
         t.autofit = False
         for g, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), anchos):
@@ -192,14 +263,21 @@ def tabla(titulo, enc, filas, anchos=None, tam=9, nota=FUENTE, resaltar=()):
 
 
 def h1(t):
-    doc.add_heading(t, level=1)
+    cerrar()
+    h = doc.add_heading(t, level=1)
+    if CFA:                                      # filete azul bajo el título de sección, a todo el ancho
+        pPr = h._p.get_or_add_pPr(); bd = OxmlElement("w:pBdr"); b = OxmlElement("w:bottom")
+        for k, v in (("val", "single"), ("sz", "8"), ("space", "1"), ("color", "0082FB")):
+            b.set(qn(f"w:{k}"), v)
+        bd.append(b); pPr.append(bd)
 
 
 def h2(t):
-    doc.add_heading(t, level=2)
+    nuevo_par(cont(), "Heading 2").add_run(t)
 
 
 def salto():
+    cerrar()
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 
@@ -217,7 +295,7 @@ def pie_pagina():
     s.different_first_page_header_footer = True
     h = s.header.paragraphs[0]
     h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    rr = h.add_run("Meta Platforms, Inc. (META US) · Análisis fundamental · BORRADOR v1")
+    rr = h.add_run("Meta Platforms, Inc. (META US) · Análisis fundamental · " + ("BORRADOR v2 (formato CFA)" if CFA else "BORRADOR v1"))
     rr.font.size = Pt(9); rr.font.color.rgb = RGBColor(0x5F, 0x5F, 0x5F)
 
 
@@ -262,8 +340,49 @@ def portada():
 
 
 # ------------------------------------------------------------------ cuerpo
+def banner():
+    """Banda CFA de la primera página: emisor, recomendación, precio objetivo y precio."""
+    t = doc.add_table(rows=1, cols=1); sin_bordes(t)
+    c = t.cell(0, 0); celda_fondo(c, "0064E0")
+    p = c.paragraphs[0]; p.paragraph_format.line_spacing = 1.0; p.paragraph_format.space_before = Pt(3)
+    r = p.add_run("Meta Platforms, Inc. (META US)  ·  Internet: publicidad digital  ·  NASDAQ"); r.bold = True
+    r.font.size = Pt(14); r.font.color.rgb = RGBColor(255, 255, 255)
+    q = c.add_paragraph(); q.paragraph_format.line_spacing = 1.0; q.paragraph_format.space_after = Pt(3)
+    r = q.add_run("Recomendación: MANTENER     Precio objetivo 12 meses: USD 602 (−3,9%)     Precio: USD 626,42 (20-11-2026)")
+    r.bold = True; r.font.size = Pt(10.5); r.font.color.rgb = RGBColor(255, 255, 255)
+
+
+def datos_clave():
+    """Tabla de datos de mercado en la columna derecha de la primera página (CFA)."""
+    der = ACT["der"]
+    p = nuevo_par(der); p.paragraph_format.line_spacing = 1.0
+    runs(p, "**Datos de mercado**", tam=9, color=AZUL)
+    filas = [("Precio (PX_LAST)", "USD 626,42"), ("Precio objetivo 12m", "USD 602"), ("Alza / caída", "−3,9%"),
+             ("Recomendación", "MANTENER"), ("Valor DCF hoy / 12m", "USD 473 / 521"),
+             ("Objetivo de consenso", "USD 843 (+34,5%)"), ("Compra / mantener / venta", "73 / 6 / 1"),
+             ("Rango 52 semanas", "USD 525 – 778"), ("Capitalización", "USD 1,63 billones"),
+             ("Acciones (todas las clases)", "2.596 MM"), ("Beta ajustada 5 años", "1,27"), ("WACC / Ke", "10,4% / 10,6%"),
+             ("Rating S&P / Moody's", "AA- / Aa3"), ("Próximos resultados", "28-01-2027")]
+    t = der.add_table(rows=len(filas), cols=2)
+    for i, (a, b) in enumerate(filas):
+        for j, v in enumerate((a, b)):
+            c = t.cell(i, j); c.width = Cm(4.2 if j == 0 else 2.9)
+            q = c.paragraphs[0]; q.paragraph_format.line_spacing = 1.0; q.paragraph_format.space_after = Pt(0)
+            runs(q, f"**{v}**" if i == 3 and j == 1 else v, tam=8)
+            if j == 1:
+                q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            if i % 2 == 0:
+                celda_fondo(c, "E6F2FF")
+    q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0
+    runs(q, FUENTE + " Prima de riesgo provisional (4,5%).", tam=7)
+
+
 def resumen():
+    if CFA:
+        banner()
     h1("1. Resumen de inversión")
+    if CFA:
+        cont(); datos_clave()
     par("**Recomendamos MANTENER Meta Platforms (META US) con un precio objetivo a 12 meses de USD 602, 3,9% bajo el precio "
         "de mercado de USD 626,42** (último precio del libro de Bloomberg; tasas e historiales al 20-11-2026 "
         "[[confirmar fecha y hora del precio en la captura]]). El precio objetivo combina en partes iguales nuestro DCF llevado "
@@ -477,6 +596,7 @@ def riesgos():
     h1("6. Riesgos de inversión")
     par("Cuantificamos cada riesgo como un cambio en el DCF de hoy (USD 473 por acción) y su efecto en el precio objetivo, "
         "de a uno y sin sumarlos (Tabla 5; matriz de probabilidad e impacto en Anexo, Figura 17). Las probabilidades son juicio del equipo [[por validar]].")
+    captura("10-K 2025, Item 1A (factores de riesgo) e Item 3 (procesos legales)")
     tabla("Riesgos priorizados: transmisión, impacto y mitigación",
           ["Riesgo", "Cómo se transmite", "Prob.", "Efecto DCF / P. obj.", "Mitigación y exposición remanente"],
           [["R1 El capex no rinde sobre el WACC", "Mayor depreciación sin ingresos: margen −5,8 pp", "Media", "−167 / USD 510 (Vender)",
@@ -493,18 +613,17 @@ def riesgos():
             "[[provisiones en 10-K; cifra de USD 30.000 MM ilustrativa]]"]],
           anchos=(3.6, 3.9, 1.3, 2.7, 4.5), tam=8.5)
     par("**El riesgo principal (R1)** es que el capex de 2027-2030 rinda solo su costo de capital: el resultado operacional "
-        "tendría que crecer a USD 183.160 millones en 2030 para sostener el retorno incremental de 14,5% que implica el "
-        "consenso, con una holgura de apenas 4 puntos sobre el WACC. En ese escenario el precio objetivo baja a USD 510 "
-        "(−18,7%) y la recomendación pasaría a Vender. **Riesgos en contra de nuestra tesis** (al alza): que se confirme la "
+        "debe llegar a USD 183.160 millones en 2030 para sostener el retorno incremental de 14,5% del consenso, solo 4 "
+        "puntos sobre el WACC. Si no, el precio objetivo baja a USD 510 (−18,7%): Vender. **Riesgos en contra de nuestra tesis** (al alza): que se confirme la "
         "lectura del consenso sobre la remuneración en acciones (+USD 288 en el DCF, precio objetivo USD 761, Comprar), que el "
         "múltiplo vuelva a su mediana de cinco años (+USD 97 frente al precio), que el capex se recorte 20% sin perder "
         "crecimiento (+USD 83) o que la pérdida de Reality Labs se reduzca a la mitad (+USD 33).")
-    captura("10-K 2025, Item 1A (factores de riesgo) e Item 3 (procesos legales)")
 
 
 # ------------------------------------------------------------------ anexos
 def anexos():
     salto()
+    ACT["anexo"] = True
     h1("Anexos")
     figuras(("F15", "P/E bajo la mediana de pares, EV/EBITDA sobre ella (x, forward)"),
             ("F18", "Nuestro flujo libre está bajo el del consenso (USD miles de MM)"))
@@ -557,4 +676,4 @@ def main(salida=SALIDA):
 
 
 if __name__ == "__main__":
-    main(*(sys.argv[1:2]))
+    main(*[a for a in sys.argv[1:2] if not a.startswith("--")])

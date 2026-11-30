@@ -13,7 +13,8 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 - [ ] Renta variable: 5,1% del ingreso (1S26) frente a 5,7% (UDM); el texto rotula cada cifra con su período; unificar cuando el equipo defina cuál usar.
 
 ## Meta Platforms (ruta `meta/`)
-Borrador v1 en `meta/informe/` (pauta Análisis de Inversiones II, entrega 04-12-2026). Lo pendiente está en amarillo dentro del Word.
+Vigente: `meta/informe/Meta_Informe_CFA_v2` (formato CFA: texto 60% / gráficos 40%, Times 10); penúltima: `Meta_Informe_Borrador_v1` (formato de la pauta, Times 12 e interlineado 1,5). Entrega 04-12-2026.
+- [ ] Definir con el profesor si se acepta el formato CFA (la pauta pide Times 12 e interlineado 1,5). Lo pendiente está en amarillo dentro del Word.
 - [ ] Prima de riesgo de mercado con fuente externa fechada (bloquea DCF, precio objetivo y recomendación; hoy 4,5% provisional).
 - [ ] Precio de mercado: el libro usa PX_LAST USD 626,42, pero el cierre a la fecha de referencia es USD 560,84 (E_Mercado). Definir cuál es el precio del análisis.
 - [ ] Aprobar decisiones D01-D11 (en especial D04: Mantener con ponderación 50/50; solo DCF daría Vender).
