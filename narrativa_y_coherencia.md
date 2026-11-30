@@ -156,7 +156,7 @@ secciones/
     documento/texto_resumen.js  Abstract y Resumen de inversión (ES/EN) calculados desde cifras.json
     typst/                    informe.typ (diseño del PDF A4: 10 páginas de cuerpo + 10 de anexos), exportar.js (textos → JSON), armar.py (PDF final)
     typst/datos/              cuerpo_<lang>.json exportado para Typst
-meta/                         ruta INDEPENDIENTE para el informe de Meta Platforms (no usa secciones/): README.md, modelos/ (Meta_Datos_Graficos.xlsx, libro de entrada), graficos/ (estilo_meta.py con paleta #0082fb/#0064e0 + negro + blanco, plantillas.py, generar_meta.py genérico, figuras_borrador.py para el informe), informe/ (armar_borrador.py, figuras/, Meta_Informe_Borrador_v1 formato pauta y Meta_Informe_CFA_v2 formato CFA 60/40, .docx/.pdf)
+meta/                         ruta INDEPENDIENTE para el informe de Meta Platforms (no usa secciones/): README.md, modelos/ (META_Bloomberg_RC_VF.xlsx libro original de Bloomberg, Meta_Datos_Graficos.xlsx, Meta_Conjeturas_y_Supuestos.docx), graficos/ (estilo_meta.py con paleta #0082fb/#0064e0 + negro + blanco, plantillas.py, generar_meta.py genérico, figuras_borrador.py para el informe), informe/ (armar_borrador.py, figuras/, Meta_Informe_Borrador_v1 formato pauta y Meta_Informe_CFA_v2 formato CFA 60/40, .docx/.pdf)
 ```
 
 **Entregables finales:** `informe_consolidado/vigente/Mallplaza_Informe_CFA_{ES,EN}.pdf` (para entregar; cuerpo en Typst + anexos) y `.docx` (para editar). `secciones/informe_final/` es la carpeta de trabajo que los arma.

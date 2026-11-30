@@ -36,6 +36,12 @@ FUENTE = "Fuente: Bloomberg (extracción al 20-11-2026); elaboración propia. US
 doc = Document()
 nfig = [0]
 ntab = [0]
+# Tablas: todas van en Anexos, numeradas en el orden de su primera cita en el texto ({T:clave} en el texto).
+ORDEN_TABLAS = ["decisiones", "conjeturas", "resultados", "flujo", "balance", "solvencia", "proyeccion", "wacc",
+                "dcf_inverso", "sensibilidad", "riesgos"]
+TNUM = {k: i + 1 for i, k in enumerate(ORDEN_TABLAS)}
+PEND = {}
+LIBRO_BBG = AQUI.parent / "modelos" / "META_Bloomberg_RC_VF.xlsx"
 ACT = {"izq": None, "der": None, "anexo": False, "usados": set()}
 
 
@@ -112,7 +118,8 @@ def base():
 
 
 def runs(p, texto, tam=None, color=None):
-    """Agrega texto con **negrita** y [[pendiente]] (resaltado amarillo)."""
+    """Agrega texto con **negrita** y [[pendiente]] (resaltado amarillo); {T:clave} → número de la tabla en Anexos."""
+    texto = re.sub(r"\{T:(\w+)\}", lambda m: str(TNUM[m.group(1)]), texto)
     for parte in re.split(r"(\*\*.+?\*\*|\[\[.+?\]\])", texto):
         if not parte:
             continue
@@ -262,6 +269,11 @@ def tabla(titulo, enc, filas, anchos=None, tam=9, nota=FUENTE, resaltar=()):
     return ntab[0]
 
 
+def diferir(clave, *a, **k):
+    """Guarda una tabla para emitirla en Anexos (en el orden de ORDEN_TABLAS)."""
+    PEND[clave] = (a, k)
+
+
 def h1(t):
     cerrar()
     h = doc.add_heading(t, level=1)
@@ -273,6 +285,7 @@ def h1(t):
 
 
 def h2(t):
+    cerrar()                                     # CFA: cada subsección abre su bloque, así sus figuras quedan al lado
     nuevo_par(cont(), "Heading 2").add_run(t)
 
 
@@ -401,8 +414,9 @@ def resumen():
         "11% de las ventas) y que el capex de USD 219 mil millones esperado para 2027 rendirá sin presionar el margen.")
     par("Declaramos una tensión: la tesis nace del DCF, que por sí solo indicaría VENDER (USD 521 a 12 meses, −16,8%). "
         "La recomendación Mantener depende de ponderar 50% el múltiplo de pares y de las bandas de ±15%, ambas decisiones "
-        "del equipo (Figura 2 y sección 5).")
-    par("**Qué acercaría la acción al precio objetivo** (cada uno es una conjetura contrastable, no un hecho):")
+        "del equipo pendientes de aprobación (Figura 2; Anexo, Tabla {T:decisiones}).")
+    par("**Qué acercaría la acción al precio objetivo** (cada uno es una conjetura contrastable, no un hecho; "
+        "Anexo, Tabla {T:conjeturas}):")
     vinetas(["Resultados del 4T26 (28-01-2027) con guía de capex 2027 bajo el consenso: un recorte de 20% sin perder "
              "crecimiento subiría el precio objetivo a USD 648.",
              "Normalización del gasto G&A, que en el 3T26 superó en USD 11.253 millones su mediana reciente: si es recurrente, "
@@ -427,7 +441,7 @@ def negocio():
     par("En los últimos doce meses (LTM, 4T25-3T26) Meta ingresó USD 241.606 millones, 27,5% más que el periodo previo. "
         "**La publicidad aporta 97,5%** y creció 27,5%; otros ingresos de FoA (mensajería de negocios, pagos) pesan 1,6% y "
         "RL solo 0,9%, con una caída de 4% (Figura 3). Por rentabilidad, FoA generó USD 98.177 millones de resultado "
-        "operacional LTM y RL perdió USD 18.797 millones, equivalentes a 19% de lo que gana FoA (Anexo, Figura 15).")
+        "operacional LTM y RL perdió USD 18.797 millones, equivalentes a 19% de lo que gana FoA (Anexo, Figura 13).")
     figuras(("F02", "La publicidad genera 97,5% de los ingresos LTM (USD miles de MM)"),
             ("F13", "EE. UU. y Canadá aportan 44% de los ingresos y crecen 32% (USD miles de MM)"))
     captura("Bloomberg FA, ingresos por segmento y por región (o nota de segmentos del 10-Q 3T26)")
@@ -481,7 +495,7 @@ def financiero():
     h2("4.1 Ingresos, márgenes y utilidad")
     par("Los ingresos pasaron de USD 70.697 millones en 2019 a USD 241.606 millones en el LTM, 3,4 veces. El margen "
         "operacional cayó a 24,8% en 2022 (caída de la publicidad y fuerte gasto en RL), se recuperó hasta 42,2% en 2024 y "
-        "41,4% en 2025, y bajó a 32,9% en el LTM (Figura 7). La caída se concentra en los dos últimos trimestres: el margen "
+        "41,4% en 2025, y bajó a 32,9% en el LTM (Figura 7; estado de resultados en Anexo, Tabla {T:resultados}). La caída se concentra en los dos últimos trimestres: el margen "
         "del 3T26 fue 20,1%, frente a 40,1% un año antes (Figura 8).")
     figuras(("F07", "Los ingresos se multiplican por 3,4 desde 2019; el margen LTM cae a 32,9%"),
             ("F03", "El margen cae a 20,1% en el 3T26: el G&A sube a 23% de las ventas (%)"))
@@ -496,7 +510,7 @@ def financiero():
     h2("4.2 Generación de caja")
     par("El flujo operativo LTM fue USD 133.088 millones, pero el capex se triplicó, de USD 37.256 millones en 2024 a "
         "USD 104.438 millones, y el flujo libre bajó a USD 28.650 millones. El consenso proyecta capex de USD 139.369 millones "
-        "en 2026 y USD 218.930 millones en 2027, con flujo libre negativo en ambos años (Figura 9). Además, si la remuneración en "
+        "en 2026 y USD 218.930 millones en 2027, con flujo libre negativo en ambos años (Figura 9; flujo de caja histórico en Anexo, Tabla {T:flujo}). Además, si la remuneración en "
         "acciones se trata como costo, el flujo libre LTM queda en solo USD 1.707 millones (Figura 10). Meta redujo las "
         "recompras de USD 44.648 millones en 2025 a USD 17.040 millones en el LTM y mantiene un dividendo de unos "
         "USD 5.400 millones al año.")
@@ -504,7 +518,7 @@ def financiero():
             ("F16", "Neto de remuneración en acciones, el flujo libre LTM es casi cero (USD miles de MM)"))
     captura("Bloomberg FA, flujo de caja (flujo operativo, capex, SBC y recompras)")
     h2("4.3 Liquidez, endeudamiento y cobertura")
-    tabla("Meta conserva holgura financiera, pero la cobertura de intereses cae de 105 a 29 veces",
+    diferir("solvencia", "Meta conserva holgura financiera, pero la cobertura de intereses cae de 105 a 29 veces",
           ["USD millones", "2023", "2024", "2025", "3T26 / LTM"],
           [["Caja e inversiones de corto plazo", "65.403", "77.815", "81.592", "82.449"],
            ["Deuda total (con arrendamientos)", "37.924", "49.769", "85.081", "112.095"],
@@ -512,7 +526,7 @@ def financiero():
            ["Deuda neta sin arrend. operativos", "−46.328", "−48.280", "−21.664", "−1.527"],
            ["Deuda / EBITDA (x)", "0,6", "0,6", "0,8", "1,1"],
            ["Cobertura de intereses (x)", "104,8", "97,0", "71,5", "28,6"]], anchos=(6.2, 2.2, 2.2, 2.2, 2.6))
-    par("Al 3T26 la caja cubre 33 veces la deuda de corto plazo y, sin arrendamientos operativos, Meta está prácticamente "
+    par("Al 3T26 (Anexo, Tablas {T:balance} y {T:solvencia}) la caja cubre 33 veces la deuda de corto plazo y, sin arrendamientos operativos, Meta está prácticamente "
         "en caja neta (deuda neta de −USD 1.527 millones). Su clasificación es AA- (S&P) y Aa3 (Moody's). La deuda creció "
         "para financiar el capex: la deuda total subió de USD 49.769 millones en 2024 a USD 112.095 millones. [[Faltan los "
         "activos y pasivos corrientes (razón corriente) y el calendario de vencimientos: 10-Q 3T26 y Bloomberg DDIS.]]")
@@ -520,10 +534,10 @@ def financiero():
     h2("4.4 Proyecciones")
     par("Para 2027-2030 usamos el consenso de ventas, resultado operacional y capex; para 2031-2035, una convergencia propia: "
         "el crecimiento converge al perpetuo, el capex baja a 22% de las ventas y la depreciación sube a 17%. La variación de "
-        "capital de trabajo se supone cero y la remuneración en acciones se trata como costo de caja (Tabla 2). El flujo "
+        "capital de trabajo se supone cero y la remuneración en acciones se trata como costo de caja (Anexo, Tabla {T:proyeccion}). El flujo "
         "libre a la firma es negativo en 2027 y 2028 y positivo desde 2029; con el mismo resultado operacional y capex, "
         "nuestro flujo queda unos USD 22.000 a 34.000 millones por año bajo el del consenso (Anexo, Figura 14).")
-    tabla("Proyección base: el flujo libre recién es positivo desde 2029 (USD miles de millones)",
+    diferir("proyeccion", "Proyección base: el flujo libre recién es positivo desde 2029 (USD miles de millones)",
           ["", "2027E", "2028E", "2029E", "2030E", "2031E", "2032E", "2033E", "2034E", "2035E"],
           [["Ventas", "313,6", "375,3", "443,9", "505,8", "565,9", "621,2", "668,9", "706,3", "731,1"],
            ["Crecimiento", "—", "19,7%", "18,3%", "14,0%", "11,9%", "9,8%", "7,7%", "5,6%", "3,5%"],
@@ -541,10 +555,10 @@ def valuacion():
     par("Usamos un **DCF de flujo libre a la firma** en dos etapas (2027-2035 y perpetuidad), porque el valor de Meta depende "
         "de cuánto retorno dejará un ciclo de inversión sin precedentes, algo que un múltiplo sobre la utilidad actual no "
         "captura. Lo contrastamos con **múltiplos comparables** (P/E forward), que reflejan cómo el mercado valora negocios "
-        "similares hoy. Como 86% del valor empresa del DCF está en el valor terminal (Anexo, Figura 16), el precio objetivo "
+        "similares hoy. Como 86% del valor empresa del DCF está en el valor terminal (Anexo, Figura 15), el precio objetivo "
         "pondera ambos métodos 50/50 [[decisión D04 por aprobar]].")
     h2("5.2 Supuestos")
-    tabla("WACC base: 10,4%, con prima de riesgo provisional",
+    diferir("wacc", "WACC base: 10,4%, con prima de riesgo provisional",
           ["Componente", "Valor", "Fuente o criterio"],
           [["Tasa libre de riesgo (UST 10 años)", "4,94%", "Bloomberg, 20-11-2026 (DATO)"],
            ["Beta ajustada 5 años semanal vs S&P 500", "1,27", "Bloomberg; se descartan 1,44 y 1,43 (ESTIMACIÓN)"],
@@ -556,7 +570,7 @@ def valuacion():
            ["Crecimiento perpetuo nominal / RONIC", "3,5% / 15%", "Juicio del equipo; ROIC incremental histórico 15%"]],
           anchos=(6.5, 2.2, 7.3), resaltar=(7,))
     captura("Bloomberg USGG10YR, BETA y WACC; fuente de la prima de riesgo con fecha")
-    par("La beta de cinco años refleja mejor el riesgo de largo plazo que la de dos años, influida por la caída de 2022. "
+    par("El WACC base es 10,4%, con un costo del patrimonio de 10,6% (Anexo, Tabla {T:wacc}). La beta de cinco años refleja mejor el riesgo de largo plazo que la de dos años, influida por la caída de 2022. "
         "El crecimiento perpetuo de 3,5% equivale a un crecimiento nominal de la economía de EE. UU.; el retorno sobre "
         "capital nuevo de 15% (igual al histórico) limita cuánto valor agrega ese crecimiento.")
     h2("5.3 Del valor de la empresa al precio objetivo")
@@ -572,16 +586,19 @@ def valuacion():
         "en acciones: si la sumamos de vuelta, el DCF sube a USD 762, a 10% del objetivo de consenso. Se refutaría si los "
         "informes de analistas muestran que la restan. El DCF inverso indica qué hay que creer para justificar USD 626,42, una "
         "variable a la vez: un capex 2027-2030 37% bajo el consenso, un margen 7,4 puntos mayor, un WACC de 9,1% o un "
-        "crecimiento 31% sobre el consenso (Anexo, Tabla 6). En múltiplos, Meta transa a 17,0x utilidad esperada frente a "
-        "18,3x de la mediana de pares, pero sobre la mediana en EV/EBITDA (11,1x frente a 9,8x) (Anexo, Figura 13).")
+        "crecimiento 31% sobre el consenso (Anexo, Tabla {T:dcf_inverso}). En múltiplos, Meta transa a 17,0x utilidad esperada frente a "
+        "18,3x de la mediana de pares, pero sobre la mediana en EV/EBITDA (11,1x frente a 9,8x) (Anexo, Figura 16).")
     captura("Bloomberg ANR (precio objetivo de consenso y recomendaciones) y RV (comparables)")
     h2("5.5 Sensibilidad")
     figuras(("F06", "Valor DCF de hoy según WACC y crecimiento perpetuo (USD/acción)"),
             ("F11", "La prima de riesgo mueve el valor más que cualquier supuesto operativo (USD/acción)"))
     par("Un punto menos de WACC lleva el DCF a USD 589 y un punto más a USD 388; casi toda la grilla queda bajo el precio "
         "(Figura 11). La variable que más mueve el valor es la prima de riesgo, aún pendiente, seguida de la beta y del "
-        "crecimiento del consenso (Figura 12). Sobre el precio objetivo:")
-    tabla("Sensibilidad del precio objetivo: la recomendación cambia con la prima de riesgo, los pares y la ponderación",
+        "crecimiento del consenso (Figura 12). Sobre el precio objetivo (Anexo, Tabla {T:sensibilidad}): una prima de "
+        "riesgo de 3,5% lo sube a USD 678 y una de 5,5% lo baja a USD 549, ambos aún Mantener; llevan a Vender el escenario "
+        "bajista del DCF (USD 486), el P/E de pares en su percentil 25 (USD 426) o usar solo el DCF (USD 521), y a Comprar "
+        "solo el escenario alcista (USD 721).")
+    diferir("sensibilidad", "Sensibilidad del precio objetivo: la recomendación cambia con la prima de riesgo, los pares y la ponderación",
           ["Cambio (uno a la vez)", "Precio objetivo", "vs precio", "Recomendación"],
           [["Base", "USD 602", "−3,9%", "Mantener"], ["Prima de riesgo 3,5%", "USD 678", "+8,3%", "Mantener"],
            ["Prima de riesgo 5,5%", "USD 549", "−12,4%", "Mantener"], ["Escenario bajista del DCF", "USD 486", "−22,4%", "Vender"],
@@ -595,9 +612,9 @@ def valuacion():
 def riesgos():
     h1("6. Riesgos de inversión")
     par("Cuantificamos cada riesgo como un cambio en el DCF de hoy (USD 473 por acción) y su efecto en el precio objetivo, "
-        "de a uno y sin sumarlos (Tabla 5; matriz de probabilidad e impacto en Anexo, Figura 17). Las probabilidades son juicio del equipo [[por validar]].")
+        "de a uno y sin sumarlos (Anexo, Tabla {T:riesgos}; matriz de probabilidad e impacto en Anexo, Figura 17). Las probabilidades son juicio del equipo [[por validar]].")
     captura("10-K 2025, Item 1A (factores de riesgo) e Item 3 (procesos legales)")
-    tabla("Riesgos priorizados: transmisión, impacto y mitigación",
+    diferir("riesgos", "Riesgos priorizados: transmisión, impacto y mitigación",
           ["Riesgo", "Cómo se transmite", "Prob.", "Efecto DCF / P. obj.", "Mitigación y exposición remanente"],
           [["R1 El capex no rinde sobre el WACC", "Mayor depreciación sin ingresos: margen −5,8 pp", "Media", "−167 / USD 510 (Vender)",
             "Capex parcialmente discrecional; [[guía 2027]]. Persiste: contratos de largo plazo"],
@@ -625,18 +642,109 @@ def anexos():
     salto()
     ACT["anexo"] = True
     h1("Anexos")
-    figuras(("F15", "P/E bajo la mediana de pares, EV/EBITDA sobre ella (x, forward)"),
-            ("F18", "Nuestro flujo libre está bajo el del consenso (USD miles de MM)"))
+    tablas_eeff()
+    h2("A. Tablas")
+    for clave in ORDEN_TABLAS:
+        a, k = PEND[clave]
+        tabla(*a, **k)
+    h2("B. Figuras")
     figuras(("F19", "Reality Labs consume 19% del resultado operacional de FoA (USD miles de MM)"),
-            ("R09", "86% del valor empresa del DCF está en el valor terminal (USD miles de MM)"))
+            ("F18", "Nuestro flujo libre está bajo el del consenso (USD miles de MM)"))
+    figuras(("R09", "86% del valor empresa del DCF está en el valor terminal (USD miles de MM)"),
+            ("F15", "P/E bajo la mediana de pares, EV/EBITDA sobre ella (x, forward)"))
     figuras(("F12", "Los riesgos de retorno del capex y de margen combinan mayor impacto y probabilidad"),)
-    tabla("DCF inverso: qué hay que creer para justificar USD 626,42 (una variable a la vez)",
+
+
+def tablas_eeff():
+    """Estados financieros resumidos leídos del libro original de Bloomberg (EEFF_Anual y EEFF_Trim)."""
+    import openpyxl
+    wb = openpyxl.load_workbook(LIBRO_BBG, data_only=True)
+
+    def hoja(nombre, cols):
+        filas = list(wb[nombre].iter_rows(values_only=True))
+        i0 = next(i for i, r in enumerate(filas) if r[0] == "Concepto")
+        enc = filas[i0]
+        idx = [enc.index(c) for c in cols]
+        return {r[0]: [r[i] for i in idx] for r in filas[i0 + 1:] if r[0]}
+
+    anios = ["FY 2021", "FY 2022", "FY 2023", "FY 2024", "FY 2025"]
+    A = hoja("EEFF_Anual", anios)
+    T = hoja("EEFF_Trim", ["Q3 2026", "LTM"])
+
+    def n(v, d=0):
+        s_ = f"{abs(v):,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        return ("−" if v < 0 else "") + s_
+
+    def pc(v):
+        return n(v * 100, 1) + "%"
+
+    def fila(nombre, clave, ltm="LTM", f=n, signo=1):
+        vals = A[clave] + [T[clave][1 if ltm == "LTM" else 0]]
+        return [nombre] + [f(signo * v) for v in vals]
+
+    enc = ["USD millones"] + [a.replace("FY ", "") for a in anios] + ["LTM 3T26"]
+    ing = A["Ingresos"] + [T["Ingresos"][1]]
+    ro = A["Resultado operacional"] + [T["Resultado operacional"][1]]
+    ua = A["Utilidad antes de impuestos"] + [T["Utilidad antes de impuestos"][1]]
+    imp = A["Impuesto a la renta"] + [T["Impuesto a la renta"][1]]
+    diferir("resultados", "Estado de resultados resumido: los ingresos crecen, pero el margen LTM cae a 32,9%",
+            enc, [fila("Ingresos", "Ingresos"),
+                  ["Crecimiento", "—"] + [pc(ing[i] / ing[i - 1] - 1) for i in range(1, 5)] + ["—"],
+                  fila("Costo de ingresos", "Costo de ingresos"),
+                  fila("Investigación y desarrollo", "Gastos de investigación y desarrollo"),
+                  fila("Ventas y marketing", "Gastos de ventas y marketing"),
+                  fila("Generales y administración", "Gastos generales y de administración (cálculo = SG&A − ventas y marketing)"),
+                  fila("Resultado operacional", "Resultado operacional"),
+                  ["Margen operacional"] + [pc(r / i) for r, i in zip(ro, ing)],
+                  fila("Depreciación y amortización", "Depreciación y amortización"),
+                  fila("EBITDA (Bloomberg)", "EBITDA (Bloomberg)"),
+                  fila("Gasto por intereses", "Gasto por intereses"),
+                  fila("Utilidad antes de impuestos", "Utilidad antes de impuestos"),
+                  ["Tasa efectiva de impuestos"] + [pc(t / u) for t, u in zip(imp, ua)],
+                  fila("Utilidad neta", "Utilidad neta"),
+                  fila("Utilidad por acción diluida (USD)", "EPS diluido", f=lambda v: n(v, 2))],
+            anchos=[5.2] + [1.9] * 6, resaltar=(7,),
+            nota="G&A = SG&A − ventas y marketing (Bloomberg no tiene campo propio). EBITDA de Bloomberg con la remuneración "
+                 "en acciones como gasto. LTM = 4T25-3T26. Fuente: Bloomberg, EEFF_Anual y EEFF_Trim; elaboración propia.")
+    diferir("flujo", "Flujo de caja resumido: el capex triplica en dos años y el flujo libre neto de SBC queda casi en cero",
+            enc, [fila("Flujo operativo", "Flujo operativo"),
+                  fila("Capex", "Capex"),
+                  fila("Flujo libre (CFO + capex)", "Flujo libre (Bloomberg)"),
+                  fila("Remuneración en acciones (SBC)", "Remuneración basada en acciones (SBC)"),
+                  ["Flujo libre neto de SBC"] + [n(f - c) for f, c in zip(A["Flujo libre (Bloomberg)"] + [T["Flujo libre (Bloomberg)"][1]],
+                                                                       A["Remuneración basada en acciones (SBC)"] + [T["Remuneración basada en acciones (SBC)"][1]])],
+                  fila("Recompras de acciones", "Recompras de acciones"),
+                  fila("Dividendos pagados", "Dividendos pagados"),
+                  fila("Impuestos pagados en efectivo", "Impuestos pagados en efectivo")],
+            anchos=[5.2] + [1.9] * 6, resaltar=(3,),
+            nota="Negativo = salida de caja. LTM = 4T25-3T26. Fuente: Bloomberg, EEFF_Anual y EEFF_Trim; elaboración propia.")
+    encb = ["USD millones (saldos)"] + [a.replace("FY ", "") for a in anios] + ["3T26"]
+    filb = lambda nombre, clave: fila(nombre, clave, ltm="3T26")
+    op = lambda i: (A["Arrendamiento operativo — corto plazo"] + [T["Arrendamiento operativo — corto plazo"][0]])[i] + \
+        (A["Arrendamiento operativo — largo plazo"] + [T["Arrendamiento operativo — largo plazo"][0]])[i]
+    deuda = A["Deuda total (Bloomberg)"] + [T["Deuda total (Bloomberg)"][0]]
+    caja = [a + b for a, b in zip(A["Caja y equivalentes"] + [T["Caja y equivalentes"][0]],
+                                 A["Inversiones de corto plazo"] + [T["Inversiones de corto plazo"][0]])]
+    diferir("balance", "Balance resumido: los activos fijos se triplican desde 2022 y la deuda financia parte del capex",
+            encb, [filb("Caja y equivalentes", "Caja y equivalentes"),
+                   filb("Inversiones de corto plazo", "Inversiones de corto plazo"),
+                   filb("Propiedades y equipos (neto)", "Propiedades y equipos (neto)"),
+                   filb("Total activos", "Total activos"),
+                   filb("Deuda total (incluye arrendamientos)", "Deuda total (Bloomberg)"),
+                   ["  de la cual: arrendamientos operativos"] + [n(op(i)) for i in range(6)],
+                   ["Deuda neta sin arrend. operativos"] + [n(deuda[i] - op(i) - caja[i]) for i in range(6)],
+                   filb("Total pasivos", "Total pasivos"),
+                   filb("Patrimonio", "Patrimonio")],
+            anchos=[5.2] + [1.9] * 6, resaltar=(7,),
+            nota="Negativo = caja neta. [[Faltan activos y pasivos corrientes: el libro no los trae.]] Fuente: Bloomberg, "
+                 "EEFF_Anual y EEFF_Trim; elaboración propia.")
+    diferir("dcf_inverso", "DCF inverso: qué hay que creer para justificar USD 626,42 (una variable a la vez)",
           ["Variable", "Base", "Implícito en el precio"],
           [["WACC", "10,36%", "9,10%"], ["Margen operacional 2030", "36,2%", "43,6%"],
            ["Capex 2027-2030 vs consenso", "1,00x", "0,63x"], ["Crecimiento vs consenso", "1,00x", "1,31x"],
            ["Crecimiento perpetuo", "3,5%", "Sin solución entre 0% y 6%"], ["RONIC", "15%", "Sin solución entre 4% y 200%"]],
           anchos=(6.5, 3, 6.5))
-    tabla("Conjeturas contrastables (no son hechos; efectos de a una, no aditivos; DCF base con SBC como costo)",
+    diferir("conjeturas", "Conjeturas contrastables (no son hechos; efectos de a una, no aditivos; DCF base con SBC como costo)",
           ["ID", "Conjetura", "Postura", "Efecto DCF", "Qué la refutaría"],
           [["C01", "El consenso no resta la remuneración en acciones", "En contra", "+288", "DCF con SBC a >15% del objetivo de consenso"],
            ["C03", "El capex 2027-30 rendirá claramente sobre el WACC", "En contra", "+31 / −167", "Res. operacional 2027E < USD 90.000 MM"],
@@ -653,7 +761,7 @@ def anexos():
           anchos=(1.1, 6.3, 1.7, 1.8, 5.1), tam=8,
           nota="Postura respecto de la tesis «a USD 626,42 el precio no ofrece margen de seguridad». *C04 se mide contra el precio, "
                "no contra el DCF. Prima de riesgo provisional (4,5%) en todas.")
-    tabla("Decisiones del equipo pendientes de aprobación",
+    diferir("decisiones", "Decisiones del equipo pendientes de aprobación",
           ["ID", "Decisión", "Recomendación (no aprobada)", "Consecuencia"],
           [["D02", "Prima de riesgo y beta", "4,5% con fuente externa; beta 1,27", "ERP 5,5%: DCF 373; 3,5%: 618"],
            ["D04", "Mantener con USD 602 (50/50)", "Aceptar; el DCF solo es muy sensible", "Solo DCF: USD 521, Vender"],
