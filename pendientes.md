@@ -12,6 +12,10 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 - [x] GLA de la industria: no se dispone del GLA total del mercado; el análisis usa el GLA de los principales operadores (≈4,3 millones de m², GLA del trío sin oficinas ÷ 76%) y así lo dice el texto.
 - [ ] Renta variable: 5,1% del ingreso (1S26) frente a 5,7% (UDM); el texto rotula cada cifra con su período; unificar cuando el equipo defina cuál usar.
 
+## Meta Platforms (ruta `meta/`)
+- [ ] Libro real `meta/modelos/Meta_Datos_Graficos.xlsx` (lo genera el prompt de datos y gráficos con la base de Bloomberg): la ruta de gráficos está probada solo con un libro sintético.
+- [ ] Validar con el equipo cómo distinguir series con solo dos azules, negro y blanco (hoy: color + estilo de línea + marcador + tintas para rellenos).
+
 ## Valuación
 - [x] Modelo v4: lo construye `valuacion/graficos/modelo_v4.py`; no se necesita un modelo externo.
 - [ ] Probabilidades de los escenarios (bear 0,5%, base 99,4%, bull 0,1%): derivadas de la matriz de riesgo con baja 2%, media 5% y alta 10% por variable en su extremo (`riesgos/graficos/matriz_datos.py`); supuestos del equipo, validar la escala.

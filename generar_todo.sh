@@ -61,3 +61,6 @@ python3 informe_final/graficos/maquetar.py   # Word del informe consolidado (ES 
 python3 informe_final/typst/armar.py         # PDF final: cuerpo en Typst (gráficos al costado) + anexos
 (cd "$ROOT" && python3 informe_consolidado/actualizar.py)     # copia los últimos PDF/Word a informe_consolidado/ (vigente + anterior)
 (cd "$ROOT" && python3 contexto_llm/generar.py)             # cifras clave vigentes para el LLM (reemplaza lo anterior)
+
+# Meta (ruta independiente): solo si ya existe el libro de datos de Meta
+if [ -f "$ROOT/meta/modelos/Meta_Datos_Graficos.xlsx" ]; then (cd "$ROOT/meta/graficos" && python3 generar_meta.py ../modelos/Meta_Datos_Graficos.xlsx); fi
