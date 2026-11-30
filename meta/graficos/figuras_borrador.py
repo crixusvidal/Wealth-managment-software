@@ -15,6 +15,9 @@ import openpyxl
 from estilo_meta import (AZUL, AZUL_OSCURO, BLANCO, NEGRO, TINTA_SECUNDARIA, ejes, figura, guardar, limpiar, num, pct,
                          tinte)
 from plantillas import barras, barras_linea, cascada, football, mapa_calor, tornado
+import valor_meta
+
+V = valor_meta.precio_objetivo()          # precio objetivo con las reglas del equipo (20/80, GOOGL y AMZN)
 
 RAIZ = Path(__file__).resolve().parents[1]
 LIBRO = RAIZ / "modelos" / "Meta_Datos_Graficos.xlsx"
@@ -51,7 +54,7 @@ def f01(wb):
     _, d = tabla(wb, "Fig_01_escenarios")
     v = {r[0]: r[1] for r in d}
     cats = ["Bajista", "Base", "Alcista", "Objetivo 12m"]
-    vals = [v["Bajista"], v["Base"], v["Alcista"], v["Precio objetivo equipo 12m"]]
+    vals = [v["Bajista"], v["Base"], v["Alcista"], V["objetivo"]]
     fig = barras(cats, {"USD/acción": vals}, L, horizontal=True, alto=1.75, ancho=A)
     ax = fig.axes[0]
     for p in ax.patches:
@@ -109,11 +112,13 @@ def f03(wb):
 
 def f04(wb):
     _, d = tabla(wb, "Fig_04_crecimiento_pares")
+    d = [r for r in d if r[0] in ("META", "GOOGL", "AMZN")]
     fig = barras([r[0] for r in d], {"2026E": [r[1] * 100 for r in d], "2027E": [r[2] * 100 for r in d]}, L, alto=1.7, ancho=A,
                  formato=lambda x: num(x, L, 0))
     ax = fig.axes[0]
     ax.set_yticks([]); ax.grid(False)
     ax.text(-0.45, ax.get_ylim()[1] * 0.97, "Crecimiento de ventas, %", fontsize=4.0, color=TINTA_SECUNDARIA, va="top")
+    ax.text(2.45, ax.get_ylim()[1] * 0.97, "ByteDance: no cotiza (n.d.)", fontsize=3.8, color=TINTA_SECUNDARIA, va="top", ha="right")
     return fig
 
 
@@ -127,9 +132,17 @@ def f05(wb):
                "P/E fwd propio 5 años (P25-P75)": "P/E propio 5 años", "Precio objetivo consenso (12m)": "Objetivo consenso",
                "Rango 52 semanas (cierres)": "Rango 52 semanas"}
     v = {r[0]: r for r in d}
+    p = valor_meta.pares(); acc, dn, bpa = 2596.224, 29646, V["bpa"]            # puente EV → acción del libro (deuda neta con arriendos)
+    ebitda_fwd = p["META US Equity"]["EV actual (USD MM)"] / p["META US Equity"]["EV/EBITDA fwd (x)"]
+    ev = sorted((p[t]["EV/EBITDA fwd (x)"] * ebitda_fwd - dn) / acc for t in valor_meta.COMPARABLES)
+    pe = sorted(x * bpa for x in V["pe"].values())
+    v["P/E fwd pares (P25-P75)"] = [None, pe[0], V["mult"], pe[1]]
+    v["EV/EBITDA fwd pares (P25-P75)"] = [None, ev[0], sum(ev) / 2, ev[1]]
+    nombres["P/E fwd pares (P25-P75)"] = "P/E GOOGL–AMZN"
+    nombres["EV/EBITDA fwd pares (P25-P75)"] = "EV/EBITDA GOOGL–AMZN"
     filas = [(nombres[k], v[k][1], v[k][3], v[k][2] if k != "Rango 52 semanas (cierres)" else None) for k in orden]
-    fig = football(filas, L, precio=626.42, objetivo=601.83, alto=2.0, ancho=A,
-                    etiqueta_precio="Precio 626", etiqueta_objetivo="Objetivo 602")
+    fig = football(filas, L, precio=626.42, objetivo=V["objetivo"], alto=2.0, ancho=A,
+                    etiqueta_precio="Precio 626", etiqueta_objetivo=f"Objetivo {num(V['objetivo'], L)}")
     return izq(fig, 0.40, 0.95)
 
 
@@ -302,8 +315,85 @@ def r09(wb):
     return fig
 
 
+def f21(wb):
+    """Cuotas del mercado publicitario global 2026e (datos entregados por el equipo)."""
+    d = [("Meta", 243.5, 26.8), ("Google", 239.5, 26.4), ("Amazon", 82.1, 9.0), ("ByteDance", None, 7.9), ("Resto", None, 29.9)]
+    fig = barras([r[0] for r in d], {"Participación": [r[2] for r in d]}, L, horizontal=True, alto=1.45, ancho=A,
+                 formato=lambda x: f"{num(x, L, 1)}%")
+    ax = fig.axes[0]
+    cols = [AZUL, NEGRO, NEGRO, NEGRO, tinte(AZUL_OSCURO, 0.3)]
+    for p_, c in zip(ax.patches, cols):
+        p_.set_color(c)
+    ax.set_xlim(0, 62); ax.set_xticks([])
+    for k, r in enumerate(d):
+        if r[1]:
+            ax.text(61.5, k, f"USD {num(r[1], L, 1)} mil MM", ha="right", va="center", fontsize=4.0, color=TINTA_SECUNDARIA)
+    ax.text(61.5, 3, "TikTok 4,8% + Douyin 3,1%", ha="right", va="center", fontsize=3.8, color=TINTA_SECUNDARIA)
+    return izq(fig, 0.22)
+
+
+def f22(wb):
+    """Panel de ratios clave: Meta frente a Google y Amazon (Bloomberg, Pares)."""
+    p = valor_meta.pares()
+    emp = [("META US Equity", "Meta"), ("GOOGL US Equity", "Google"), ("AMZN US Equity", "Amazon")]
+    paneles = [("Margen operacional, %", lambda r: r["Margen operacional (%)"], 0),
+               ("ROIC, %", lambda r: r["ROIC (%)"], 0),
+               ("Capex / ventas, %", lambda r: r["Capex / ventas (%)"] * 100, 0),
+               ("Deuda neta / EBITDA, x", lambda r: r["Deuda neta / EBITDA (x)"], 2),
+               ("P/E forward, x", lambda r: r["P/E fwd (x)"], 1),
+               ("EV/EBITDA forward, x", lambda r: r["EV/EBITDA fwd (x)"], 1)]
+    fig = figura(2.6, A)
+    for k, (tit, fn, dec) in enumerate(paneles):
+        fila_, col = divmod(k, 2)
+        ax = fig.add_axes([0.04 + col * 0.50, 0.70 - fila_ * 0.32, 0.43, 0.20])
+        limpiar(ax, None)
+        vals = [fn(p[t]) for t, _ in emp]
+        ax.bar(range(3), vals, width=0.62, color=[AZUL, NEGRO, AZUL_OSCURO], zorder=3)
+        lo, hi = min(0, min(vals)), max(vals)
+        for i, v_ in enumerate(vals):
+            ax.text(i, v_ + (hi - lo) * 0.04 if v_ >= 0 else v_ - (hi - lo) * 0.16, num(v_, L, dec), ha="center", fontsize=3.9, color=NEGRO)
+        ax.axhline(0, color=NEGRO, linewidth=0.3)
+        ax.set_ylim(lo - (hi - lo) * 0.2 if lo < 0 else 0, hi * 1.25)
+        ax.set_yticks([]); ax.set_xticks(range(3), [n for _, n in emp], fontsize=3.9)
+        ax.set_title(tit, fontsize=4.3, color=NEGRO, fontweight="bold", loc="left", pad=2)
+    return fig
+
+
+def f23(wb):
+    """Análisis horizontal de deuda y liquidez de Meta: caja, deuda financiera y arrendamientos (USD miles de MM)."""
+    bbg = valor_meta._bbg()
+
+    def h(nombre, cols):
+        f = list(bbg[nombre].iter_rows(values_only=True))
+        i0 = next(i for i, r in enumerate(f) if r[0] == "Concepto")
+        idx = [f[i0].index(c) for c in cols]
+        return {r[0]: [r[i] for i in idx] for r in f[i0 + 1:] if r[0]}
+    A_ = h("EEFF_Anual", ["FY 2021", "FY 2022", "FY 2023", "FY 2024", "FY 2025"]); T_ = h("EEFF_Trim", ["Q3 2026"])
+    g = lambda k: A_[k] + T_[k]
+    caja = [a + b for a, b in zip(g("Caja y equivalentes"), g("Inversiones de corto plazo"))]
+    arr = [a + b for a, b in zip(g("Arrendamiento operativo — corto plazo"), g("Arrendamiento operativo — largo plazo"))]
+    deuda = [d - a for d, a in zip(g("Deuda total (Bloomberg)"), arr)]
+    eb = A_["EBITDA (Bloomberg)"] + [104300]
+    cats = ["2021", "2022", "2023", "2024", "2025", "3T26"]
+    fig = figura(1.8, A)
+    ax = ejes(fig, (0.08, 0.13, 0.90, 0.74))
+    pos = np.arange(6)
+    ax.bar(pos - 0.18, [mm(x) for x in caja], width=0.34, color=AZUL, zorder=3)
+    ax.bar(pos + 0.18, [mm(x) for x in deuda], width=0.34, color=NEGRO, zorder=3)
+    ax.bar(pos + 0.18, [mm(x) for x in arr], bottom=[mm(x) for x in deuda], width=0.34, color=tinte(AZUL_OSCURO, 0.4), zorder=3)
+    for i in range(6):
+        tot = mm(deuda[i] + arr[i])
+        ax.text(pos[i] + 0.18, tot + 2, f"{num((deuda[i] + arr[i]) / eb[i], L, 1)}x", ha="center", fontsize=3.8, color=NEGRO, fontweight="bold")
+        ax.text(pos[i] - 0.18, mm(caja[i]) + 2, num(mm(caja[i]), L, 0), ha="center", fontsize=3.8, color=AZUL)
+    ax.set_xticks(pos, cats, fontsize=4.0); ax.set_ylim(0, 128)
+    for k, (t, c) in enumerate((("■ Caja e inv. CP", AZUL), ("■ Deuda financiera", NEGRO), ("■ Arrendamientos", tinte(AZUL_OSCURO, 0.4)))):
+        fig.text(0.08 + k * 0.29, 0.955, t, fontsize=4.2, color=c, fontweight="bold", va="center")
+    ax.text(-0.5, 122, "USD miles de MM · sobre la deuda: deuda total / EBITDA", fontsize=3.8, color=TINTA_SECUNDARIA)
+    return fig
+
+
 FIGURAS = {"F01": f01, "F02": f02, "F03": f03, "F04": f04, "F05": f05, "F06": f06, "F07": f07, "F08": f08, "F11": f11,
-           "F12": f12, "F13": f13, "F14": f14, "F15": f15, "F16": f16, "F18": f18, "F19": f19, "R09": r09}
+           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23}
 
 
 def main(libro=LIBRO, salida=SALIDA):

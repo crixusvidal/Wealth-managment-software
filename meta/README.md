@@ -36,6 +36,7 @@ La ruta se probó con un libro sintético (datos inventados, no incluido). Falta
 ## Borrador del informe (v1)
 - `graficos/figuras_borrador.py`: lee las hojas `Fig_*`/`Res_*` del libro real y dibuja 17 figuras en español (`informe/figuras/`), con la plantilla elegida a mano por figura.
 - `informe/armar_borrador.py`: Word con el formato de la pauta del curso (Times 12, interlineado 1,5, márgenes 2,5 cm, 10 + 5 páginas, portada con rúbrica). Lo pendiente queda resaltado en amarillo.
-- `python3 armar_borrador.py --cfa`: mismo contenido en formato CFA (banda de recomendación, texto 60% a la izquierda y gráficos 40% a la derecha junto a su cita, Times 10, márgenes 1,5 cm) → `Meta_Informe_CFA_v2`.
+- `graficos/valor_meta.py`: precio objetivo con las reglas del equipo (predictibilidad del flujo → 20/80 o 50/50; comparables Google y Amazon; WACC del modelo).
+- `python3 armar_borrador.py --cfa`: mismo contenido en formato CFA (banda de recomendación, texto 60% a la izquierda y gráficos 40% a la derecha junto a su cita, Times 10, márgenes 1,5 cm) → `Meta_Informe_CFA_v3` (vigente).
 - Entradas: `modelos/Meta_Datos_Graficos.xlsx`, `modelos/Meta_Conjeturas_y_Supuestos.docx` y `modelos/META_Bloomberg_RC_VF.xlsx` (estados financieros de los anexos).
 - Tablas: todas van en Anexos (A. Tablas), numeradas en el orden de su primera cita; en el texto se citan con `{T:clave}` (ver `ORDEN_TABLAS`). Las figuras de anexo (B. Figuras) siguen también el orden de cita.

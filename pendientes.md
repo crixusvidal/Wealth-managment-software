@@ -13,18 +13,19 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 - [ ] Renta variable: 5,1% del ingreso (1S26) frente a 5,7% (UDM); el texto rotula cada cifra con su período; unificar cuando el equipo defina cuál usar.
 
 ## Meta Platforms (ruta `meta/`)
-Vigente: `meta/informe/Meta_Informe_CFA_v2` (formato CFA: texto 60% / gráficos 40%, Times 10); penúltima: `Meta_Informe_Borrador_v1` (formato de la pauta, Times 12 e interlineado 1,5). Entrega 04-12-2026.
-- [ ] Definir con el profesor si se acepta el formato CFA (la pauta pide Times 12 e interlineado 1,5). Lo pendiente está en amarillo dentro del Word.
-- [ ] Prima de riesgo de mercado con fuente externa fechada (bloquea DCF, precio objetivo y recomendación; hoy 4,5% provisional).
-- [ ] Precio de mercado: el libro usa PX_LAST USD 626,42, pero el cierre a la fecha de referencia es USD 560,84 (E_Mercado). Definir cuál es el precio del análisis.
-- [ ] Aprobar decisiones D01-D11 (en especial D04: Mantener con ponderación 50/50; solo DCF daría Vender).
-- [ ] Industria: tamaño del mercado de publicidad digital, crecimiento y cuotas (fuente externa).
-- [ ] Negocio: productos (10-K Item 1), DAP, impresiones y precio por anuncio (release 3T26); concentración de clientes.
-- [ ] Causa del exceso de G&A del 3T26 (USD 11.253 MM) y de los impuestos atípicos (release).
+Vigente: `meta/informe/Meta_Informe_CFA_v3` (top-down; 20% DCF / 80% múltiplos de Google y Amazon; MANTENER, USD 690, +10,1%). Penúltima: `Meta_Informe_CFA_v2`. Entrega 04-12-2026. Lo pendiente está en amarillo dentro del Word.
+- [ ] Fuente oficial y fecha de las cuotas publicitarias 2026e (Meta 26,8%, Google 26,4%, Amazon 9,0%, ByteDance 7,9%).
+- [ ] Fuente de la prima de riesgo de 4,5% que usa la WACC del modelo (10,36%).
+- [ ] Precio de mercado: PX_LAST USD 626,42 vs cierre a la fecha de referencia USD 560,84 (E_Mercado). Definir cuál es el precio del análisis.
+- [ ] Decisiones por aprobar: D01, D03, D05-D07, D10 (D02, D04 y D09 definidas por el equipo).
+- [ ] Gerencia y directorio: verificar cambios posteriores al proxy del 16-04-2026.
+- [ ] Negocio: DAP, impresiones y precio por anuncio (release 3T26); concentración de clientes; segmentos de Alphabet y Amazon (10-K).
+- [ ] Causa del exceso de G&A del 3T26 (USD 11.253 MM) y de los impuestos atípicos.
 - [ ] Liquidez: activos y pasivos corrientes y vencimientos de deuda (10-Q, DDIS).
-- [ ] Mitigaciones de riesgos y litigios (10-K Item 1A e Item 3); poder de voto clase B (proxy).
-- [ ] Capturas de pantalla de cada fuente (la pauta las exige junto al texto): ocuparán espacio; con ellas el cuerpo pasaría de 10 páginas y habrá que mover figuras a anexos (D11).
-- [ ] Revisar crecimiento 2027E de GOOGL (31,3% tras 7,8%): posible error de extracción.
+- [ ] Litigios y procesos regulatorios (10-K Item 3); estado de TikTok en EE. UU.
+- [ ] Capturas de pantalla de cada fuente; con ellas habrá que cuadrar de nuevo la extensión.
+- [ ] Revisar crecimiento 2026E-2027E de Google (7,8% y 31,3%): posible error de extracción.
+- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). El modo pauta sigue en `armar_borrador.py` sin `--cfa`.
 - [ ] Nombres de los estudiantes en la portada.
 
 ## Valuación
