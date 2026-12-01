@@ -29,9 +29,13 @@ FIGS = AQUI / "figuras"
 CFA = "--cfa" in sys.argv
 SALIDA = AQUI / ("Meta_Informe_CFA_v3.docx" if CFA else "Meta_Informe_Pauta_v3.docx")
 IZQ, DER = Cm(11.3), Cm(7.29)          # CFA: columna de texto (~60%) y de gráficos (~40%) sobre 18,59 cm útiles
-ANCHO_FIG_CFA = Inches(2.75)
+ANCHO_FIG_CFA = Inches(2.6)
 AZUL = RGBColor(0x00, 0x64, 0xE0)
-FUENTE = "Fuente: Bloomberg (extracción al 20-11-2026); elaboración propia. USD nominales."
+FUENTE = "Fuente: Bloomberg; precios al lunes 23-11-2026; elaboración propia. USD nominales."
+REGLA_FECHA = ("Regla de fechas: todos los precios, capitalizaciones y múltiplos están al lunes 23-11-2026. La tasa del "
+               "Tesoro y las betas usan el último dato disponible (viernes 20-11-2026) y los estados financieros llegan al "
+               "3T26 (30-09-2026). El DCF descuenta desde el 20-11-2026; llevarlo al 23-11 cambia el valor en menos de 0,1% "
+               "(USD 0,4 por acción), por lo que no se ajusta.")
 
 doc = Document()
 nfig = [0]
@@ -367,7 +371,7 @@ def banner():
     r = p.add_run("Meta Platforms, Inc. (META US)  ·  Internet: publicidad digital  ·  NASDAQ"); r.bold = True
     r.font.size = Pt(14); r.font.color.rgb = RGBColor(255, 255, 255)
     q = c.add_paragraph(); q.paragraph_format.line_spacing = 1.0; q.paragraph_format.space_after = Pt(3)
-    r = q.add_run("Recomendación: MANTENER     Precio objetivo 12 meses: USD 690 (+10,1%)     Precio: USD 626,42 (20-11-2026)")
+    r = q.add_run("Recomendación: MANTENER     Precio objetivo 12 meses: USD 690 (+10,1%)     Precio: USD 626,42 (lun 23-11-2026)")
     r.bold = True; r.font.size = Pt(10.5); r.font.color.rgb = RGBColor(255, 255, 255)
 
 
@@ -376,11 +380,11 @@ def datos_clave():
     der = ACT["der"]
     p = nuevo_par(der); p.paragraph_format.line_spacing = 1.0
     runs(p, "**Datos de mercado**", tam=9, color=AZUL)
-    filas = [("Precio (PX_LAST)", "USD 626,42"), ("Precio objetivo 12m", "USD 690"), ("Alza / caída", "+10,1%"),
+    filas = [("Precio (23-11-2026)", "USD 626,42"), ("Precio objetivo 12m", "USD 690"), ("Alza / caída", "+10,1%"),
              ("Recomendación", "MANTENER"), ("Valor DCF hoy / 12m", "USD 473 / 521"), ("Valor por múltiplos", "USD 732"),
              ("Ponderación DCF / múltiplos", "20% / 80%"), ("Cuota publicitaria 2026e", "26,8% (1.º)"),
              ("Objetivo de consenso", "USD 843 (+34,5%)"), ("Compra / mantener / venta", "73 / 6 / 1"),
-             ("Rango 52 semanas", "USD 525 – 778"), ("Capitalización", "USD 1,63 billones"),
+             ("Rango 52 semanas (23-11-2026)", "USD 520 – 780"), ("Capitalización", "USD 1,63 billones"),
              ("Acciones (todas las clases)", "2.596 MM"), ("Beta ajustada 5 años", "1,27"), ("WACC / Ke", "10,4% / 10,6%"),
              ("Rating S&P / Moody's", "AA- / Aa3"), ("Próximos resultados", "28-01-2027")]
     t = der.add_table(rows=len(filas), cols=2)
@@ -395,6 +399,9 @@ def datos_clave():
                 celda_fondo(c, "E6F2FF")
     q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0
     runs(q, FUENTE, tam=7)
+    q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0
+    runs(q, "**Regla de fechas: precios, capitalización y múltiplos al lunes 23-11-2026; tasa del Tesoro y betas al "
+            "20-11-2026 (último dato); estados financieros al 3T26. El DCF descuenta desde el 20-11 (efecto < 0,1%).**", tam=7)
 
 
 def resumen():
@@ -404,13 +411,16 @@ def resumen():
     if CFA:
         cont(); datos_clave()
     par("**Recomendamos MANTENER Meta Platforms (META US) con un precio objetivo a 12 meses de USD 690, 10,1% sobre el "
-        "precio de mercado de USD 626,42** (último precio del libro de Bloomberg; tasas e historiales al 20-11-2026 "
-        "[[confirmar fecha y hora del precio en la captura]]). El precio objetivo pondera 20% nuestro DCF de flujo libre a la "
+        "precio de mercado de USD 626,42 del lunes 23-11-2026**, fecha a la que ajustamos todos los precios del "
+        "informe (regla del equipo; Anexo, Tabla {T:decisiones}) [[confirmar el cierre oficial del 23-11 en la captura: el libro "
+        "lo extrajo a las 14:00, y el cierre del viernes 20-11 fue USD 560,84]]. El horizonte es de 12 meses, al 23-11-2027. El precio objetivo pondera 20% nuestro DCF de flujo libre a la "
         "firma llevado a 12 meses (USD 521) y 80% el P/E forward de los comparables Google y Amazon (19,7x) aplicado a la "
         "utilidad por acción de consenso de 2027 (USD 732). Usamos 20/80 y no 50/50 porque el flujo libre de Meta es "
         "impredecible: cayó en tres de los últimos cinco años y el consenso lo espera negativo entre 2026 y 2028. Con bandas de "
         "±15%, un alza de 10,1% queda en la zona de Mantener (Figura 1).")
-    captura("Bloomberg GP o DES de META US con precio, fecha y capitalización bursátil visibles")
+    if not CFA:
+        par(REGLA_FECHA, tam=10)
+    captura("Bloomberg GP o DES de META US del 23-11-2026 con precio, fecha y capitalización bursátil visibles")
     figuras(("F01", "El precio objetivo (USD 690) queda sobre el precio; el DCF solo daría Vender"),
             ("F05", "Los métodos no coinciden: el precio está bajo el consenso y sobre el DCF"))
     par("**Tesis.** Meta es líder del mercado publicitario mundial (26,8% de participación estimada para 2026, a la par de "
@@ -642,11 +652,9 @@ def riesgos():
         "[[por validar]].")
     captura("10-K 2025, Item 1A (factores de riesgo) e Item 3 (procesos legales)")
     par("**El riesgo principal es de valoración relativa (R0):** con 80% del precio objetivo en múltiplos, una caída de 20% del "
-        "P/E de los comparables (de 19,7x a 15,7x, por ejemplo por una corrección del sector tecnológico) bajaría el objetivo "
+        "P/E de los comparables (de 19,7x a 15,7x) bajaría el objetivo "
         "a USD 573 (−8,6%). Le sigue que el capex de 2027-2030 rinda solo su costo de capital (R1): el resultado operacional "
-        "debe llegar a USD 183.160 millones en 2030 para sostener el retorno incremental de 14,5% del consenso, solo 4 "
-        "puntos sobre el WACC; si no, el DCF cae USD 167 y el objetivo a USD 653. Un margen estructural 5 puntos bajo el "
-        "consenso (R2) restaría USD 104 al DCF. **Riesgos en contra de nuestra tesis** (al alza): que se confirme la lectura "
+        "debe llegar a USD 183.160 millones en 2030 para sostener el retorno de 14,5% del consenso; si no, el DCF cae USD 167 y el objetivo a USD 653. **Riesgos en contra de nuestra tesis** (al alza): que se confirme la lectura "
         "del consenso sobre la remuneración en acciones (objetivo USD 754, Comprar), que el capex se recorte 20% sin perder "
         "crecimiento (USD 708) o que la pérdida de Reality Labs se reduzca a la mitad (USD 697).")
 
@@ -686,7 +694,8 @@ def tablas_equipo():
 
     diferir("decisiones", "Decisiones del equipo: definidas y pendientes",
             ["ID", "Decisión", "Criterio adoptado", "Estado"],
-            [["D04", "Ponderación DCF / múltiplos", "Flujos impredecibles → 20% DCF y 80% múltiplos (predecibles: 50/50)", "Definida"],
+            [["D08", "Fecha de los precios", "Todos los precios y múltiplos al lunes 23-11-2026 (declarado)", "Definida"],
+             ["D04", "Ponderación DCF / múltiplos", "Flujos impredecibles → 20% DCF y 80% múltiplos (predecibles: 50/50)", "Definida"],
              ["D09", "Comparables", "Google y Amazon (ByteDance no cotiza); 5 pares como sensibilidad", "Definida"],
              ["D02", "Tasa de descuento", "WACC del modelo (10,36%), sin métodos alternativos", "Definida; citar fuente de la prima"],
              ["D01", "Remuneración en acciones", "Costo de caja (sumada: DCF USD 762)", "Por aprobar"],
@@ -816,7 +825,7 @@ def tablas_equipo():
                  "acciones como costo. " + FUENTE)
     diferir("wacc", "WACC del modelo: 10,36%",
             ["Componente", "Valor", "Fuente o criterio"],
-            [["Tasa libre de riesgo (UST 10 años)", "4,94%", "Bloomberg, 20-11-2026"],
+            [["Tasa libre de riesgo (UST 10 años)", "4,94%", "Bloomberg, 20-11-2026 (último dato antes del 23-11)"],
              ["Beta ajustada 5 años semanal vs S&P 500", "1,27", "Bloomberg (WACC!B10)"],
              ["Prima de riesgo de mercado", "4,50%", "Modelo del equipo [[citar fuente con fecha]]"],
              ["Costo del patrimonio (Ke)", "10,64%", "CAPM"],
@@ -948,40 +957,6 @@ def tablas_eeff():
             anchos=[5.2] + [1.9] * 6, resaltar=(7,),
             nota="Negativo = caja neta. [[Faltan activos y pasivos corrientes: el libro no los trae.]] Fuente: Bloomberg, "
                  "EEFF_Anual y EEFF_Trim; elaboración propia.")
-    diferir("dcf_inverso", "DCF inverso: qué hay que creer para justificar USD 626,42 (una variable a la vez)",
-          ["Variable", "Base", "Implícito en el precio"],
-          [["WACC", "10,36%", "9,10%"], ["Margen operacional 2030", "36,2%", "43,6%"],
-           ["Capex 2027-2030 vs consenso", "1,00x", "0,63x"], ["Crecimiento vs consenso", "1,00x", "1,31x"],
-           ["Crecimiento perpetuo", "3,5%", "Sin solución entre 0% y 6%"], ["RONIC", "15%", "Sin solución entre 4% y 200%"]],
-          anchos=(6.5, 3, 6.5))
-    diferir("conjeturas", "Conjeturas contrastables (no son hechos; efectos de a una, no aditivos; DCF base con SBC como costo)",
-          ["ID", "Conjetura", "Postura", "Efecto DCF", "Qué la refutaría"],
-          [["C01", "El consenso no resta la remuneración en acciones", "En contra", "+288", "DCF con SBC a >15% del objetivo de consenso"],
-           ["C03", "El capex 2027-30 rendirá claramente sobre el WACC", "En contra", "+31 / −167", "Res. operacional 2027E < USD 90.000 MM"],
-           ["C02", "El precio supone menos capex o más margen, no más crecimiento", "Neutral", "+153", "DCF a <5% del precio con ERP validada"],
-           ["C06", "Margen de largo plazo 5 pp bajo consenso", "A favor", "−104", "Margen ≥40% dos trimestres seguidos"],
-           ["C04", "La baja es del múltiplo y puede revertir", "En contra", "+97*", "BPA 2027 cae >5% tras el 4T26"],
-           ["C12", "El capex puede recortarse 20% (bloqueada)", "En contra", "+83", "Guía 2027 ≥ consenso"],
-           ["C11", "El crecimiento superará al consenso en 15%", "En contra", "+71", "Un trimestre bajo consenso"],
-           ["C08", "Más deuda y menos recompras elevan la beta", "A favor", "−65", "Flujo libre 2027E positivo"],
-           ["C09", "La doble clase justifica +0,5 pp de costo de capital", "A favor", "−46", "Sin descuento vs MSFT y GOOGL"],
-           ["C05", "El G&A extra del 3T26 es recurrente", "A favor", "−39", "G&A 4T26 < USD 5.400 MM × 1,5"],
-           ["C07", "Reducir a la mitad la pérdida de RL agrega valor", "En contra", "+33", "Pérdida trimestral ≥ USD 4.000 MM"],
-           ["C10", "Contingencias legales ≥ USD 30.000 MM (bloqueada)", "A favor", "−12", "Provisiones + exposición < USD 10.000 MM"]],
-          anchos=(1.1, 6.3, 1.7, 1.8, 5.1), tam=8,
-          nota="Postura respecto de la tesis «a USD 626,42 el precio no ofrece margen de seguridad». *C04 se mide contra el precio, "
-               "no contra el DCF. Prima de riesgo provisional (4,5%) en todas.")
-    diferir("decisiones", "Decisiones del equipo pendientes de aprobación",
-          ["ID", "Decisión", "Recomendación (no aprobada)", "Consecuencia"],
-          [["D02", "Prima de riesgo y beta", "4,5% con fuente externa; beta 1,27", "ERP 5,5%: DCF 373; 3,5%: 618"],
-           ["D04", "Mantener con USD 602 (50/50)", "Aceptar; el DCF solo es muy sensible", "Solo DCF: USD 521, Vender"],
-           ["D01", "Remuneración en acciones como costo", "Sí (costo)", "Sumada: DCF 762"],
-           ["D03", "Capex 2027-2030", "Consenso; revisar con la guía", "20% menos: DCF 556"],
-           ["D07", "Presentación del 3T26 e impuestos", "Reportado y ajustado", "G&A recurrente: DCF 434"],
-           ["D09", "Set de pares", "5 pares; GOOGL, AMZN, MSFT como sensibilidad", "USD 652 con 3 pares"],
-           ["D10", "Crecimiento perpetuo y RONIC", "3,5% y 15%", "g 2,5%: DCF 436"],
-           ["D06 / D05", "Acciones / arrendamientos en la deuda", "2.596 MM / excluirlos", "±USD 13 / DCF 461"]],
-          anchos=(1.6, 4.5, 5.6, 4.3), tam=8.5, nota=None)
 
     # análisis horizontal de deuda y liquidez (saldos a fin de año y 3T26; flujos FY y LTM)
     g = lambda k, ltm=False: A[k] + [T[k][1 if ltm else 0]]

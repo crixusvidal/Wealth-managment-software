@@ -17,7 +17,7 @@ Vigente: `meta/informe/Meta_Informe_CFA_v3` (top-down; 20% DCF / 80% múltiplos 
 - [ ] Área apilada de participación (Figura 4): es sobre Meta + Google + Amazon (10-K, cifras brutas). Para participación global con ByteDance y resto falta una serie oficial del mercado total por año.
 - [ ] Fuente oficial y fecha de las cuotas publicitarias 2026e (Meta 26,8%, Google 26,4%, Amazon 9,0%, ByteDance 7,9%).
 - [ ] Fuente de la prima de riesgo de 4,5% que usa la WACC del modelo (10,36%).
-- [ ] Precio de mercado: PX_LAST USD 626,42 vs cierre a la fecha de referencia USD 560,84 (E_Mercado). Definir cuál es el precio del análisis.
+- [ ] Regla D08: todos los precios al lunes 23-11-2026 (USD 626,42). Confirmar en la captura que es el cierre oficial del 23-11 (el libro lo extrajo a las 14:00; el cierre del 20-11 fue USD 560,84).
 - [ ] Decisiones por aprobar: D01, D03, D05-D07, D10 (D02, D04 y D09 definidas por el equipo).
 - [ ] Gerencia y directorio: verificar cambios posteriores al proxy del 16-04-2026.
 - [ ] Negocio: DAP, impresiones y precio por anuncio (release 3T26); concentración de clientes; segmentos de Alphabet y Amazon (10-K).

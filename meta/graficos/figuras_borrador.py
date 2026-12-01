@@ -140,6 +140,9 @@ def f05(wb):
     v["EV/EBITDA fwd pares (P25-P75)"] = [None, ev[0], sum(ev) / 2, ev[1]]
     nombres["P/E fwd pares (P25-P75)"] = "P/E GOOGL–AMZN"
     nombres["EV/EBITDA fwd pares (P25-P75)"] = "EV/EBITDA GOOGL–AMZN"
+    mer = {r[0]: r[1] for r in valor_meta._bbg()["Mercado"].iter_rows(values_only=True) if r[0]}
+    v["Rango 52 semanas (cierres)"] = [None, mer["Mínimo 52 semanas (BDP)"], None, mer["Máximo 52 semanas (BDP)"]]  # al 23-11-2026
+    nombres["Rango 52 semanas (cierres)"] = "Rango 52 sem. (23-11-26)"
     filas = [(nombres[k], v[k][1], v[k][3], v[k][2] if k != "Rango 52 semanas (cierres)" else None) for k in orden]
     fig = football(filas, L, precio=626.42, objetivo=V["objetivo"], alto=2.0, ancho=A,
                     etiqueta_precio="Precio 626", etiqueta_objetivo=f"Objetivo {num(V['objetivo'], L)}")
