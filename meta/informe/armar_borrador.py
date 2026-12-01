@@ -460,14 +460,15 @@ def industria():
         "Herfindahl de ese grupo es de unos 1.560 puntos, una industria moderadamente concentrada y dominada por dos líderes. "
         "Entre los tres comparables que cotizan, la participación de Meta en los ingresos publicitarios subió de 32% en "
         "2019 a 35% en 2025 y la de Amazon de 6% a 12%, mientras la de Google bajó de 62% a 53% (Figura 4; 10-K de cada "
-        "empresa). Si cada una mantuviera su crecimiento anual de 2023-2025 (Meta 21,9%, Google 11,3% y Amazon 21,0%), en "
-        "2030 Meta tendría 44% del grupo, Google 42% y Amazon 15%; es una proyección del equipo, no un dato. Estas cifras son "
+        "empresa). En índice, los ingresos publicitarios del grupo pasaron de 39 en 2019 a 100 en 2025. Si cada una mantuviera su crecimiento anual de 2023-2025 (Meta 21,9%, Google 11,3% y Amazon 21,0%), en "
+        "2030 el índice llegaría a 216 y Meta tendría 44% del grupo, Google 42% y Amazon 15%; es una proyección del equipo, "
+        "no un dato. Estas cifras son "
         "brutas (Google incluye lo que paga a los sitios de su red), por eso difieren de las participaciones netas de la "
         "Figura 3. "
         "El consenso espera que Meta crezca 27,8% en 2026 y 22,1% en 2027, sobre Amazon (15,6% y 15,8%) (Figura 5) "
         "[[revisar Google: el salto de 7,8% a 31,3% puede ser un efecto de la extracción]].")
     figuras(("F21", "Meta y Google concentran 53% del mercado publicitario global (participación 2026e)"),
-            ("F24", "Meta gana participación entre los comparables: de 32% en 2019 a 35% en 2025 y 44% en 2030E (base 100)"),
+            ("F24", "Ingresos publicitarios de los comparables (total 2025 = 100): el grupo se duplica a 2030E y Meta llega a 44%"),
             ("F04", "Meta crecería 27,8% en 2026, sobre Amazon y Google (crecimiento de ventas, %)"))
     h2("2.3 Fuerzas competitivas (Porter)")
     par("La industria es atractiva para quien tiene escala (Anexo, Tabla {T:porter}). La **rivalidad es alta**: los "

@@ -410,28 +410,35 @@ def f24(wb):
             v[e].append(v[e][i25] * (1 + g) ** k)
     anios = anios + list(range(ult + 1, ult + 6))
     tot = [sum(v[e][i] for e in emp) for i in range(len(anios))]
+    i25 = anios.index(2025)
+    idx = {e: [v[e][i] / tot[i25] * 100 for i in range(len(anios))] for e in emp}   # total 2025 = 100
     sh = {e: [v[e][i] / tot[i] * 100 for i in range(len(anios))] for e in emp}
-    fig = figura(1.9, A)
-    ax = ejes(fig, (0.08, 0.13, 0.68, 0.76))
+    itot = [t / tot[i25] * 100 for t in tot]
+    fig = figura(2.0, A)
+    ax = ejes(fig, (0.12, 0.12, 0.63, 0.78))
     cols = {"Meta": AZUL, "Google": NEGRO, "Amazon": tinte(AZUL_OSCURO, 0.45)}
-    ax.stackplot(anios, [sh[e] for e in emp], colors=[cols[e] for e in emp], edgecolor=BLANCO, linewidth=0.4, zorder=3)
+    ax.stackplot(anios, [idx[e] for e in emp], colors=[cols[e] for e in emp], edgecolor=BLANCO, linewidth=0.4, zorder=3)
     ax.axvspan(2025, anios[-1], facecolor="none", hatch="////", edgecolor=(1, 1, 1, 0.45), linewidth=0, zorder=4)
     ax.axvline(2025, color=NEGRO, linewidth=0.6, linestyle=(0, (3, 2)), zorder=5)
-    ax.text(2025.1, 101.5, "Proyección (CAGR 2023-2025) →", fontsize=3.8, color=TINTA_SECUNDARIA, va="bottom")
-    ax.text(2024.9, 101.5, "← Real (10-K)", fontsize=3.8, color=TINTA_SECUNDARIA, va="bottom", ha="right")
+    ax.axhline(100, color=TINTA_SECUNDARIA, linewidth=0.5, linestyle=(0, (2, 2)), zorder=5)
+    top = itot[-1] * 1.12
+    ax.text(2024.85, top * 0.985, "← Real (10-K)", fontsize=3.8, color=TINTA_SECUNDARIA, ha="right", va="top")
+    ax.text(2025.15, top * 0.985, "Proyección →", fontsize=3.8, color=TINTA_SECUNDARIA, va="top")
+    for i in (0, i25, len(anios) - 1):                       # índice total sobre la pila
+        ax.text(anios[i], itot[i] + top * 0.02, num(itot[i], L, 0), ha="center" if 0 < i < len(anios) - 1 else ("left" if i == 0 else "right"),
+                fontsize=4.2, fontweight="bold", color=NEGRO, zorder=6)
     acum = [0.0] * len(anios)
-    for e in emp:                                            # etiquetas: inicio, 2026e y último año, centradas en su banda
-        mid = [a_ + x / 2 for a_, x in zip(acum, sh[e])]
+    for e in emp:                                            # participación dentro de cada banda (2025) y al final (2030E)
+        mid = [a_ + x / 2 for a_, x in zip(acum, idx[e])]
         tc = BLANCO if e != "Amazon" else NEGRO
-        for i in (0, anios.index(2025)):
-            ax.text(anios[i] + (0.12 if i == 0 else -0.12), mid[i], num(sh[e][i], L, 0) + "%", fontsize=3.9, color=tc,
-                    fontweight="bold", va="center", ha="left" if i == 0 else "right", zorder=6)
-        ax.text(anios[-1] + 0.3, mid[-1], f"{e} {num(sh[e][-1], L, 0)}%", fontsize=4.2, fontweight="bold", va="center",
-                color=cols[e] if e != "Amazon" else AZUL_OSCURO, clip_on=False)
-        acum = [a_ + x for a_, x in zip(acum, sh[e])]
-    ax.set_xlim(anios[0], anios[-1]); ax.set_ylim(0, 100)
+        ax.text(2025 - 0.15, mid[i25], num(sh[e][i25], L, 0) + "%", fontsize=3.9, color=tc, fontweight="bold",
+                ha="right", va="center", zorder=6)
+        ax.text(anios[-1] + 0.3, mid[-1], f"{e}\n{num(sh[e][-1], L, 0)}% en 2030E", fontsize=4.0, fontweight="bold", va="center",
+                color=cols[e] if e != "Amazon" else AZUL_OSCURO, clip_on=False, linespacing=1.0)
+        acum = [a_ + x for a_, x in zip(acum, idx[e])]
+    ax.set_xlim(anios[0], anios[-1]); ax.set_ylim(0, top)
     ax.set_xticks(anios, [f"'{a % 100:02d}" if a <= 2025 else f"'{a % 100:02d}E" for a in anios], fontsize=3.8)
-    ax.set_ylabel("% de los ingresos publicitarios del grupo", fontsize=3.9, color=TINTA_SECUNDARIA)
+    ax.set_ylabel("Índice (total 2025 = 100)", fontsize=3.9, color=TINTA_SECUNDARIA)
     return fig
 
 
