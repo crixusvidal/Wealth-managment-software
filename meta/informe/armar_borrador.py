@@ -29,7 +29,7 @@ FIGS = AQUI / "figuras"
 CFA = "--cfa" in sys.argv
 SALIDA = AQUI / ("Meta_Informe_CFA_v4.docx" if CFA else "Meta_Informe_Pauta_v4.docx")
 IZQ, DER = Cm(11.3), Cm(7.29)          # CFA: columna de texto (~60%) y de gráficos (~40%) sobre 18,59 cm útiles
-ANCHO_FIG_CFA = Inches(2.6)
+ANCHO_FIG_CFA = Inches(2.5)
 AZUL = RGBColor(0x00, 0x64, 0xE0)
 FUENTE = "Fuente: Bloomberg; precios al lunes 23-11-2026; elaboración propia. USD nominales."
 REGLA_FECHA = ("Regla de fechas: todos los precios, capitalizaciones y múltiplos están al lunes 23-11-2026. La tasa del "
@@ -420,6 +420,9 @@ def resumen():
     captura("Bloomberg HP de META US del 16 al 24-11-2026 con el cierre del 23-11 (USD 597,60) y la capitalización")
     figuras(("F01", "El precio objetivo (USD 656) queda 9,8% sobre el precio"),
             ("F05", "El objetivo queda entre el DCF y los múltiplos; el consenso queda muy arriba"))
+    par("**Escenarios de la Figura 1** (cambian cinco supuestos del DCF a la vez frente a la base de USD 500): el bajista "
+        "(USD 279) aplica crecimiento del consenso ×0,85, margen −4 pp, capex +10%, retorno sobre capital nuevo de 12% y "
+        "crecimiento perpetuo de 3,0%; el alcista (USD 727), ×1,10, +3 pp, capex −15%, 20% y 3,5%. Sin probabilidades asignadas.")
     par("**Tesis.** Meta es líder del mercado publicitario mundial (26,8% de participación estimada para 2026, a la par de "
         "Google) y su negocio es más rentable que el de sus comparables: margen operacional de 41,4% y ROIC de 24,0% en "
         "2025. Aun así transa a 16,2 veces la utilidad esperada, bajo las 18,3 veces de sus comparables, porque el ciclo de "
@@ -497,7 +500,13 @@ def industria():
         "de la aplicación [[confirmar segmentos en los 10-K 2025 de Alphabet y Amazon]]. **Conclusión:** con crecimiento y "
         "rentabilidad sobre sus comparables, Meta está en condiciones de **mantener o ganar participación**; el riesgo está "
         "en el costo de sostenerla (capex), no en la demanda.")
-    figuras(("F22", "Meta lidera en margen y ROIC, pero invierte más y transa con descuento en P/E"),)
+    figuras(("F22", "Meta lidera en margen y ROIC, pero invierte más y transa con descuento en P/E"),
+            ("F26", "Meta es la menos diversificada: 98% de sus ingresos de 2025 viene de publicidad"))
+    par("**Diversificación.** Meta es la menos diversificada del grupo: la publicidad fue 97,6% de sus ingresos de 2025, "
+        "frente a 73,1% en Alphabet (buscador 55,7%, Google Cloud 14,6%, suscripciones y dispositivos 11,9%) y 9,6% en "
+        "Amazon (tiendas en línea 37,6%, servicios a vendedores 24,0%, AWS 18,0%) (Figura 7; 10-K 2025 de cada empresa). "
+        "Con el índice Herfindahl de sus líneas de ingreso, Meta equivale a 1,0 negocios, Alphabet a 2,8 y Amazon a 4,1. "
+        "La concentración explica parte del descuento: un shock publicitario afecta casi todos los ingresos de Meta.")
 
 
 def negocio():
@@ -510,9 +519,9 @@ def negocio():
     captura("10-K 2025, Item 1 (Business) o Bloomberg DES")
     par("En los últimos doce meses (LTM, 4T25-3T26) Meta ingresó USD 241.606 millones, 27,5% más que el periodo previo. "
         "**La publicidad aporta 97,5%**; otros ingresos de FoA (mensajería de negocios, pagos) pesan 1,6% y crecen 65%, y RL "
-        "solo 0,9% (Figura 7). FoA generó USD 98.177 millones de resultado operacional LTM y RL perdió USD 18.797 millones, "
-        "19% de lo que gana FoA (Anexo, Figura 18). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
-        "23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura 8). Por cliente no hay concentración relevante: millones de "
+        "solo 0,9% (Figura 8). FoA generó USD 98.177 millones de resultado operacional LTM y RL perdió USD 18.797 millones, "
+        "19% de lo que gana FoA (Anexo, Figura 20). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
+        "23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura 9). Por cliente no hay concentración relevante: millones de "
         "anunciantes compran espacio [[verificar en 10-K: ningún cliente sobre 10% de los ingresos]].")
     figuras(("F02", "La publicidad genera 97,5% de los ingresos LTM (USD miles de MM)"),
             ("F13", "EE. UU. y Canadá aportan 44% de los ingresos y crecen 32% (USD miles de MM)"))
@@ -554,10 +563,14 @@ def financiero():
     h2("4.1 Ingresos, márgenes y utilidad")
     par("Los ingresos pasaron de USD 70.697 millones en 2019 a USD 241.606 millones en el LTM, 3,4 veces. El margen "
         "operacional cayó a 24,8% en 2022 (caída de la publicidad y fuerte gasto en RL), se recuperó hasta 42,2% en 2024 y "
-        "41,4% en 2025, y bajó a 32,9% en el LTM (Figura 9; estado de resultados en Anexo, Tabla {T:resultados}). La caída se "
-        "concentra en los dos últimos trimestres: el margen del 3T26 fue 20,1%, frente a 40,1% un año antes (Figura 10).")
+        "41,4% en 2025, y bajó a 32,9% en el LTM (Figura 10; estado de resultados en Anexo, Tabla {T:resultados}). La caída se "
+        "concentra en los dos últimos trimestres: el margen del 3T26 fue 20,1%, frente a 40,1% un año antes (Figura 11).")
     figuras(("F07", "Los ingresos se multiplican por 3,4 desde 2019; el margen LTM cae a 32,9%"),
-            ("F03", "El margen cae a 20,1% en el 3T26: el G&A sube a 23% de las ventas (%)"))
+            ("F03", "El margen cae a 20,1% en el 3T26: el G&A sube a 23% de las ventas (%)"),
+            ("F25", "El margen bruto se mantiene cerca de 81%; la caída está bajo la utilidad bruta"))
+    par("**Márgenes.** El margen bruto se mantiene estable, entre 78% y 82% desde 2019 (81% en el LTM), por lo que el "
+        "deterioro no viene del precio de los anuncios sino de los gastos operativos y la depreciación: el margen EBITDA bajó "
+        "de 52% en 2025 a 43% en el LTM y el operacional de 41% a 33%, o 37% sin el cargo legal del 3T26 (Figura 12).")
     captura("Bloomberg FA, estado de resultados anual y trimestral")
     par("**Recurrente versus extraordinario.** Separamos tres partidas discretas identificadas en los 10-Q. (i) El G&A del "
         "3T26 (USD 14.857 millones) incluye un cargo de USD 9.890 millones por el acuerdo de agosto de 2026 con 52 fiscales "
@@ -575,14 +588,19 @@ def financiero():
     h2("4.2 Generación de caja")
     par("El flujo operativo LTM fue USD 133.088 millones, pero el capex se triplicó, de USD 37.256 millones en 2024 a "
         "USD 104.438 millones, y el flujo libre bajó a USD 28.650 millones. El consenso proyecta capex de USD 139.369 millones "
-        "en 2026 y USD 218.930 millones en 2027, con flujo libre negativo en ambos años (Figura 11; flujo de caja histórico en "
-        "Anexo, Tabla {T:flujo}). Si la remuneración en acciones se trata como costo, el flujo libre LTM queda en USD 1.707 "
-        "millones (Figura 12). Meta redujo las recompras de USD 44.648 millones en 2025 a USD 17.040 millones en el LTM.")
+        "en 2026 y USD 218.930 millones en 2027, con flujo libre negativo en ambos años (Figura 13; flujo de caja histórico en "
+        "Anexo, Tabla {T:flujo}). La **remuneración en acciones** (stock-based compensation, SBC) es el pago a empleados con acciones de "
+        "Meta, principalmente unidades de acciones restringidas (RSU) que se entregan a lo largo de varios años. No usa caja, "
+        "pero tiene un costo económico: diluye a los accionistas o exige recomprar acciones para compensarla. En el LTM sumó "
+        "USD 26.943 millones (11% de las ventas) y al 3T26 quedaban 134 millones de RSU sin consolidar, con USD 75.590 "
+        "millones de costo por reconocer en unos tres años (10-Q 3T26, Nota 11). Si se trata como costo, el flujo libre LTM "
+        "queda en USD 1.707 "
+        "millones (Figura 14). Meta redujo las recompras de USD 44.648 millones en 2025 a USD 17.040 millones en el LTM.")
     figuras(("F08", "El capex absorbe la caja: flujo libre negativo esperado en 2026 y 2027"),
             ("F16", "Neto de remuneración en acciones, el flujo libre LTM es casi cero (USD miles de MM)"))
     captura("Bloomberg FA, flujo de caja (flujo operativo, capex, SBC y recompras)")
     h2("4.3 Liquidez y endeudamiento: análisis horizontal")
-    par("El análisis horizontal (Figura 13; Anexo, Tablas {T:balance}, {T:horizontal} y {T:liquidez}) muestra que Meta "
+    par("El análisis horizontal (Figura 15; Anexo, Tablas {T:balance}, {T:horizontal} y {T:liquidez}) muestra que Meta "
         "financia parte del capex con deuda. Sus bonos pasaron de USD 59.000 millones a fines de 2025 a USD 84.000 millones "
         "al 3T26, tras emitir USD 25.000 millones en mayo de 2026; la deuda financiera contable es USD 83.669 millones (10-Q "
         "3T26, nota de deuda). La caja y los valores negociables suman USD 82.449 millones, por lo que la deuda neta sin "
@@ -609,7 +627,7 @@ def financiero():
         "capital de trabajo se supone cero y la remuneración en acciones se trata como costo de caja (Anexo, Tabla "
         "{T:proyeccion}). El flujo libre a la firma es negativo en 2027 y 2028 y positivo desde 2029; con el mismo resultado "
         "operacional y capex, nuestro flujo queda unos USD 16.000 a 30.000 millones por año bajo el del consenso (Anexo, "
-        "Figura 19).")
+        "Figura 21).")
     captura("Bloomberg EE, estimaciones de consenso 2027-2030")
 
 
@@ -622,7 +640,16 @@ def valuacion():
         "50% múltiplos; si son impredecibles, 20% DCF y 80% múltiplos. El flujo libre de Meta es **impredecible** (Anexo, "
         "Tabla {T:predictibilidad}): su variación anual tiene una desviación de 65 puntos porcentuales (18 en el flujo "
         "operativo), cayó en tres de cinco años y el consenso lo espera negativo en 2026, 2027 y 2028. Además, 86% del valor "
-        "empresa del DCF está en el valor terminal (Figura 14). Por eso ponderamos 20/80.")
+        "empresa del DCF está en el valor terminal (Figura 16). Por eso ponderamos 20/80.")
+    par("**Respaldo de la ponderación.** La literatura recomienda combinar métodos en vez de elegir uno, porque cada "
+        "estimación aporta información y su promedio ponderado reduce el error; los pesos deben reflejar la precisión "
+        "relativa de cada método (Yee, 2004, Financial Analysts Journal 60(4), pp. 23-28). Kaplan y Ruback (1995, Journal of "
+        "Finance 50(4)) muestran que el DCF es tan preciso como los múltiplos, pero que los comparables agregan información "
+        "sobre todo combinados con él, y Liu, Nissim y Thomas (2002, Journal of Accounting Research 40(1), pp. 135-172) "
+        "encuentran que el P/E sobre utilidades esperadas es el múltiplo más preciso. Por eso usamos el P/E forward y damos "
+        "menos peso al DCF, el método más incierto aquí. Como contraste, si los pesos se fijaran por la inversa de la varianza de cada método, la dispersión de "
+        "nuestros comparables (coeficiente de variación del P/E de 25%) es similar a la del DCF y la ponderación quedaría "
+        "50/50, con un objetivo de USD 617; también Mantener.")
     figuras(("R09", "86% del valor empresa del DCF está en el valor terminal (USD miles de MM)"),)
     h2("5.2 Supuestos y comparables")
     par("Usamos la WACC calculada en el modelo del equipo, 10,35%, sin métodos alternativos (Anexo, Tabla {T:wacc}): bono "
@@ -659,8 +686,8 @@ def valuacion():
     h2("5.5 Sensibilidad")
     figuras(("F06", "Valor DCF de hoy según WACC y crecimiento perpetuo (USD/acción)"),
             ("F11", "La prima de riesgo mueve el DCF más que cualquier supuesto operativo (USD/acción)"))
-    par("Un punto menos de WACC lleva el DCF a USD 621 y un punto más a USD 408 (Figura 15); la variable que más mueve el "
-        "DCF es la prima de riesgo, seguida de la beta y del crecimiento del consenso (Figura 16). Como el DCF pesa 20%, su "
+    par("Un punto menos de WACC lleva el DCF a USD 621 y un punto más a USD 408 (Figura 17); la variable que más mueve el "
+        "DCF es la prima de riesgo, seguida de la beta y del crecimiento del consenso (Figura 18). Como el DCF pesa 20%, su "
         "efecto sobre el precio objetivo es acotado (Anexo, Tabla {T:sensibilidad}): con prima de 3,5% el objetivo sube a "
         "USD 688 (+15,2%, en el límite de Comprar), con 5,5% baja a USD 634, y los escenarios bajista y alcista lo llevan a "
         "USD 607 y 706. El supuesto decisivo es el set de comparables: con solo Google y Amazon el objetivo sería USD 696 y "
@@ -669,7 +696,7 @@ def valuacion():
 def riesgos():
     h1("6. Riesgos de inversión")
     par("Cuantificamos cada riesgo como un cambio en el DCF de hoy y en el precio objetivo, de a uno y sin sumarlos (Anexo, "
-        "Tabla {T:riesgos}; matriz de probabilidad e impacto en la Figura 17). Las probabilidades son juicio del equipo "
+        "Tabla {T:riesgos}; matriz de probabilidad e impacto en la Figura 19). Las probabilidades son juicio del equipo "
         "[[por validar]].")
     captura("10-K 2025, Item 1A (factores de riesgo) e Item 3; 10-Q 3T26, Nota 10 (procesos legales)")
     figuras(("F12", "Los riesgos de retorno del capex y de margen combinan mayor impacto y probabilidad"),)

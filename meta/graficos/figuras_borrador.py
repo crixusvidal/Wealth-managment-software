@@ -454,8 +454,78 @@ def f24(wb):
     return fig
 
 
+def f25(wb):
+    """Evolución de márgenes de Meta (bruto, EBITDA, operacional, neto), FY2019-FY2025 y LTM 3T26 (Bloomberg)."""
+    bbg = valor_meta._bbg()
+
+    def h(nombre, cols):
+        f = list(bbg[nombre].iter_rows(values_only=True))
+        i0 = next(i for i, r in enumerate(f) if r[0] == "Concepto")
+        idx = [f[i0].index(c) for c in cols]
+        return {r[0]: [r[i] for i in idx] for r in f[i0 + 1:] if r[0]}
+    anios = [f"FY {a}" for a in range(2019, 2026)]
+    A_ = h("EEFF_Anual", anios); T_ = h("EEFF_Trim", ["LTM"])
+    g = lambda k: A_[k] + T_[k]
+    ven = g("Ingresos")
+    series = [("Margen bruto", g("Utilidad bruta"), NEGRO, "-", "s"),
+              ("Margen EBITDA", g("EBITDA (Bloomberg)"), AZUL_OSCURO, "--", "^"),
+              ("Margen operacional", g("Resultado operacional"), AZUL, "-", "o"),
+              ("Margen neto", g("Utilidad neta"), tinte(AZUL_OSCURO, 0.55), "-", "D")]
+    cats = [str(a) for a in range(2019, 2026)] + ["LTM"]
+    fig = figura(1.9, A)
+    ax = ejes(fig, (0.11, 0.12, 0.66, 0.80))
+    x = np.arange(len(cats))
+    desp = {"Margen neto": -3.2, "Margen operacional": 1.6}
+    for nombre, num_, col, ls, mk in series:
+        y = [a / b * 100 for a, b in zip(num_, ven)]
+        ax.plot(x, y, color=col, linestyle=ls, marker=mk, markersize=2.4, linewidth=1.1 if "operacional" in nombre else 0.8, zorder=4)
+        ax.text(x[-1] + 0.25, y[-1] + desp.get(nombre, 0), f"{nombre.replace('Margen ', '').capitalize().replace('Ebitda', 'EBITDA')} {num(y[-1], L, 0)}%", fontsize=4.0,
+                color=col if col != tinte(AZUL_OSCURO, 0.55) else AZUL_OSCURO, va="center", fontweight="bold", clip_on=False)
+    adj = (79380 + 9890) / 241606 * 100                       # LTM sin el cargo legal del 3T26 (release 3T26, p. 1)
+    ax.scatter([x[-1]], [adj], s=14, facecolor=BLANCO, edgecolor=AZUL, linewidth=0.8, zorder=5)
+    ax.annotate(f"Operacional sin cargo legal {num(adj, L, 0)}%", (x[-1], adj), xytext=(-78, 34), textcoords="offset points", fontsize=3.8,
+                color=AZUL, arrowprops=dict(arrowstyle="-", color=AZUL, linewidth=0.4))
+    ax.set_xticks(x, cats, fontsize=4.0); ax.set_ylim(15, 90); ax.set_xlim(-0.3, len(cats) - 0.7)
+    ax.set_ylabel("% de los ingresos", fontsize=4.0, color=TINTA_SECUNDARIA)
+    return fig
+
+
+def f26(wb):
+    """Mezcla de ingresos 2025 (100%) de Meta, Google y Amazon: publicidad en azul, resto en negro (10-K 2025)."""
+    import csv
+    filas = [r for r in csv.DictReader(open(RAIZ / "modelos" / "mezcla_ingresos_2025.csv", encoding="utf-8"))
+             if not r["empresa"].startswith("#")]
+    emp = ["Meta", "Google", "Amazon"]
+    fig = figura(1.55, A)
+    ax = ejes(fig, (0.15, 0.10, 0.80, 0.80))
+    limpiar(ax, "x")
+    for k, e in enumerate(emp):
+        v = [(r["linea"], float(r["usd_mm"]), int(r["publicidad"])) for r in filas if r["empresa"] == e]
+        v.sort(key=lambda t: (-t[2], -t[1]))
+        tot = sum(a for _, a, _ in v); hhi = sum((a / tot * 100) ** 2 for _, a, _ in v)
+        left, ia, io = 0, 0, 0
+        for nombre, a, pub in v:
+            w = a / tot * 100
+            col = [AZUL, AZUL_OSCURO, tinte(AZUL, 0.5)][ia % 3] if pub else [NEGRO, TINTA_SECUNDARIA, tinte(NEGRO, 0.35), tinte(NEGRO, 0.2)][io % 4]
+            ia += pub; io += 1 - pub
+            ax.barh(k, w, left=left, height=0.55, color=col, edgecolor=BLANCO, linewidth=0.4, zorder=3)
+            corto = {"Publicidad": "Publicidad" if w > 30 else "Pub.", "Buscador y otros": "Buscador", "YouTube (anuncios)": "YouTube",
+                     "Suscripciones y dispositivos": "Suscr.", "Google Cloud": "Cloud", "Tiendas en línea": "Tiendas en línea",
+                     "Servicios a vendedores": "Vendedores", "AWS": "AWS"}.get(nombre, nombre)
+            if w >= 9:
+                ax.text(left + w / 2, k, f"{corto}\n{num(w, L, 0)}%", ha="center", va="center", fontsize=3.4, color=BLANCO,
+                        linespacing=0.95, zorder=4)
+            left += w
+        ads = sum(a for _, a, p in v if p) / tot * 100
+        ax.text(0, k - 0.42, f"Publicidad {num(ads, L, 0)}% · equivale a {num(10000 / hhi, L, 1)} negocios", fontsize=3.7,
+                color=TINTA_SECUNDARIA, va="center")
+    ax.set_yticks(range(3), emp, fontsize=4.4); ax.invert_yaxis(); ax.set_xlim(0, 100); ax.set_ylim(2.6, -0.65)
+    ax.set_xticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"], fontsize=3.8)
+    return fig
+
+
 FIGURAS = {"F01": f01, "F02": f02, "F03": f03, "F04": f04, "F05": f05, "F06": f06, "F07": f07, "F08": f08, "F11": f11,
-           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24}
+           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24, "F25": f25, "F26": f26}
 
 
 def main(libro=LIBRO, salida=SALIDA):

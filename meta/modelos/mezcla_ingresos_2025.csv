@@ -1,0 +1,18 @@
+empresa,linea,publicidad,usd_mm
+Meta,Publicidad,1,196175
+Meta,Otros ingresos FoA,0,2584
+Meta,Reality Labs,0,2207
+Google,Buscador y otros,1,224532
+Google,YouTube (anuncios),1,40367
+Google,Red de Google,1,29792
+Google,Suscripciones y dispositivos,0,48030
+Google,Google Cloud,0,58705
+Google,Other Bets,0,1537
+Amazon,Tiendas en línea,0,269287
+Amazon,Tiendas físicas,0,22561
+Amazon,Servicios a vendedores,0,172162
+Amazon,Publicidad,1,68635
+Amazon,Suscripciones,0,49619
+Amazon,AWS,0,128725
+Amazon,Otros,0,5935
+# FY2025, USD millones. Fuente: 10-K 2025 (páginas XBRL). Meta R46 (acc. 0001628280-26-003942); Alphabet R44 (acc. 0001652044-26-000018; se omite cobertura de -127); Amazon R88 (acc. 0001018724-26-000004).,,,
