@@ -458,9 +458,16 @@ def industria():
         "7,9% (TikTok 4,8% y Douyin 3,1%) (Figura 3) [[citar la fuente oficial de estas cifras con fecha y captura]]. Las cifras "
         "implican un mercado cercano a USD 910 mil millones. Las cuatro empresas concentran 70,1% del mercado y el índice "
         "Herfindahl de ese grupo es de unos 1.560 puntos, una industria moderadamente concentrada y dominada por dos líderes. "
-        "El consenso espera que Meta crezca 27,8% en 2026 y 22,1% en 2027, sobre Amazon (15,6% y 15,8%) (Figura 4) "
+        "Entre los tres comparables que cotizan, la participación de Meta en los ingresos publicitarios subió de 32% en "
+        "2019 a 35% en 2025 y la de Amazon de 6% a 12%, mientras la de Google bajó de 62% a 53% (Figura 4; 10-K de cada "
+        "empresa). Si cada una mantuviera su crecimiento anual de 2023-2025 (Meta 21,9%, Google 11,3% y Amazon 21,0%), en "
+        "2030 Meta tendría 44% del grupo, Google 42% y Amazon 15%; es una proyección del equipo, no un dato. Estas cifras son "
+        "brutas (Google incluye lo que paga a los sitios de su red), por eso difieren de las participaciones netas de la "
+        "Figura 3. "
+        "El consenso espera que Meta crezca 27,8% en 2026 y 22,1% en 2027, sobre Amazon (15,6% y 15,8%) (Figura 5) "
         "[[revisar Google: el salto de 7,8% a 31,3% puede ser un efecto de la extracción]].")
     figuras(("F21", "Meta y Google concentran 53% del mercado publicitario global (participación 2026e)"),
+            ("F24", "Meta gana participación entre los comparables: de 32% en 2019 a 35% en 2025 y 44% en 2030E (base 100)"),
             ("F04", "Meta crecería 27,8% en 2026, sobre Amazon y Google (crecimiento de ventas, %)"))
     h2("2.3 Fuerzas competitivas (Porter)")
     par("La industria es atractiva para quien tiene escala (Anexo, Tabla {T:porter}). La **rivalidad es alta**: los "
@@ -473,7 +480,7 @@ def industria():
     h2("2.4 Comparables y drivers de rentabilidad")
     par("Meta tiene el mayor margen operacional (41,4%) y el mayor ROIC (24,0%) del grupo, y casi no tiene deuda neta "
         "(0,03 veces el EBITDA), pero es la que más invierte: su capex equivale a 35% de las ventas, frente a 23% en Google y "
-        "18% en Amazon (Figura 5; Anexo, Tabla {T:comparables}). Los drivers de rentabilidad difieren: en **Meta**, el precio "
+        "18% en Amazon (Figura 6; Anexo, Tabla {T:comparables}). Los drivers de rentabilidad difieren: en **Meta**, el precio "
         "por anuncio y las impresiones en sus aplicaciones, con un costo casi fijo por usuario; en **Google**, la publicidad "
         "en el buscador y YouTube, más el crecimiento de Google Cloud; en **Amazon**, la nube (AWS) y la publicidad dentro de su "
         "tienda, que se suman a un comercio minorista de margen bajo; en **ByteDance**, el video corto y el comercio dentro "
@@ -493,9 +500,9 @@ def negocio():
     captura("10-K 2025, Item 1 (Business) o Bloomberg DES")
     par("En los últimos doce meses (LTM, 4T25-3T26) Meta ingresó USD 241.606 millones, 27,5% más que el periodo previo. "
         "**La publicidad aporta 97,5%**; otros ingresos de FoA (mensajería de negocios, pagos) pesan 1,6% y crecen 65%, y RL "
-        "solo 0,9% (Figura 6). FoA generó USD 98.177 millones de resultado operacional LTM y RL perdió USD 18.797 millones, "
-        "19% de lo que gana FoA (Anexo, Figura 15). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
-        "23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura 7). Por cliente no hay concentración relevante: millones de "
+        "solo 0,9% (Figura 7). FoA generó USD 98.177 millones de resultado operacional LTM y RL perdió USD 18.797 millones, "
+        "19% de lo que gana FoA (Anexo, Figura 16). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
+        "23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura 8). Por cliente no hay concentración relevante: millones de "
         "anunciantes compran espacio [[verificar en 10-K: ningún cliente sobre 10% de los ingresos]].")
     figuras(("F02", "La publicidad genera 97,5% de los ingresos LTM (USD miles de MM)"),
             ("F13", "EE. UU. y Canadá aportan 44% de los ingresos y crecen 32% (USD miles de MM)"))
@@ -537,8 +544,8 @@ def financiero():
     h2("4.1 Ingresos, márgenes y utilidad")
     par("Los ingresos pasaron de USD 70.697 millones en 2019 a USD 241.606 millones en el LTM, 3,4 veces. El margen "
         "operacional cayó a 24,8% en 2022 (caída de la publicidad y fuerte gasto en RL), se recuperó hasta 42,2% en 2024 y "
-        "41,4% en 2025, y bajó a 32,9% en el LTM (Figura 8; estado de resultados en Anexo, Tabla {T:resultados}). La caída se "
-        "concentra en los dos últimos trimestres: el margen del 3T26 fue 20,1%, frente a 40,1% un año antes (Figura 9).")
+        "41,4% en 2025, y bajó a 32,9% en el LTM (Figura 9; estado de resultados en Anexo, Tabla {T:resultados}). La caída se "
+        "concentra en los dos últimos trimestres: el margen del 3T26 fue 20,1%, frente a 40,1% un año antes (Figura 10).")
     figuras(("F07", "Los ingresos se multiplican por 3,4 desde 2019; el margen LTM cae a 32,9%"),
             ("F03", "El margen cae a 20,1% en el 3T26: el G&A sube a 23% de las ventas (%)"))
     captura("Bloomberg FA, estado de resultados anual y trimestral")
@@ -550,14 +557,14 @@ def financiero():
     h2("4.2 Generación de caja")
     par("El flujo operativo LTM fue USD 133.088 millones, pero el capex se triplicó, de USD 37.256 millones en 2024 a "
         "USD 104.438 millones, y el flujo libre bajó a USD 28.650 millones. El consenso proyecta capex de USD 139.369 millones "
-        "en 2026 y USD 218.930 millones en 2027, con flujo libre negativo en ambos años (Figura 10; flujo de caja histórico en "
+        "en 2026 y USD 218.930 millones en 2027, con flujo libre negativo en ambos años (Figura 11; flujo de caja histórico en "
         "Anexo, Tabla {T:flujo}). Si la remuneración en acciones se trata como costo, el flujo libre LTM queda en USD 1.707 "
-        "millones (Figura 11). Meta redujo las recompras de USD 44.648 millones en 2025 a USD 17.040 millones en el LTM.")
+        "millones (Figura 12). Meta redujo las recompras de USD 44.648 millones en 2025 a USD 17.040 millones en el LTM.")
     figuras(("F08", "El capex absorbe la caja: flujo libre negativo esperado en 2026 y 2027"),
             ("F16", "Neto de remuneración en acciones, el flujo libre LTM es casi cero (USD miles de MM)"))
     captura("Bloomberg FA, flujo de caja (flujo operativo, capex, SBC y recompras)")
     h2("4.3 Liquidez y endeudamiento: análisis horizontal")
-    par("El análisis horizontal (Figura 12; Anexo, Tablas {T:balance} y {T:horizontal}) muestra que Meta financia parte del "
+    par("El análisis horizontal (Figura 13; Anexo, Tablas {T:balance} y {T:horizontal}) muestra que Meta financia parte del "
         "capex con deuda. La deuda financiera sin arrendamientos pasó de USD 581 millones en 2021 a USD 59.928 millones en "
         "2025 y a USD 80.922 millones en el 3T26 (+35% en nueve meses), mientras la caja e inversiones de corto plazo subió "
         "de USD 47.998 a 82.449 millones (+72% desde 2021). La deuda total equivale a 1,1 veces el EBITDA (0,3 veces en 2021) "
@@ -572,14 +579,14 @@ def financiero():
         "27,8% en 2025 y 27,6% en el LTM) por razones distintas a las del pasado: el margen neto se mantiene en torno a 30%, "
         "pero la rotación de activos cae de 0,71 a 0,51 veces porque los activos fijos crecen más rápido que las ventas, y lo "
         "compensa un mayor apalancamiento (activos sobre patrimonio de 1,33 a 1,76 veces). Frente a sus comparables, Meta "
-        "conserva el mayor margen y ROIC, pero es la que más capital necesita por dólar vendido (Figura 5).")
+        "conserva el mayor margen y ROIC, pero es la que más capital necesita por dólar vendido (Figura 6).")
     h2("4.5 Proyecciones")
     par("Para 2027-2030 usamos el consenso de ventas, resultado operacional y capex; para 2031-2035, una convergencia propia: "
         "el crecimiento converge al perpetuo, el capex baja a 22% de las ventas y la depreciación sube a 17%. La variación de "
         "capital de trabajo se supone cero y la remuneración en acciones se trata como costo de caja (Anexo, Tabla "
         "{T:proyeccion}). El flujo libre a la firma es negativo en 2027 y 2028 y positivo desde 2029; con el mismo resultado "
         "operacional y capex, nuestro flujo queda unos USD 22.000 a 34.000 millones por año bajo el del consenso (Anexo, "
-        "Figura 16).")
+        "Figura 17).")
     captura("Bloomberg EE, estimaciones de consenso 2027-2030")
 
 
@@ -592,7 +599,7 @@ def valuacion():
         "son predecibles, 50% DCF y 50% múltiplos; si son impredecibles, 20% DCF y 80% múltiplos. El flujo libre de Meta es "
         "**impredecible** (Anexo, Tabla {T:predictibilidad}): su variación anual tiene una desviación de 65 puntos "
         "porcentuales (18 en el flujo operativo), cayó en tres de cinco años y el consenso lo espera negativo en 2026, 2027 y "
-        "2028. Además, 86% del valor empresa del DCF está en el valor terminal (Anexo, Figura 17). Por eso ponderamos 20/80.")
+        "2028. Además, 86% del valor empresa del DCF está en el valor terminal (Anexo, Figura 18). Por eso ponderamos 20/80.")
     h2("5.2 Supuestos")
     par("Usamos la WACC calculada en el modelo del equipo, 10,36%, sin métodos alternativos (Anexo, Tabla {T:wacc}): bono "
         "del Tesoro a 10 años de 4,94%, beta ajustada a cinco años de 1,27, prima de riesgo de mercado de 4,5% [[citar su "
@@ -614,13 +621,13 @@ def valuacion():
         "para justificar USD 626,42 solo con flujos, una variable a la vez: un capex 2027-2030 37% bajo el consenso, un margen "
         "7,4 puntos mayor, un WACC de 9,1% o un crecimiento 31% sobre el consenso (Anexo, Tabla {T:dcf_inverso}). En "
         "múltiplos, Meta transa a 17,0x frente a 19,7x de sus comparables, y a 11,1x EV/EBITDA frente a 12,1x de Google y "
-        "9,8x de Amazon (Figura 5).")
+        "9,8x de Amazon (Figura 6).")
     captura("Bloomberg ANR (precio objetivo de consenso y recomendaciones)")
     h2("5.5 Sensibilidad")
     figuras(("F06", "Valor DCF de hoy según WACC y crecimiento perpetuo (USD/acción)"),
             ("F11", "La prima de riesgo mueve el DCF más que cualquier supuesto operativo (USD/acción)"))
-    par("Un punto menos de WACC lleva el DCF a USD 589 y un punto más a USD 388 (Figura 13); la variable que más mueve el DCF "
-        "es la prima de riesgo, seguida de la beta y del crecimiento del consenso (Figura 14). Como el DCF pesa 20%, su efecto "
+    par("Un punto menos de WACC lleva el DCF a USD 589 y un punto más a USD 388 (Figura 14); la variable que más mueve el DCF "
+        "es la prima de riesgo, seguida de la beta y del crecimiento del consenso (Figura 15). Como el DCF pesa 20%, su efecto "
         "sobre el precio objetivo es acotado (Anexo, Tabla {T:sensibilidad}): con prima de 3,5% el objetivo sube a USD 720 "
         "(+15,0%, en el límite de Comprar) y con 5,5% baja a USD 669; el escenario bajista lo deja en USD 643 y el alcista en "
         "USD 738 (Comprar). El supuesto decisivo es el múltiplo: con los cinco pares originales (incluye Microsoft, Snap y "
@@ -630,7 +637,7 @@ def valuacion():
 def riesgos():
     h1("6. Riesgos de inversión")
     par("Cuantificamos cada riesgo como un cambio en el DCF de hoy y en el precio objetivo, de a uno y sin sumarlos (Anexo, "
-        "Tabla {T:riesgos}; matriz de probabilidad e impacto en Anexo, Figura 18). Las probabilidades son juicio del equipo "
+        "Tabla {T:riesgos}; matriz de probabilidad e impacto en Anexo, Figura 19). Las probabilidades son juicio del equipo "
         "[[por validar]].")
     captura("10-K 2025, Item 1A (factores de riesgo) e Item 3 (procesos legales)")
     par("**El riesgo principal es de valoración relativa (R0):** con 80% del precio objetivo en múltiplos, una caída de 20% del "

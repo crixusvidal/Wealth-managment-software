@@ -14,6 +14,7 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 
 ## Meta Platforms (ruta `meta/`)
 Vigente: `meta/informe/Meta_Informe_CFA_v3` (top-down; 20% DCF / 80% múltiplos de Google y Amazon; MANTENER, USD 690, +10,1%). Penúltima: `Meta_Informe_CFA_v2`. Entrega 04-12-2026. Lo pendiente está en amarillo dentro del Word.
+- [ ] Área apilada de participación (Figura 4): es sobre Meta + Google + Amazon (10-K, cifras brutas). Para participación global con ByteDance y resto falta una serie oficial del mercado total por año.
 - [ ] Fuente oficial y fecha de las cuotas publicitarias 2026e (Meta 26,8%, Google 26,4%, Amazon 9,0%, ByteDance 7,9%).
 - [ ] Fuente de la prima de riesgo de 4,5% que usa la WACC del modelo (10,36%).
 - [ ] Precio de mercado: PX_LAST USD 626,42 vs cierre a la fecha de referencia USD 560,84 (E_Mercado). Definir cuál es el precio del análisis.
