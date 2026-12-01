@@ -13,22 +13,16 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 - [ ] Renta variable: 5,1% del ingreso (1S26) frente a 5,7% (UDM); el texto rotula cada cifra con su período; unificar cuando el equipo defina cuál usar.
 
 ## Meta Platforms (ruta `meta/`)
-Vigente: `meta/informe/Meta_Informe_CFA_v3` (top-down; 20% DCF / 80% múltiplos de Google y Amazon; MANTENER, USD 690, +10,1%). Penúltima: `Meta_Informe_CFA_v2`. Entrega 04-12-2026. Lo pendiente está en amarillo dentro del Word.
-- [ ] Área apilada de participación (Figura 4): es sobre Meta + Google + Amazon (10-K, cifras brutas). Para participación global con ByteDance y resto falta una serie oficial del mercado total por año.
-- [ ] Fuente oficial y fecha de las cuotas publicitarias 2026e (Meta 26,8%, Google 26,4%, Amazon 9,0%, ByteDance 7,9%).
-- [ ] Fuente de la prima de riesgo de 4,5% que usa la WACC del modelo (10,36%).
-- [ ] URGENTE: el precio de USD 626,42 podría estar desactualizado (+11,7% sobre el cierre del 20-11 y coincide con el cierre del 16-11, 626,41). Captura `META US Equity HP <GO>` (16-11 a 24-11-2026) o `=BDH("META US Equity","PX_LAST","20261123","20261123")`. Si el cierre es < USD 600, la recomendación pasa a COMPRAR.
-- [ ] Aplicar hallazgos del 10-Q 3T26 (en espera de aprobación): cargo legal USD 9.890 MM en G&A, contingencias USD 5.300 MM + multa NM USD 25.000 MM, porción corriente de bonos USD 2.747 MM omitida por Bloomberg, razón corriente 1,90x, vencimientos; tasa normalizada 15,3% (etapa 2).
-- [ ] Regla D08: todos los precios al lunes 23-11-2026 (USD 626,42). Confirmar en la captura que es el cierre oficial del 23-11 (el libro lo extrajo a las 14:00; el cierre del 20-11 fue USD 560,84).
-- [ ] Decisiones por aprobar: D01, D03, D05-D07, D10 (D02, D04 y D09 definidas por el equipo).
+Vigente: `meta/informe/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `Meta_Informe_CFA_v3`. Entrega 04-12-2026. Lo pendiente está en amarillo dentro del Word.
+- [ ] Etapa 3 de la revisión: proyección de ingresos desde drivers (DAP, impresiones, precio por anuncio; FoA vs RL) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
+- [ ] Etapa 4: cerrar marcadores [verificar], [citar fuente] y capturas (comando Bloomberg por cada una); revisar crecimiento 2026E de Google.
+- [ ] Etapas 5 y 6: probabilidades de riesgos con criterio explícito; 10 preguntas del profesor.
+- [ ] Fuente de la prima de riesgo de 4,5% (WACC 10,35%).
+- [ ] Fuente oficial de las cuotas publicitarias 2026e (tabla del equipo, cifras netas).
+- [ ] Publicidad / ingresos de Microsoft, Reddit, Pinterest y Snap (10-K) para la tabla de selección de comparables; datos de Trade Desk (Bloomberg).
 - [ ] Gerencia y directorio: verificar cambios posteriores al proxy del 16-04-2026.
-- [ ] Negocio: DAP, impresiones y precio por anuncio (release 3T26); concentración de clientes; segmentos de Alphabet y Amazon (10-K).
-- [ ] Causa del exceso de G&A del 3T26 (USD 11.253 MM) y de los impuestos atípicos.
-- [ ] Liquidez: activos y pasivos corrientes y vencimientos de deuda (10-Q, DDIS).
-- [ ] Litigios y procesos regulatorios (10-K Item 3); estado de TikTok en EE. UU.
-- [ ] Capturas de pantalla de cada fuente; con ellas habrá que cuadrar de nuevo la extensión.
-- [ ] Revisar crecimiento 2026E-2027E de Google (7,8% y 31,3%): posible error de extracción.
-- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). El modo pauta sigue en `armar_borrador.py` sin `--cfa`.
+- [ ] Arrendamientos financieros del 3T26 (Bloomberg n.d.).
+- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5).
 - [ ] Nombres de los estudiantes en la portada.
 
 ## Valuación
@@ -59,6 +53,7 @@ Vigente: `meta/informe/Meta_Informe_CFA_v3` (top-down; 20% DCF / 80% múltiplos 
 - [ ] Conservar solo dos versiones: al sacar la próxima versión de Valuación, borrar `secciones/valuacion/documento/anterior/` y mover la actual allí.
 
 ## Cerrados
+- [x] Meta: precio del 23-11-2026 verificado (cierre USD 597,60); causas del G&A del 3T26 (cargo legal USD 9.890 MM) y de los impuestos del 3T25/1T26 identificadas en los 10-Q; liquidez, razón corriente, prueba ácida y vencimientos (10-Q 3T26); deuda corregida (+USD 2.747 MM), acciones 2.556 MM, provisiones legales como deuda, tasa 15,3%, valor terminal coherente; comparables por criterio explícito; C01 reformulada.
 - [x] 17-oct-26: portada con colores de Mallplaza, márgenes casi nulos, gráficos al costado en el PDF.
 - [x] 17-oct-26: TIR (firma y accionista, nominal y real) en Valuación y modelo v3.
 - [x] 17-oct-26: informe final y definitivo ES/EN (A4, 20 páginas: 10 de cuerpo + 10 de anexos): modelo v4 (pipeline con fecha de 170.200 m²), GLA real de la industria (≈4,3 millones de m²), DCF y figuras dependientes regenerados, relación precio → ventas, nominal/real rotulado, Abstract sin «rinde un 5,0%», escenarios bear/base/bull con el oso y el toro (1.542 / 2.077 / 2.915), Resumen de inversión con tres figuras nuevas (R1–R3), tabla de escenarios y de sensibilidades, Figura 2 horizontal, Figuras 18 y 19 a ancho completo, Anexos 3, 7, 9–19 sincronizados y todas las figuras y anexos citados.

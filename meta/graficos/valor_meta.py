@@ -1,9 +1,11 @@
 """Precio objetivo de Meta según las reglas del equipo (fuente única para figuras y texto).
 
-Reglas (Doc1 del equipo, 30-11-2026):
-- WACC: la calculada en Meta_Datos_Graficos.xlsx (10,36%), sin métodos alternativos.
+Reglas (Doc1 del equipo, 30-11-2026; revisadas el 01-12-2026):
+- WACC: la calculada en Meta_Datos_Graficos.xlsx (10,35% tras las correcciones del 01-12-2026), sin métodos alternativos.
 - Ponderación: flujos predecibles → 50% DCF (FCFF) + 50% múltiplos comparables; impredecibles → 20% DCF + 80% múltiplos.
-- Comparables: Google (GOOGL) y Amazon (AMZN). ByteDance no cotiza: sin múltiplos.
+- Comparables de valoración: GOOGL, MSFT y RDDT (cumplen ≥2 de 3 criterios: publicidad ≥50% de los ingresos, escala global,
+  margen operacional ≥20%). Los competidores de la industria (Google, Amazon, ByteDance) se analizan aparte.
+- Precio: cierre oficial del lunes 23-11-2026, USD 597,60 (regla D08).
 Predictibilidad: ver predictibilidad() (el flujo libre de Meta resulta impredecible → 20/80).
 """
 import statistics as st
@@ -14,8 +16,9 @@ import openpyxl
 RAIZ = Path(__file__).resolve().parents[1]
 DATOS = RAIZ / "modelos" / "Meta_Datos_Graficos.xlsx"
 BBG = RAIZ / "modelos" / "META_Bloomberg_RC_VF.xlsx"
-PRECIO = 626.42
-COMPARABLES = ["GOOGL US Equity", "AMZN US Equity"]
+PRECIO = 597.60
+ACCIONES = 2556.241               # 10-Q 3T26, portada (16-10-2026)
+COMPARABLES = ["GOOGL US Equity", "MSFT US Equity", "RDDT US Equity"]
 BANDA = 0.15
 
 
@@ -29,7 +32,13 @@ def pares(wb=None):
     filas = list(wb["Pares"].iter_rows(values_only=True))
     i = next(i for i, r in enumerate(filas) if r[0] == "Ticker")
     enc = filas[i]
-    return {r[0]: dict(zip(enc, r)) for r in filas[i + 1:i + 7] if r[0]}
+    out = {r[0]: dict(zip(enc, r)) for r in filas[i + 1:i + 7] if r[0]}
+    j = next(i for i, r in enumerate(filas) if r[0] == "Ticker (BDS)")      # lista BLOOMBERG_PEERS (incluye RDDT)
+    for r in filas[j + 1:]:
+        if r[1] == "RDDT US Equity":
+            out["RDDT US Equity"] = {"Ticker": r[1], "P/E LTM (x)": r[2], "P/E fwd (x)": r[3], "EV/EBITDA LTM (x)": r[4],
+                                     "EV/EBITDA fwd (x)": r[5], "Margen operacional (%)": r[6], "ROIC (%)": r[7]}
+    return out
 
 
 def predictibilidad(wb=None):

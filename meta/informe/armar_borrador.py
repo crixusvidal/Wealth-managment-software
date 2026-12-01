@@ -27,7 +27,7 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 AQUI = Path(__file__).resolve().parent
 FIGS = AQUI / "figuras"
 CFA = "--cfa" in sys.argv
-SALIDA = AQUI / ("Meta_Informe_CFA_v3.docx" if CFA else "Meta_Informe_Pauta_v3.docx")
+SALIDA = AQUI / ("Meta_Informe_CFA_v4.docx" if CFA else "Meta_Informe_Pauta_v4.docx")
 IZQ, DER = Cm(11.3), Cm(7.29)          # CFA: columna de texto (~60%) y de gráficos (~40%) sobre 18,59 cm útiles
 ANCHO_FIG_CFA = Inches(2.6)
 AZUL = RGBColor(0x00, 0x64, 0xE0)
@@ -42,8 +42,8 @@ nfig = [0]
 ntab = [0]
 # Tablas: todas van en Anexos, numeradas en el orden de su primera cita en el texto ({T:clave} en el texto).
 ORDEN_TABLAS = ["decisiones", "conjeturas", "pestel", "porter", "comparables", "vrio", "foda", "gobierno",
-                "resultados", "flujo", "balance", "horizontal", "dupont", "proyeccion", "predictibilidad", "wacc",
-                "dcf_inverso", "sensibilidad", "riesgos"]
+                "resultados", "flujo", "balance", "horizontal", "liquidez", "dupont", "proyeccion", "predictibilidad",
+                "wacc", "seleccion", "dcf_inverso", "sensibilidad", "riesgos"]
 TNUM = {k: i + 1 for i, k in enumerate(ORDEN_TABLAS)}
 PEND = {}
 LIBRO_BBG = AQUI.parent / "modelos" / "META_Bloomberg_RC_VF.xlsx"
@@ -217,7 +217,7 @@ def figuras(*pares):
             q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0
             runs(q, FUENTE, tam=7)
         return nfig[0]
-    ancho = Inches(3.0) if len(pares) == 2 else Inches(3.4)
+    ancho = (Inches(2.55) if CFA else Inches(3.0)) if len(pares) == 2 else Inches(3.4)
     t = doc.add_table(rows=1, cols=len(pares))
     sin_bordes(t)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -237,7 +237,7 @@ def figuras(*pares):
 
 def tabla(titulo, enc, filas, anchos=None, tam=9, nota=FUENTE, resaltar=()):
     cerrar()
-    tam = min(tam, 8) if CFA else tam
+    tam = min(tam, 7.5) if CFA else tam
     ntab[0] += 1
     leyenda(doc, f"Tabla {ntab[0]}: {titulo}", tam=9.5, antes=4)
     t = doc.add_table(rows=1 + len(filas), cols=len(enc))
@@ -318,7 +318,7 @@ def pie_pagina():
     s.different_first_page_header_footer = True
     h = s.header.paragraphs[0]
     h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    rr = h.add_run("Meta Platforms, Inc. (META US) · Análisis fundamental · " + ("BORRADOR v3 (formato CFA)" if CFA else "BORRADOR v3"))
+    rr = h.add_run("Meta Platforms, Inc. (META US) · Análisis fundamental · " + ("BORRADOR v4 (formato CFA)" if CFA else "BORRADOR v4"))
     rr.font.size = Pt(9); rr.font.color.rgb = RGBColor(0x5F, 0x5F, 0x5F)
 
 
@@ -336,7 +336,7 @@ def portada():
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = p.add_run("Trabajo de análisis fundamental"); r.font.size = Pt(16)
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("Recomendación: MANTENER · Precio objetivo 12 meses USD 690 (+10,1%)"); r.font.size = Pt(13); r.bold = True
+    r = p.add_run("Recomendación: MANTENER · Precio objetivo 12 meses USD 656 (+9,8%)"); r.font.size = Pt(13); r.bold = True
     doc.add_paragraph()
     datos = [("Asignatura", "Análisis de Inversiones II"), ("Semestre", "II - 2026"),
              ("Estudiantes", "[[Nombre Estudiante 1]] y [[Nombre Estudiante 2]]"), ("Profesor", "Cristian Muñoz U."),
@@ -371,7 +371,7 @@ def banner():
     r = p.add_run("Meta Platforms, Inc. (META US)  ·  Internet: publicidad digital  ·  NASDAQ"); r.bold = True
     r.font.size = Pt(14); r.font.color.rgb = RGBColor(255, 255, 255)
     q = c.add_paragraph(); q.paragraph_format.line_spacing = 1.0; q.paragraph_format.space_after = Pt(3)
-    r = q.add_run("Recomendación: MANTENER     Precio objetivo 12 meses: USD 690 (+10,1%)     Precio: USD 626,42 (lun 23-11-2026)")
+    r = q.add_run("Recomendación: MANTENER     Precio objetivo 12 meses: USD 656 (+9,8%)     Precio: USD 597,60 (cierre lun 23-11-2026)")
     r.bold = True; r.font.size = Pt(10.5); r.font.color.rgb = RGBColor(255, 255, 255)
 
 
@@ -380,12 +380,12 @@ def datos_clave():
     der = ACT["der"]
     p = nuevo_par(der); p.paragraph_format.line_spacing = 1.0
     runs(p, "**Datos de mercado**", tam=9, color=AZUL)
-    filas = [("Precio (23-11-2026)", "USD 626,42"), ("Precio objetivo 12m", "USD 690"), ("Alza / caída", "+10,1%"),
-             ("Recomendación", "MANTENER"), ("Valor DCF hoy / 12m", "USD 473 / 521"), ("Valor por múltiplos", "USD 732"),
+    filas = [("Precio (cierre 23-11-2026)", "USD 597,60"), ("Precio objetivo 12m", "USD 656"), ("Alza / caída", "+9,8%"),
+             ("Recomendación", "MANTENER"), ("Valor DCF hoy / 12m", "USD 500 / 551"), ("Valor por múltiplos", "USD 682"),
              ("Ponderación DCF / múltiplos", "20% / 80%"), ("Cuota publicitaria 2026e", "26,8% (1.º)"),
              ("Objetivo de consenso", "USD 843 (+34,5%)"), ("Compra / mantener / venta", "73 / 6 / 1"),
-             ("Rango 52 semanas (23-11-2026)", "USD 520 – 780"), ("Capitalización", "USD 1,63 billones"),
-             ("Acciones (todas las clases)", "2.596 MM"), ("Beta ajustada 5 años", "1,27"), ("WACC / Ke", "10,4% / 10,6%"),
+             ("Rango 52 semanas (23-11-2026)", "USD 520 – 780"), ("Capitalización", "USD 1,53 billones"),
+             ("Acciones (10-Q, 16-10-2026)", "2.556 MM"), ("Beta ajustada 5 años", "1,27"), ("WACC / Ke", "10,35% / 10,64%"),
              ("Rating S&P / Moody's", "AA- / Aa3"), ("Próximos resultados", "28-01-2027")]
     t = der.add_table(rows=len(filas), cols=2)
     for i, (a, b) in enumerate(filas):
@@ -410,43 +410,42 @@ def resumen():
     h1("1. Resumen de inversión")
     if CFA:
         cont(); datos_clave()
-    par("**Recomendamos MANTENER Meta Platforms (META US) con un precio objetivo a 12 meses de USD 690, 10,1% sobre el "
-        "precio de mercado de USD 626,42 del lunes 23-11-2026**, fecha a la que ajustamos todos los precios del "
-        "informe (regla del equipo; Anexo, Tabla {T:decisiones}) [[confirmar el cierre oficial del 23-11 en la captura: el libro "
-        "lo extrajo a las 14:00, y el cierre del viernes 20-11 fue USD 560,84]]. El horizonte es de 12 meses, al 23-11-2027. El precio objetivo pondera 20% nuestro DCF de flujo libre a la "
-        "firma llevado a 12 meses (USD 521) y 80% el P/E forward de los comparables Google y Amazon (19,7x) aplicado a la "
-        "utilidad por acción de consenso de 2027 (USD 732). Usamos 20/80 y no 50/50 porque el flujo libre de Meta es "
-        "impredecible: cayó en tres de los últimos cinco años y el consenso lo espera negativo entre 2026 y 2028. Con bandas de "
-        "±15%, un alza de 10,1% queda en la zona de Mantener (Figura 1).")
-    if not CFA:
-        par(REGLA_FECHA, tam=10)
-    captura("Bloomberg GP o DES de META US del 23-11-2026 con precio, fecha y capitalización bursátil visibles")
-    figuras(("F01", "El precio objetivo (USD 690) queda sobre el precio; el DCF solo daría Vender"),
-            ("F05", "Los métodos no coinciden: el precio está bajo el consenso y sobre el DCF"))
+    par("**Recomendamos MANTENER Meta Platforms (META US) con un precio objetivo a 12 meses de USD 656, 9,8% sobre el "
+        "cierre de USD 597,60 del lunes 23-11-2026**, fecha a la que ajustamos todos los precios del informe (regla del "
+        "equipo; Anexo, Tabla {T:decisiones}). El horizonte es de 12 meses, al 23-11-2027. El precio objetivo pondera 20% "
+        "nuestro DCF de flujo libre a la firma llevado a 12 meses (USD 551) y 80% el P/E forward mediano de los comparables "
+        "Google, Microsoft y Reddit (18,3x) aplicado a la utilidad por acción de consenso de 2027 (USD 682). Usamos 20/80 "
+        "porque el flujo libre de Meta es impredecible: cayó en tres de los últimos cinco años y el consenso lo espera "
+        "negativo entre 2026 y 2028. Con bandas de ±15%, un alza de 9,8% queda en la zona de Mantener (Figura 1).")
+    captura("Bloomberg HP de META US del 16 al 24-11-2026 con el cierre del 23-11 (USD 597,60) y la capitalización")
+    figuras(("F01", "El precio objetivo (USD 656) queda 9,8% sobre el precio"),
+            ("F05", "El objetivo queda entre el DCF y los múltiplos; el consenso queda muy arriba"))
     par("**Tesis.** Meta es líder del mercado publicitario mundial (26,8% de participación estimada para 2026, a la par de "
-        "Google) y su negocio es más rentable que el de sus comparables: margen operacional de 41,4% y ROIC de 24,0%, frente "
-        "a 32,0% y 20,3% de Google y 11,2% y 11,3% de Amazon. Aun así transa a 17,0 veces la utilidad esperada, bajo las "
-        "19,7 veces de sus comparables, porque el ciclo de inversión en infraestructura de IA consume la caja: el capex LTM "
-        "fue USD 104.438 millones y el consenso espera USD 218.930 millones en 2027. **Compartimos** con el mercado la calidad "
-        "del negocio; **cuestionamos** el precio objetivo de consenso de USD 843 (+34,5%; 73 recomendaciones de compra, 6 de "
-        "mantener y 1 de venta), que a nuestro juicio supone no restar la remuneración en acciones (USD 26.943 millones LTM, "
-        "11% de las ventas) y que el capex rendirá sin presionar el margen. A USD 626,42 el precio no ofrece un margen de "
-        "seguridad suficiente para comprar: el alza (10,1%) no supera el umbral de 15%.")
-    par("Declaramos una tensión: el DCF por sí solo indicaría VENDER (USD 521, −16,8%) y los múltiplos solos COMPRAR "
-        "(USD 732, +16,8%). La recomendación depende de la regla de ponderación y del set de comparables, ambas definidas por "
-        "el equipo (Figura 2; Anexo, Tabla {T:decisiones}).")
+        "Google) y su negocio es más rentable que el de sus comparables: margen operacional de 41,4% y ROIC de 24,0% en "
+        "2025. Aun así transa a 16,2 veces la utilidad esperada, bajo las 18,3 veces de sus comparables, porque el ciclo de "
+        "inversión en IA consume la caja (capex LTM de USD 104.438 millones; USD 218.930 millones esperados para 2027) y "
+        "porque enfrenta una exposición legal creciente: en el 3T26 registró un cargo de USD 9.890 millones por el acuerdo "
+        "con 52 fiscales estatales y en octubre un tribunal de Nuevo México le impuso una multa de USD 25.000 millones, que "
+        "apelará (10-Q 3T26, Nota 10). **Compartimos** con el mercado la calidad del negocio; **cuestionamos** el precio "
+        "objetivo de consenso de USD 843 (+41%; 73 recomendaciones de compra, 6 de mantener y 1 de venta), que equivale a "
+        "22,7 veces la utilidad de 2027, el múltiplo de Microsoft y no el de Google.")
+    par("**Dos métodos, una misma conclusión.** El DCF a 12 meses (USD 551, −7,8%) y los múltiplos (USD 682, +14,2%) "
+        "quedan, cada uno por separado, dentro de la banda de Mantener. El DCF marca el piso: con supuestos de consenso y la "
+        "remuneración en acciones como costo, el ciclo de capex no crea valor suficiente para justificar el precio. Los "
+        "múltiplos marcan el techo: Meta debería transar al menos como Google. Que ambos coincidan en la recomendación es el "
+        "argumento central de la tesis (Figura 2; Anexo, Tabla {T:decisiones}).")
     par("**Qué acercaría la acción al precio objetivo** (cada uno es una conjetura contrastable, no un hecho; "
         "Anexo, Tabla {T:conjeturas}):")
     vinetas(["Resultados del 4T26 (28-01-2027) con guía de capex 2027 bajo el consenso: un recorte de 20% sin perder "
-             "crecimiento subiría el precio objetivo a USD 708.",
-             "Normalización del gasto G&A, que en el 3T26 superó en USD 11.253 millones su mediana reciente.",
-             "Recuperación del múltiplo: el P/E forward de Meta cayó de 19,6x a 16,7x en 12 meses mientras la utilidad "
-             "esperada subió 12%; cerrar el descuento frente a sus comparables (19,7x) llevaría la acción cerca de USD 732."])
-    par("**Qué nos haría revisar la recomendación:** como 80% del valor viene de los múltiplos, pasaríamos a VENDER si el P/E "
-        "forward de los comparables cae bajo 14,4x (hoy 19,7x), y a COMPRAR si sube sobre 20,7x, o si se confirma que los "
-        "analistas suman de vuelta la remuneración en acciones (precio objetivo USD 754, +20,3%). Si el flujo libre se "
-        "estabilizara y la ponderación volviera a 50/50, el precio objetivo sería USD 627 (0,0%).")
-
+             "crecimiento subiría el precio objetivo a USD 675.",
+             "Que no se repitan cargos legales como el del 3T26: sin él, el margen operacional del trimestre habría sido "
+             "35,4% y no 20,1% (release 3T26, p. 1).",
+             "Cierre del descuento frente a sus comparables: el P/E forward de Meta cayó de 19,6x a 16,2x en 12 meses "
+             "mientras la utilidad esperada subía."])
+    par("**Qué nos haría revisar la recomendación:** como 80% del valor viene de los múltiplos, pasaríamos a COMPRAR si el "
+        "P/E forward mediano de los comparables sube sobre 19,4x (hoy 18,3x), por ejemplo si se usan solo Google y "
+        "Microsoft (USD 720), y a VENDER si cae bajo 13,4x. Si la prima de riesgo validada fuera 3,5%, el objetivo subiría "
+        "a USD 688 (+15,2%, en el límite de Comprar).")
 
 def industria():
     h1("2. Industria y posicionamiento competitivo")
@@ -512,7 +511,7 @@ def negocio():
     par("En los últimos doce meses (LTM, 4T25-3T26) Meta ingresó USD 241.606 millones, 27,5% más que el periodo previo. "
         "**La publicidad aporta 97,5%**; otros ingresos de FoA (mensajería de negocios, pagos) pesan 1,6% y crecen 65%, y RL "
         "solo 0,9% (Figura 7). FoA generó USD 98.177 millones de resultado operacional LTM y RL perdió USD 18.797 millones, "
-        "19% de lo que gana FoA (Anexo, Figura 16). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
+        "19% de lo que gana FoA (Anexo, Figura 18). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
         "23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura 8). Por cliente no hay concentración relevante: millones de "
         "anunciantes compran espacio [[verificar en 10-K: ningún cliente sobre 10% de los ingresos]].")
     figuras(("F02", "La publicidad genera 97,5% de los ingresos LTM (USD miles de MM)"),
@@ -560,11 +559,19 @@ def financiero():
     figuras(("F07", "Los ingresos se multiplican por 3,4 desde 2019; el margen LTM cae a 32,9%"),
             ("F03", "El margen cae a 20,1% en el 3T26: el G&A sube a 23% de las ventas (%)"))
     captura("Bloomberg FA, estado de resultados anual y trimestral")
-    par("**Recurrente versus extraordinario.** Separamos dos efectos atípicos: (i) el G&A del 3T26 superó en USD 11.253 "
-        "millones su mediana de los cuatro trimestres previos; sin ese exceso el margen del 3T26 habría sido 37,5% [[causa no "
-        "identificada: release 3T26]]; (ii) cargos y beneficios tributarios llevaron la tasa efectiva a 87,5% en el 3T25 y "
-        "−23,1% en el 1T26. Usamos como tasa normal el promedio de cinco años (19,0%), no la del LTM (4,6%). La parte "
-        "estructural del deterioro es el costo de ingresos, que subió de 18,0% a 20,7% de las ventas por la mayor depreciación.")
+    par("**Recurrente versus extraordinario.** Separamos tres partidas discretas identificadas en los 10-Q. (i) El G&A del "
+        "3T26 (USD 14.857 millones) incluye un cargo de USD 9.890 millones por el acuerdo de agosto de 2026 con 52 fiscales "
+        "estatales de EE. UU. por litigios de salud mental adolescente, que prevé pagos de hasta USD 18.590 millones (10-Q "
+        "3T26, Nota 10, p. 26-27; release 3T26, p. 1). Sin el cargo, el resultado operacional del 3T26 habría sido USD 22.880 "
+        "millones (margen de 35,4% frente a 20,1%) y la tasa efectiva 17%. Tratamos el monto como extraordinario, pero no la "
+        "exposición: quedan USD 5.300 millones contingentes no provisionados y una multa de USD 25.000 millones del caso de "
+        "Nuevo México, ordenada el 21-10-2026 y en apelación (Nota 10, p. 22), que llevamos a riesgos; las provisiones "
+        "legales ya registradas (USD 19.881 millones; Nota 8, p. 20) se restan como deuda en la valuación. (ii) En el 3T25 "
+        "Meta registró un cargo tributario de USD 15.930 millones por la ley OBBBA (10-Q 3T25, Nota 11, p. 29). (iii) En el "
+        "1T26 registró un beneficio de USD 8.030 millones por el alivio del impuesto mínimo corporativo; sin él su tasa habría "
+        "sido 14% (10-Q 1T26, Nota 10, p. 29, y MD&A, p. 32). Ambos efectos tributarios son no recurrentes: sin ellos, el "
+        "promedio de cinco años de la tasa efectiva es 15,3% y no 19,0%. La parte estructural del deterioro del margen es el "
+        "costo de ingresos, que subió de 18,0% a 20,7% de las ventas por la mayor depreciación.")
     h2("4.2 Generación de caja")
     par("El flujo operativo LTM fue USD 133.088 millones, pero el capex se triplicó, de USD 37.256 millones en 2024 a "
         "USD 104.438 millones, y el flujo libre bajó a USD 28.650 millones. El consenso proyecta capex de USD 139.369 millones "
@@ -575,14 +582,18 @@ def financiero():
             ("F16", "Neto de remuneración en acciones, el flujo libre LTM es casi cero (USD miles de MM)"))
     captura("Bloomberg FA, flujo de caja (flujo operativo, capex, SBC y recompras)")
     h2("4.3 Liquidez y endeudamiento: análisis horizontal")
-    par("El análisis horizontal (Figura 13; Anexo, Tablas {T:balance} y {T:horizontal}) muestra que Meta financia parte del "
-        "capex con deuda. La deuda financiera sin arrendamientos pasó de USD 581 millones en 2021 a USD 59.928 millones en "
-        "2025 y a USD 80.922 millones en el 3T26 (+35% en nueve meses), mientras la caja e inversiones de corto plazo subió "
-        "de USD 47.998 a 82.449 millones (+72% desde 2021). La deuda total equivale a 1,1 veces el EBITDA (0,3 veces en 2021) "
-        "y el gasto en intereses LTM (USD 2.778 millones) más que duplica el de 2025: la cobertura bajó de 104,8 veces en "
-        "2023 a 28,6 veces. La **liquidez** sigue holgada: la caja cubre 33 veces la deuda de corto plazo y, sin "
-        "arrendamientos, Meta está prácticamente en caja neta (−USD 1.527 millones); su clasificación es AA- (S&P) y Aa3 "
-        "(Moody's). [[Faltan activos y pasivos corrientes y el calendario de vencimientos: 10-Q 3T26 y Bloomberg DDIS.]]")
+    par("El análisis horizontal (Figura 13; Anexo, Tablas {T:balance}, {T:horizontal} y {T:liquidez}) muestra que Meta "
+        "financia parte del capex con deuda. Sus bonos pasaron de USD 59.000 millones a fines de 2025 a USD 84.000 millones "
+        "al 3T26, tras emitir USD 25.000 millones en mayo de 2026; la deuda financiera contable es USD 83.669 millones (10-Q "
+        "3T26, nota de deuda). La caja y los valores negociables suman USD 82.449 millones, por lo que la deuda neta sin "
+        "arrendamientos es de USD 1.220 millones. La deuda total con arrendamientos equivale a 1,1 veces el EBITDA (0,8 "
+        "veces sin arrendamientos) y la cobertura de intereses bajó de 104,8 veces en 2023 a 28,6 veces. La **liquidez** "
+        "sigue holgada, aunque se redujo: la razón corriente bajó de 2,60 a 1,90 veces, la prueba ácida de 2,42 a 1,67 veces "
+        "y el capital de trabajo de USD 66.886 a 56.889 millones, en parte por USD 11.577 millones de provisiones legales de "
+        "corto plazo. Los vencimientos son lejanos: USD 2.750 millones en 2027 y USD 10.250 millones entre 2027 y 2030, "
+        "cubiertos 8,0 veces por la caja; 88% vence después de 2030. Los bonos no tienen restricciones financieras y la "
+        "clasificación es AA- (S&P) y Aa3 (Moody's). Meta no recompró acciones en los nueve primeros meses de 2026 (10-Q "
+        "3T26, Nota 11).")
     figuras(("F23", "La deuda crece más rápido que la caja: deuda total / EBITDA de 0,3x a 1,1x"),)
     captura("Bloomberg FA, balance, y DDIS con vencimientos de deuda")
     h2("4.4 Ratios clave y drivers de la rentabilidad")
@@ -593,73 +604,84 @@ def financiero():
         "conserva el mayor margen y ROIC, pero es la que más capital necesita por dólar vendido (Figura 6).")
     h2("4.5 Proyecciones")
     par("Para 2027-2030 usamos el consenso de ventas, resultado operacional y capex; para 2031-2035, una convergencia propia: "
-        "el crecimiento converge al perpetuo, el capex baja a 22% de las ventas y la depreciación sube a 17%. La variación de "
+        "el crecimiento converge al perpetuo, el capex converge a 24,15% de las ventas y la depreciación a 17%, de modo que la "
+        "reinversión neta de 2035 (23,3% del NOPAT) sea coherente con el valor terminal (g / RONIC = 3,5% / 15%). La variación de "
         "capital de trabajo se supone cero y la remuneración en acciones se trata como costo de caja (Anexo, Tabla "
         "{T:proyeccion}). El flujo libre a la firma es negativo en 2027 y 2028 y positivo desde 2029; con el mismo resultado "
-        "operacional y capex, nuestro flujo queda unos USD 22.000 a 34.000 millones por año bajo el del consenso (Anexo, "
-        "Figura 17).")
+        "operacional y capex, nuestro flujo queda unos USD 16.000 a 30.000 millones por año bajo el del consenso (Anexo, "
+        "Figura 19).")
     captura("Bloomberg EE, estimaciones de consenso 2027-2030")
 
 
 def valuacion():
     h1("5. Valuación")
     h2("5.1 Método y ponderación")
-    par("Usamos dos métodos: un **DCF de flujo libre a la firma** en dos etapas (2027-2035 y perpetuidad), que captura el "
-        "retorno del ciclo de inversión, y **múltiplos comparables** (P/E forward de Google y Amazon; ByteDance no cotiza), "
-        "que reflejan cómo el mercado valora hoy negocios similares. La ponderación sigue una regla del equipo: si los flujos "
-        "son predecibles, 50% DCF y 50% múltiplos; si son impredecibles, 20% DCF y 80% múltiplos. El flujo libre de Meta es "
-        "**impredecible** (Anexo, Tabla {T:predictibilidad}): su variación anual tiene una desviación de 65 puntos "
-        "porcentuales (18 en el flujo operativo), cayó en tres de cinco años y el consenso lo espera negativo en 2026, 2027 y "
-        "2028. Además, 86% del valor empresa del DCF está en el valor terminal (Anexo, Figura 18). Por eso ponderamos 20/80.")
-    h2("5.2 Supuestos")
-    par("Usamos la WACC calculada en el modelo del equipo, 10,36%, sin métodos alternativos (Anexo, Tabla {T:wacc}): bono "
+    par("Usamos dos métodos: un **DCF de flujo libre a la firma** en dos etapas (2027-2035 y perpetuidad), que mide si el "
+        "ciclo de inversión crea valor, y **múltiplos comparables** (P/E forward), que reflejan cómo el mercado valora hoy "
+        "negocios de economía similar. La ponderación sigue una regla del equipo: si los flujos son predecibles, 50% DCF y "
+        "50% múltiplos; si son impredecibles, 20% DCF y 80% múltiplos. El flujo libre de Meta es **impredecible** (Anexo, "
+        "Tabla {T:predictibilidad}): su variación anual tiene una desviación de 65 puntos porcentuales (18 en el flujo "
+        "operativo), cayó en tres de cinco años y el consenso lo espera negativo en 2026, 2027 y 2028. Además, 86% del valor "
+        "empresa del DCF está en el valor terminal (Figura 14). Por eso ponderamos 20/80.")
+    figuras(("R09", "86% del valor empresa del DCF está en el valor terminal (USD miles de MM)"),)
+    h2("5.2 Supuestos y comparables")
+    par("Usamos la WACC calculada en el modelo del equipo, 10,35%, sin métodos alternativos (Anexo, Tabla {T:wacc}): bono "
         "del Tesoro a 10 años de 4,94%, beta ajustada a cinco años de 1,27, prima de riesgo de mercado de 4,5% [[citar su "
-        "fuente con fecha y captura]], costo del patrimonio de 10,64% y costo de la deuda después de impuestos de 4,70% con un "
-        "peso de 4,7%. El crecimiento perpetuo es 3,5% nominal y el retorno sobre capital nuevo 15%, igual al histórico. Para "
-        "los múltiplos usamos la mediana del P/E forward de Google (18,3x) y Amazon (21,0x), 19,7x, sobre la utilidad por "
-        "acción de consenso de 2027 (USD 37,20).")
-    captura("Bloomberg USGG10YR, BETA y RV (múltiplos de comparables)")
+        "fuente con fecha y captura]], costo del patrimonio de 10,64% y costo de la deuda después de impuestos de 4,91%. La "
+        "tasa de impuestos es 15,3%, el promedio de cinco años sin las partidas discretas de 2025 y 2026. El crecimiento "
+        "perpetuo es 3,5% nominal y el retorno sobre capital nuevo 15%, igual al histórico (15,7% entre 2023 y el LTM).")
+    par("**Comparables.** Elegimos con un criterio explícito: cumplir al menos dos de tres condiciones (publicidad sobre 50% "
+        "de los ingresos, escala global con infraestructura de IA propia y margen operacional sobre 20%). Cumplen Google "
+        "(tres de tres), Microsoft y Reddit; Amazon (publicidad 9,6% de sus ingresos según su 10-K 2025), Pinterest y Snap "
+        "cumplen una, y Trade Desk no tiene datos en nuestra base (Anexo, Tabla {T:seleccion}). La mediana del P/E forward es "
+        "18,3x, igual a la de Google, y el EV/EBITDA da un valor similar (USD 689 frente a 682). Descartamos la regresión del "
+        "P/E contra el crecimiento: con cuatro empresas (R² de 0,59) y Meta fuera del rango de la muestra, extrapolaría.")
+    captura("Bloomberg USGG10YR, BETA y RV (múltiplos de comparables al 23-11-2026)")
     h2("5.3 Del valor de la empresa al precio objetivo")
-    par("El valor presente de los flujos es USD 1.226.795 millones: −24.352 del 4T26, −100.701 de 2027-2030, +291.573 de "
-        "2031-2035 y +1.060.276 del valor terminal. Sumando la caja neta sin arrendamientos (USD 1.527 millones) y dividiendo "
-        "por 2.596 millones de acciones, el **valor DCF de hoy es USD 473 por acción**; llevado a 12 meses con el costo del "
-        "patrimonio y descontado el dividendo (USD 2,10), queda en USD 521. Por múltiplos: 19,7 × 37,20 = USD 732. "
-        "**Precio objetivo: 20% × 521 + 80% × 732 = USD 690.**")
+    par("El valor presente de los flujos es USD 1.298.811 millones: −23.410 del 4T26, −83.809 de 2027-2030, +293.266 de "
+        "2031-2035 y +1.112.764 del valor terminal. Restamos la deuda neta sin arrendamientos (USD 1.220 millones) y las "
+        "provisiones legales, que son pagos comprometidos fuera de los flujos proyectados (USD 19.881 millones), y dividimos "
+        "por las 2.556 millones de acciones del 10-Q del 3T26 (clase A y B): el **valor DCF de hoy es USD 500 por acción**. "
+        "No hay doble conteo de la remuneración en acciones: se resta en el flujo y usamos las acciones en circulación, no "
+        "las diluidas, porque el costo de las 134 millones de RSU sin consolidar ya está en los flujos futuros. Llevado a 12 "
+        "meses con el costo del patrimonio y descontado el dividendo (USD 2,10), queda en USD 551. Por múltiplos: "
+        "18,3 × 37,20 = USD 682. **Precio objetivo: 20% × 551 + 80% × 682 = USD 656.**")
     h2("5.4 Contraste con el mercado")
-    par("El precio de mercado queda sobre todo nuestro rango DCF base y bajo el precio objetivo de consenso (USD 843) "
-        "(Figura 2). Nuestra **conjetura** es que la mayor parte de la diferencia con el consenso se explica porque no resta la "
-        "remuneración en acciones: si la sumamos de vuelta, el DCF sube a USD 762. El DCF inverso indica qué hay que creer "
-        "para justificar USD 626,42 solo con flujos, una variable a la vez: un capex 2027-2030 37% bajo el consenso, un margen "
-        "7,4 puntos mayor, un WACC de 9,1% o un crecimiento 31% sobre el consenso (Anexo, Tabla {T:dcf_inverso}). En "
-        "múltiplos, Meta transa a 17,0x frente a 19,7x de sus comparables, y a 11,1x EV/EBITDA frente a 12,1x de Google y "
-        "9,8x de Amazon (Figura 6).")
+    par("El precio de mercado queda sobre nuestro DCF y bajo el valor por múltiplos (Figura 2). El objetivo de consenso "
+        "(USD 843) equivale a 22,7 veces el BPA de 2027; como el BPA de consenso ya resta la remuneración en acciones (Meta "
+        "no publica un BPA ajustado y el consenso de 2026 solo excluye el cargo legal), nuestra **conjetura** es que la "
+        "diferencia es de múltiplo y no de flujo: el consenso paga por Meta lo que el mercado paga por Microsoft. El DCF "
+        "inverso indica qué hay que creer para justificar USD 597,60 solo con flujos, una variable a la vez: un capex "
+        "2027-2030 23% bajo el consenso, un margen 4,4 puntos mayor, un WACC de 9,5%, un crecimiento 19% sobre el consenso "
+        "o un crecimiento perpetuo de 5,3% (Anexo, Tabla {T:dcf_inverso}). Meta transa a 16,2x utilidad esperada y a 10,4x "
+        "EV/EBITDA, frente a 18,3x y 12,1x de la mediana de sus comparables.")
     captura("Bloomberg ANR (precio objetivo de consenso y recomendaciones)")
     h2("5.5 Sensibilidad")
     figuras(("F06", "Valor DCF de hoy según WACC y crecimiento perpetuo (USD/acción)"),
             ("F11", "La prima de riesgo mueve el DCF más que cualquier supuesto operativo (USD/acción)"))
-    par("Un punto menos de WACC lleva el DCF a USD 589 y un punto más a USD 388 (Figura 14); la variable que más mueve el DCF "
-        "es la prima de riesgo, seguida de la beta y del crecimiento del consenso (Figura 15). Como el DCF pesa 20%, su efecto "
-        "sobre el precio objetivo es acotado (Anexo, Tabla {T:sensibilidad}): con prima de 3,5% el objetivo sube a USD 720 "
-        "(+15,0%, en el límite de Comprar) y con 5,5% baja a USD 669; el escenario bajista lo deja en USD 643 y el alcista en "
-        "USD 738 (Comprar). El supuesto decisivo es el múltiplo: con los cinco pares originales (incluye Microsoft, Snap y "
-        "Pinterest) el objetivo es USD 650, y si se agrega Microsoft a Google y Amazon, USD 730 (Comprar).")
-
+    par("Un punto menos de WACC lleva el DCF a USD 621 y un punto más a USD 408 (Figura 15); la variable que más mueve el "
+        "DCF es la prima de riesgo, seguida de la beta y del crecimiento del consenso (Figura 16). Como el DCF pesa 20%, su "
+        "efecto sobre el precio objetivo es acotado (Anexo, Tabla {T:sensibilidad}): con prima de 3,5% el objetivo sube a "
+        "USD 688 (+15,2%, en el límite de Comprar), con 5,5% baja a USD 634, y los escenarios bajista y alcista lo llevan a "
+        "USD 607 y 706. El supuesto decisivo es el set de comparables: con solo Google y Amazon el objetivo sería USD 696 y "
+        "con Google y Microsoft USD 720, ambos Comprar; con los cinco pares originales, USD 656.")
 
 def riesgos():
     h1("6. Riesgos de inversión")
     par("Cuantificamos cada riesgo como un cambio en el DCF de hoy y en el precio objetivo, de a uno y sin sumarlos (Anexo, "
-        "Tabla {T:riesgos}; matriz de probabilidad e impacto en Anexo, Figura 19). Las probabilidades son juicio del equipo "
+        "Tabla {T:riesgos}; matriz de probabilidad e impacto en la Figura 17). Las probabilidades son juicio del equipo "
         "[[por validar]].")
-    captura("10-K 2025, Item 1A (factores de riesgo) e Item 3 (procesos legales)")
+    captura("10-K 2025, Item 1A (factores de riesgo) e Item 3; 10-Q 3T26, Nota 10 (procesos legales)")
+    figuras(("F12", "Los riesgos de retorno del capex y de margen combinan mayor impacto y probabilidad"),)
     par("**El riesgo principal es de valoración relativa (R0):** con 80% del precio objetivo en múltiplos, una caída de 20% del "
-        "P/E de los comparables (de 19,7x a 15,7x) bajaría el objetivo "
-        "a USD 573 (−8,6%). Le sigue que el capex de 2027-2030 rinda solo su costo de capital (R1): el resultado operacional "
-        "debe llegar a USD 183.160 millones en 2030 para sostener el retorno de 14,5% del consenso; si no, el DCF cae USD 167 y el objetivo a USD 653. **Riesgos en contra de nuestra tesis** (al alza): que se confirme la lectura "
-        "del consenso sobre la remuneración en acciones (objetivo USD 754, Comprar), que el capex se recorte 20% sin perder "
-        "crecimiento (USD 708) o que la pérdida de Reality Labs se reduzca a la mitad (USD 697).")
+        "P/E de los comparables (de 18,3x a 14,7x) bajaría el objetivo a USD 547 (−8,5%). Le sigue que el capex de "
+        "2027-2030 rinda solo su costo de capital (R1): el DCF caería USD 178, aunque por su peso el objetivo solo bajaría a "
+        "USD 617. El riesgo legal (R6) ya no es ilustrativo: además de las provisiones que restamos, quedan USD 5.300 millones "
+        "contingentes del acuerdo multiestatal y la multa de USD 25.000 millones de Nuevo México en apelación, con una "
+        "provisión que Meta no revela (10-Q 3T26, Nota 10). **Riesgos en contra de nuestra tesis** (al alza): que el mercado "
+        "pague por Meta el múltiplo de Microsoft, como supone el consenso (objetivo USD 784 con 22,7x), que el capex se recorte "
+        "20% sin perder crecimiento (USD 675) o que la pérdida de Reality Labs se reduzca a la mitad (USD 664).")
 
-
-# ------------------------------------------------------------------ anexos
 def anexos():
     cerrar()
     ACT["anexo"] = True
@@ -676,8 +698,7 @@ def anexos():
     h2("B. Figuras")
     figuras(("F19", "Reality Labs consume 19% del resultado operacional de FoA (USD miles de MM)"),
             ("F18", "Nuestro flujo libre está bajo el del consenso (USD miles de MM)"))
-    figuras(("R09", "86% del valor empresa del DCF está en el valor terminal (USD miles de MM)"),
-            ("F12", "Los riesgos de retorno del capex y de margen combinan mayor impacto y probabilidad"))
+
 
 
 def tablas_equipo():
@@ -692,35 +713,39 @@ def tablas_equipo():
         s_ = f"{abs(v):,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
         return ("−" if v < 0 else "") + s_
 
-    diferir("decisiones", "Decisiones del equipo: definidas y pendientes",
+    diferir("decisiones", "Decisiones del equipo",
             ["ID", "Decisión", "Criterio adoptado", "Estado"],
-            [["D08", "Fecha de los precios", "Todos los precios y múltiplos al lunes 23-11-2026 (declarado)", "Definida"],
+            [["D08", "Fecha de los precios", "Cierre del lunes 23-11-2026: USD 597,60 (declarado)", "Definida"],
              ["D04", "Ponderación DCF / múltiplos", "Flujos impredecibles → 20% DCF y 80% múltiplos (predecibles: 50/50)", "Definida"],
-             ["D09", "Comparables", "Google y Amazon (ByteDance no cotiza); 5 pares como sensibilidad", "Definida"],
-             ["D02", "Tasa de descuento", "WACC del modelo (10,36%), sin métodos alternativos", "Definida; citar fuente de la prima"],
-             ["D01", "Remuneración en acciones", "Costo de caja (sumada: DCF USD 762)", "Por aprobar"],
+             ["D09", "Comparables de valoración", "Google, Microsoft y Reddit: ≥2 de 3 criterios (Tabla de selección)", "Definida"],
+             ["D02", "Tasa de descuento", "WACC del modelo (10,35%), sin métodos alternativos", "Definida; citar fuente de la prima"],
+             ["D01", "Remuneración en acciones", "Costo de caja; acciones en circulación (sin doble conteo)", "Definida"],
+             ["D05 / D06", "Puente de valor / acciones", "Sin arrendamientos; provisiones legales como deuda; 2.556 MM (10-Q)", "Definida"],
+             ["D07", "3T26 e impuestos atípicos", "Reportado y ajustado; causas en los 10-Q", "Definida"],
              ["D03", "Capex 2027-2030", "Consenso; revisar con la guía del 4T26", "Por aprobar"],
-             ["D07", "3T26 e impuestos atípicos", "Mostrar reportado y ajustado", "Por aprobar"],
-             ["D10", "Crecimiento perpetuo / RONIC", "3,5% y 15%", "Por aprobar"],
-             ["D05 / D06", "Arrendamientos / acciones", "Excluir arrendamientos operativos; 2.596 MM de acciones", "Por aprobar"]],
+             ["D10", "Crecimiento perpetuo / RONIC", "3,5% y 15%; capex de largo plazo 24,15% de las ventas", "Por aprobar"]],
             anchos=(1.8, 4.2, 8.0, 3.6), tam=8.5, nota=None)
     diferir("conjeturas", "Conjeturas contrastables (no son hechos; efectos de a una, no aditivos; DCF base con SBC como costo)",
-            ["ID", "Conjetura", "Postura", "Efecto DCF", "Qué la refutaría"],
-            [["C01", "El consenso no resta la remuneración en acciones", "En contra", "+288", "DCF con SBC a >15% del objetivo de consenso"],
-             ["C03", "El capex 2027-30 rendirá claramente sobre el WACC", "En contra", "+31 / −167", "Res. operacional 2027E < USD 90.000 MM"],
-             ["C02", "El precio supone menos capex o más margen, no más crecimiento", "Neutral", "+153", "DCF a <5% del precio"],
-             ["C06", "Margen de largo plazo 5 pp bajo consenso", "A favor", "−104", "Margen ≥40% dos trimestres seguidos"],
-             ["C04", "La baja es del múltiplo y puede revertir", "En contra", "+97*", "BPA 2027 cae >5% tras el 4T26"],
-             ["C12", "El capex puede recortarse 20% (bloqueada)", "En contra", "+83", "Guía 2027 ≥ consenso"],
-             ["C11", "El crecimiento superará al consenso en 15%", "En contra", "+71", "Un trimestre bajo consenso"],
-             ["C08", "Más deuda y menos recompras elevan la beta", "A favor", "−65", "Flujo libre 2027E positivo"],
-             ["C09", "La doble clase justifica +0,5 pp de costo de capital", "A favor", "−46", "Sin descuento vs comparables"],
-             ["C05", "El G&A extra del 3T26 es recurrente", "A favor", "−39", "G&A 4T26 < USD 5.400 MM × 1,5"],
-             ["C07", "Reducir a la mitad la pérdida de RL agrega valor", "En contra", "+33", "Pérdida trimestral ≥ USD 4.000 MM"],
-             ["C10", "Contingencias legales ≥ USD 30.000 MM (bloqueada)", "A favor", "−12", "Provisiones + exposición < USD 10.000 MM"]],
-            anchos=(1.1, 6.3, 1.7, 1.8, 5.1), tam=8,
-            nota="Postura respecto de la tesis «a USD 626,42 el precio no ofrece margen de seguridad suficiente». *C04 se mide contra "
-                 "el precio, no contra el DCF.")
+            ["ID", "Conjetura", "Postura", "Efecto", "Qué la refutaría"],
+            [["C01", "La brecha con el consenso es de múltiplo: USD 843 = 22,7x el BPA 2027 (P/E de MSFT)", "En contra",
+              "Obj. USD 784*", "P/E fwd de Meta > 20x sin alza del BPA"],
+             ["C03", "El capex 2027-30 rendirá claramente sobre el WACC", "En contra", "+33 / −178", "Res. operacional 2027E < USD 90.000 MM"],
+             ["C02", "El precio supone menos capex o más margen, no más crecimiento", "Neutral", "+98", "DCF a <5% del precio"],
+             ["C06", "Margen de largo plazo 5 pp bajo consenso", "A favor", "−110", "Margen sin cargos ≥40% dos trimestres"],
+             ["C04", "La baja es del múltiplo y puede revertir", "En contra", "+124*", "BPA 2027 cae >5% tras el 4T26"],
+             ["C12", "El capex puede recortarse 20% (bloqueada: sin guía)", "En contra", "+85", "Guía 2027 ≥ consenso"],
+             ["C11", "El crecimiento superará al consenso en 15%", "En contra", "+75", "Un trimestre bajo consenso"],
+             ["C08", "Más deuda y sin recompras elevan la beta", "A favor", "−69", "Flujo libre 2027E positivo"],
+             ["C09", "El control del fundador justifica +0,5 pp de costo de capital", "A favor", "−50", "Sin descuento vs comparables"],
+             ["C05", "Los costos legales siguen sobre su nivel histórico (G&A +USD 5.820 MM/año)", "A favor", "−21",
+              "G&A trimestral sin cargos < USD 5.400 MM en 2027"],
+             ["C07", "Reducir a la mitad la pérdida de RL agrega valor", "En contra", "+35", "Pérdida trimestral ≥ USD 4.000 MM"],
+             ["C10", "Contingencias no provisionadas de USD 30.300 MM se materializan", "A favor", "−12",
+              "Fallo favorable en Nuevo México y sin pagos contingentes"]],
+            anchos=(1.1, 6.6, 1.6, 1.9, 5.0), tam=8,
+            nota="Efecto en USD por acción sobre el DCF de hoy (USD 500). *C01 es precio objetivo con 22,7x; C04 se mide contra el "
+                 "precio (mediana propia de 19,6x). Postura respecto de la tesis «a USD 597,60 el precio no ofrece margen de "
+                 "seguridad suficiente para comprar». Fuente: Meta_Datos_Graficos.xlsx, Modelo_DCF; 10-Q 3T26.")
     diferir("pestel", "PESTEL: el entorno favorece a los líderes digitales, con más regulación",
             ["Factor", "Qué ocurre", "Efecto en Meta"],
             [["Político", "Presión regulatoria sobre grandes plataformas en EE. UU. y la UE; situación de TikTok en EE. UU.", "Mixto: límites a adquisiciones; posible ganancia de audiencia"],
@@ -741,7 +766,10 @@ def tablas_equipo():
             anchos=(4.6, 2.2, 10.8), tam=8.5,
             nota="Cuota de las cuatro mayores: 70,1% (Meta 26,8%, Google 26,4%, Amazon 9,0%, ByteDance 7,9%; 2026e) "
                  "[[fuente de las cuotas]]. Elaboración propia.")
-    m, g, a = P["META US Equity"], P["GOOGL US Equity"], P["AMZN US Equity"]
+    m, g, a = dict(P["META US Equity"]), P["GOOGL US Equity"], P["AMZN US Equity"]
+    m["P/E fwd (x)"] = valor_meta.PRECIO / (626.42 / P["META US Equity"]["P/E fwd (x)"])          # al cierre del 23-11
+    ebitda_fwd = P["META US Equity"]["EV actual (USD MM)"] / P["META US Equity"]["EV/EBITDA fwd (x)"]
+    m["EV/EBITDA fwd (x)"] = (valor_meta.PRECIO * valor_meta.ACCIONES + 112095 + 2747 - 82449) / ebitda_fwd
     fila = lambda nombre, f, d=1: [nombre] + [n(f(x), d) for x in (m, g, a)] + ["n.d."]
     diferir("comparables", "Comparables: ratios clave y drivers de rentabilidad",
             ["", "Meta", "Google", "Amazon", "ByteDance"],
@@ -761,6 +789,21 @@ def tablas_equipo():
             anchos=(5.0, 3.3, 3.1, 3.1, 3.1), tam=8,
             nota="Bloomberg, hoja Pares (día de extracción); ingresos publicitarios y cuotas: datos del equipo [[citar fuente]]. "
                  "ByteDance no cotiza. Drivers: 10-K 2025 de cada empresa [[captura]].")
+    diferir("seleccion", "Selección de comparables de valoración: criterio explícito (≥2 de 3)",
+            ["Empresa", "Publicidad / ingresos", "Escala global", "Margen op. ≥20%", "Cumple", "P/E fwd", "EV/EBITDA fwd"],
+            [["Google", "73% (10-K 2025)", "Sí", "Sí (32,0%)", "3/3", "18,3x", "12,1x"],
+             ["Microsoft", "Baja [verificar 10-K]", "Sí", "Sí (46,8%)", "2/3", "22,7x", "13,8x"],
+             ["Reddit", "Mayoritaria [verificar 10-K]", "No", "Sí (20,1%)", "2/3", "11,9x", "7,2x"],
+             ["Amazon", "9,6% (10-K 2025)", "Sí", "No (11,2%)", "1/3", "21,0x", "9,8x"],
+             ["Pinterest", "Mayoritaria [verificar 10-K]", "No", "No (7,6%)", "1/3", "8,9x", "6,1x"],
+             ["Snap", "Mayoritaria [verificar 10-K]", "No", "No (−9,0%)", "1/3", "7,6x", "5,9x"],
+             ["Trade Desk", "Ad-tech (intermediario)", "No", "n.d.", "Sin datos", "n.d.", "n.d."],
+             ["Mediana elegidos", "", "", "", "", "18,3x", "12,1x"],
+             ["Valor por acción de Meta", "", "", "", "", "USD 682", "USD 689"]],
+            anchos=(2.6, 3.6, 1.9, 2.4, 1.6, 1.6, 2.0), tam=8, resaltar=(8, 9),
+            nota="Múltiplos de Bloomberg al 23-11-2026 (Pares y lista BLOOMBERG_PEERS). Publicidad / ingresos: 10-K 2025 de Alphabet "
+                 "(294.691 / 402.836) y Amazon (68.635 / 716.924). Sensibilidad: sin Reddit (margen en el límite) la mediana es "
+                 "20,5x (USD 763). Trade Desk: captura =BDP(\"TTD US Equity\",\"BEST_PE_RATIO\").")
     diferir("vrio", "VRIO: la red de usuarios y los datos propios son la ventaja sostenible",
             ["Recurso o capacidad", "Valioso", "Raro", "Difícil de imitar", "Organizado", "Resultado"],
             [["Red de usuarios de Facebook, Instagram y WhatsApp", "Sí", "Sí", "Sí", "Sí", "Ventaja sostenible"],
@@ -818,59 +861,61 @@ def tablas_equipo():
             [["Ventas", "313,6", "375,3", "443,9", "505,8", "565,9", "621,2", "668,9", "706,3", "731,1"],
              ["Crecimiento", "—", "19,7%", "18,3%", "14,0%", "11,9%", "9,8%", "7,7%", "5,6%", "3,5%"],
              ["Margen operacional", "33,2%", "33,6%", "35,5%", "36,2%", "36,2%", "36,2%", "36,2%", "36,2%", "36,2%"],
-             ["Capex", "218,9", "239,3", "230,4", "235,1", "235,3", "227,9", "212,7", "190,0", "160,8"],
-             ["Flujo libre a la firma", "−80,8", "−58,0", "1,4", "34,0", "57,9", "85,5", "115,6", "146,9", "177,8"]],
+             ["Capex", "218,9", "239,3", "230,4", "235,1", "237,7", "233,2", "221,3", "202,1", "176,6"],
+             ["Flujo libre a la firma", "−77,0", "−53,3", "7,2", "40,8", "63,1", "88,5", "115,9", "144,2", "171,9"]],
             tam=8.5, anchos=[3.4] + [1.4] * 9,
-            nota="2027-2030: consenso de Bloomberg (media); 2031-2035: convergencia del equipo. Flujo con la remuneración en "
-                 "acciones como costo. " + FUENTE)
-    diferir("wacc", "WACC del modelo: 10,36%",
+            nota="2027-2030: consenso de Bloomberg (media); 2031-2035: convergencia del equipo (capex a 24,15% y D&A a 17% de las "
+                 "ventas; tasa de impuestos 15,3%). Flujo con la remuneración en acciones como costo. " + FUENTE)
+    diferir("wacc", "WACC del modelo: 10,35%",
             ["Componente", "Valor", "Fuente o criterio"],
             [["Tasa libre de riesgo (UST 10 años)", "4,94%", "Bloomberg, 20-11-2026 (último dato antes del 23-11)"],
              ["Beta ajustada 5 años semanal vs S&P 500", "1,27", "Bloomberg (WACC!B10)"],
              ["Prima de riesgo de mercado", "4,50%", "Modelo del equipo [[citar fuente con fecha]]"],
              ["Costo del patrimonio (Ke)", "10,64%", "CAPM"],
-             ["Costo de la deuda después de impuestos", "4,70%", "5,80% (Bloomberg WACC) × (1 − 19,0%)"],
-             ["Peso de la deuda", "4,74%", "Deuda sin arrendamientos / (deuda + capitalización)"],
-             ["WACC", "10,36%", "Calculada en el modelo; sin métodos alternativos"],
-             ["Crecimiento perpetuo nominal / RONIC", "3,5% / 15%", "Juicio del equipo; ROIC incremental histórico 15%"]],
+             ["Costo de la deuda después de impuestos", "4,91%", "5,80% (Bloomberg WACC) × (1 − 15,3%)"],
+             ["Peso de la deuda", "5,19%", "Bonos 83.669 / (bonos + capitalización a USD 597,60)"],
+             ["WACC", "10,35%", "Calculada en el modelo; sin métodos alternativos"],
+             ["Crecimiento perpetuo nominal / RONIC", "3,5% / 15%", "Juicio del equipo; ROIC incremental 2023-LTM 15,7%"]],
             anchos=(6.5, 2.2, 8.9), resaltar=(7,))
-    diferir("dcf_inverso", "DCF inverso: qué hay que creer para justificar USD 626,42 (una variable a la vez)",
-            ["Variable", "Base", "Implícito en el precio"],
-            [["WACC", "10,36%", "9,10%"], ["Margen operacional 2030", "36,2%", "43,6%"],
-             ["Capex 2027-2030 vs consenso", "1,00x", "0,63x"], ["Crecimiento vs consenso", "1,00x", "1,31x"],
-             ["Crecimiento perpetuo", "3,5%", "Sin solución entre 0% y 6%"], ["RONIC", "15%", "Sin solución entre 4% y 200%"]],
-            anchos=(6.5, 3, 6.5))
-    diferir("sensibilidad", "Sensibilidad del precio objetivo (20% DCF y 80% múltiplos): el múltiplo decide",
-            ["Cambio (uno a la vez)", "Precio objetivo", "vs precio", "Recomendación"],
-            [["Base (Google y Amazon; 20/80)", "USD 690", "+10,1%", "Mantener"],
-             ["Prima de riesgo 3,5%", "USD 720", "+15,0%", "Comprar (límite)"],
-             ["Prima de riesgo 5,5%", "USD 669", "+6,7%", "Mantener"],
-             ["Escenario bajista del DCF", "USD 643", "+2,7%", "Mantener"],
-             ["Escenario alcista del DCF", "USD 738", "+17,8%", "Comprar"],
-             ["Cinco pares (con MSFT, SNAP, PINS)", "USD 650", "+3,8%", "Mantener"],
-             ["Google, Amazon y Microsoft", "USD 730", "+16,5%", "Comprar"],
-             ["P/E de comparables −20% (15,7x)", "USD 573", "−8,6%", "Mantener"],
-             ["Ponderación 50/50 (flujos predecibles)", "USD 627", "0,0%", "Mantener"],
-             ["Solo DCF (100%)", "USD 521", "−16,8%", "Vender"],
-             ["Solo múltiplos (100%)", "USD 732", "+16,8%", "Comprar"]],
+    diferir("dcf_inverso", "DCF inverso: qué hay que creer para justificar USD 597,60 (una variable a la vez)",
+            ["Variable", "Base", "Implícito en el precio", "Implícito en el objetivo de consenso (USD 843)"],
+            [["WACC", "10,35%", "9,53%", "8,15%"], ["Margen operacional (todos los años)", "Consenso", "+4,4 pp", "+15,6 pp"],
+             ["Capex 2027-2030 vs consenso", "1,00x", "0,77x", "—"], ["Crecimiento 2027-2030 vs consenso", "1,00x", "1,19x", "1,58x"],
+             ["Crecimiento perpetuo", "3,5%", "5,3%", "—"], ["RONIC", "15%", "57%", "—"]],
+            anchos=(5.5, 2.4, 3.6, 5.6), nota="Resuelto por bisección sobre el Modelo_DCF corregido. " + FUENTE)
+    diferir("sensibilidad", "Sensibilidad del precio objetivo (20% DCF y 80% múltiplos): el set de comparables decide",
+            ["Cambio (uno a la vez)", "Precio objetivo", "vs USD 597,60", "Recomendación"],
+            [["Base (Google, Microsoft y Reddit; 20/80)", "USD 656", "+9,8%", "Mantener"],
+             ["Prima de riesgo 3,5%", "USD 688", "+15,2%", "Comprar (límite)"],
+             ["Prima de riesgo 5,5%", "USD 634", "+6,0%", "Mantener"],
+             ["Escenario bajista del DCF", "USD 607", "+1,6%", "Mantener"],
+             ["Escenario alcista del DCF", "USD 706", "+18,2%", "Comprar"],
+             ["Comparables: Google y Amazon", "USD 696", "+16,4%", "Comprar"],
+             ["Comparables: Google y Microsoft (sin Reddit)", "USD 720", "+20,5%", "Comprar"],
+             ["Cinco pares originales", "USD 656", "+9,8%", "Mantener"],
+             ["P/E de comparables −20% (14,7x)", "USD 547", "−8,5%", "Mantener"],
+             ["Ponderación 50/50 (o por inversa de varianza)", "USD 617", "+3,2%", "Mantener"],
+             ["Solo DCF (100%)", "USD 551", "−7,8%", "Mantener"],
+             ["Solo múltiplos (100%)", "USD 682", "+14,2%", "Mantener"]],
             anchos=(7, 3, 2.5, 3.5), resaltar=(1,),
-            nota="Bandas: Comprar sobre +15%, Vender bajo −15%. Escenario bajista: crecimiento ×0,85, margen −4 pp, capex ×1,10, "
-                 "RONIC 12%, g 3,0%; alcista: ×1,10, +3 pp, ×0,85, 20%, 3,5%. " + FUENTE)
+            nota="Bandas: Comprar sobre +15%, Vender bajo −15%; Comprar exige un P/E de comparables sobre 19,4x y Vender bajo 13,4x. "
+                 "Escenario bajista: crecimiento ×0,85, margen −4 pp, capex ×1,10, RONIC 12%, g 3,0%; alcista: ×1,10, +3 pp, ×0,85, "
+                 "20%, 3,5%. " + FUENTE)
     diferir("riesgos", "Riesgos priorizados: transmisión, impacto y mitigación",
             ["Riesgo", "Cómo se transmite", "Prob.", "Efecto DCF / P. obj.", "Mitigación y exposición remanente"],
-            [["R0 Compresión del múltiplo de comparables (−20%)", "80% del objetivo depende del P/E de Google y Amazon", "Media", "— / USD 573",
+            [["R0 Compresión del múltiplo de comparables (−20%)", "80% del objetivo depende del P/E de comparables", "Media", "— / USD 547",
               "Ninguna propia: depende del mercado. Persiste completa"],
-             ["R1 El capex no rinde sobre el WACC", "Mayor depreciación sin ingresos: margen −5,8 pp", "Media", "−167 / USD 653",
+             ["R1 El capex no rinde sobre el WACC", "Mayor depreciación sin ingresos: margen −5,8 pp", "Media", "−178 / USD 617",
               "Capex parcialmente discrecional [[guía 2027]]. Persiste: contratos de largo plazo"],
-             ["R2 Margen estructural 5 pp bajo consenso", "Costo de ingresos y D&A crecientes", "Media", "−104 / USD 667",
+             ["R2 Margen estructural 5 pp bajo consenso", "Costo de ingresos y D&A crecientes", "Media", "−110 / USD 632",
               "Eficiencia en IA y precio por anuncio. Persiste: depreciación comprometida"],
-             ["R4 Más deuda y menos recompras (beta 1,44)", "Flujo negativo 2026-28: mayor riesgo percibido", "Media", "−65 / USD 676",
-              "Rating AA-, caja neta sin arrendamientos"],
-             ["R5 Gobierno: control del fundador", "60,8% del voto; prima de 0,5 pp", "Baja", "−46 / USD 680",
+             ["R4 Más deuda y sin recompras (beta 1,44)", "Flujo negativo 2026-28: mayor riesgo percibido", "Media", "−69 / USD 641",
+              "Rating AA-, bonos sin restricciones, 88% vence después de 2030"],
+             ["R5 Gobierno: control del fundador", "60,8% del voto; prima de 0,5 pp", "Baja", "−50 / USD 645",
               "Directorio con 11 independientes. Persiste: control"],
-             ["R3 G&A del 3T26 recurrente", "Costos legales o generales cada año", "Media", "−39 / USD 681", "[[causa en el release 3T26]]"],
-             ["R6 Contingencias legales y regulatorias", "Multas, límites al uso de datos", "Media", "−12 / USD 687",
-              "[[provisiones en 10-K; USD 30.000 MM ilustrativo]]"]],
+             ["R3 Costos legales recurrentes", "G&A sin cargos +USD 5.820 MM al año", "Media", "−21 / USD 651", "Provisiones de USD 19.881 MM ya restadas"],
+             ["R6 Contingencias no provisionadas", "USD 5.300 MM del acuerdo + multa de USD 25.000 MM (apelación)", "Media", "−12 / USD 653",
+              "Apelación; provisión de Nuevo México no revelada (10-Q 3T26, Nota 10)"]],
             anchos=(3.8, 3.9, 1.3, 2.6, 6.0), tam=8.5)
 
 
@@ -964,6 +1009,8 @@ def tablas_eeff():
     arr = [x + y for x, y in zip(g("Arrendamiento operativo — corto plazo"), g("Arrendamiento operativo — largo plazo"))]
     dtot = g("Deuda total (Bloomberg)")
     dfin = [d - r for d, r in zip(dtot, arr)]
+    dfin[-1] += 2747                       # 3T26: bonos corrientes que Bloomberg omite (10-Q 3T26, R53)
+    dtot = list(dtot); dtot[-1] += 2747
     dneta = [d - c for d, c in zip(dfin, caja2)]
     ebd = g("EBITDA (Bloomberg)", True)
     ro2 = g("Resultado operacional", True)
@@ -989,6 +1036,17 @@ def tablas_eeff():
             nota="Δ 2025: variación 2025 vs 2024; Δ 3T26: 3T26 (o LTM) vs 2025. Cobertura = resultado operacional / gasto por "
                  "intereses. [[Faltan activos y pasivos corrientes y vencimientos.]] Fuente: Bloomberg, EEFF_Anual y EEFF_Trim; "
                  "elaboración propia.")
+    diferir("liquidez", "Liquidez al 3T26: holgada, pero menor que a fines de 2025",
+            ["USD millones", "31-12-2025", "30-09-2026"],
+            [["Caja y equivalentes", "35.873", "11.222"], ["Valores negociables", "45.719", "71.227"],
+             ["Cuentas por cobrar", "19.769", "22.716"], ["Activo corriente", "108.722", "119.900"],
+             ["Cuentas por pagar", "8.894", "19.097"], ["Gastos devengados y otros (incl. provisiones legales)", "30.729", "41.392"],
+             ["Pasivo corriente", "41.836", "63.011"], ["Capital de trabajo", "66.886", "56.889"],
+             ["Razón corriente (x)", "2,60", "1,90"], ["Prueba ácida (x)", "2,42", "1,67"], ["Razón de caja (x)", "1,95", "1,31"],
+             ["Vencimientos de bonos 2027 / 2028 / 2029 / 2030 / después", "", "2.750 / 1.500 / 1.000 / 5.000 / 73.750"]],
+            anchos=(8.2, 3.2, 5.2), tam=8, resaltar=(9, 10),
+            nota="Fuente: 10-Q 3T26 (accesión 0001628280-26-066773, 22-10-2026), balance (R2) y nota de deuda (R53-R54). Prueba ácida = "
+                 "(caja + valores + cuentas por cobrar) / pasivo corriente.")
     ni, ven = g("Utilidad neta", True), g("Ingresos", True)
     act = g("Total activos")
     diferir("dupont", "DuPont: el ROE se sostiene con más apalancamiento mientras cae la rotación de activos",

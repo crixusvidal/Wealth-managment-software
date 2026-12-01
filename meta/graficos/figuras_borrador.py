@@ -132,20 +132,23 @@ def f05(wb):
                "P/E fwd propio 5 años (P25-P75)": "P/E propio 5 años", "Precio objetivo consenso (12m)": "Objetivo consenso",
                "Rango 52 semanas (cierres)": "Rango 52 semanas"}
     v = {r[0]: r for r in d}
-    p = valor_meta.pares(); acc, dn, bpa = 2596.224, 29646, V["bpa"]            # puente EV → acción del libro (deuda neta con arriendos)
+    p = valor_meta.pares(); acc, bpa = valor_meta.ACCIONES, V["bpa"]
+    dn = 112095 + 2747 - 82449 + 19881          # puente EV → acción: deuda con arrendamientos y bonos corrientes − caja + provisiones legales
     ebitda_fwd = p["META US Equity"]["EV actual (USD MM)"] / p["META US Equity"]["EV/EBITDA fwd (x)"]
     ev = sorted((p[t]["EV/EBITDA fwd (x)"] * ebitda_fwd - dn) / acc for t in valor_meta.COMPARABLES)
     pe = sorted(x * bpa for x in V["pe"].values())
-    v["P/E fwd pares (P25-P75)"] = [None, pe[0], V["mult"], pe[1]]
+    v["P/E fwd pares (P25-P75)"] = [None, pe[0], V["mult"], pe[-1]]
     v["EV/EBITDA fwd pares (P25-P75)"] = [None, ev[0], sum(ev) / 2, ev[1]]
-    nombres["P/E fwd pares (P25-P75)"] = "P/E GOOGL–AMZN"
-    nombres["EV/EBITDA fwd pares (P25-P75)"] = "EV/EBITDA GOOGL–AMZN"
+    import statistics as st_
+    v["EV/EBITDA fwd pares (P25-P75)"] = [None, ev[0], (st_.median([p[t]["EV/EBITDA fwd (x)"] for t in valor_meta.COMPARABLES]) * ebitda_fwd - dn) / acc, ev[-1]]
+    nombres["P/E fwd pares (P25-P75)"] = "P/E comparables"
+    nombres["EV/EBITDA fwd pares (P25-P75)"] = "EV/EBITDA comparables"
     mer = {r[0]: r[1] for r in valor_meta._bbg()["Mercado"].iter_rows(values_only=True) if r[0]}
     v["Rango 52 semanas (cierres)"] = [None, mer["Mínimo 52 semanas (BDP)"], None, mer["Máximo 52 semanas (BDP)"]]  # al 23-11-2026
     nombres["Rango 52 semanas (cierres)"] = "Rango 52 sem. (23-11-26)"
     filas = [(nombres[k], v[k][1], v[k][3], v[k][2] if k != "Rango 52 semanas (cierres)" else None) for k in orden]
-    fig = football(filas, L, precio=626.42, objetivo=V["objetivo"], alto=2.0, ancho=A,
-                    etiqueta_precio="Precio 626", etiqueta_objetivo=f"Objetivo {num(V['objetivo'], L)}")
+    fig = football(filas, L, precio=valor_meta.PRECIO, objetivo=V["objetivo"], alto=2.0, ancho=A,
+                    etiqueta_precio=f"Precio {num(valor_meta.PRECIO, L)}", etiqueta_objetivo=f"Objetivo {num(V['objetivo'], L)}")
     return izq(fig, 0.40, 0.95)
 
 
@@ -198,14 +201,15 @@ def f11(wb):
     corto = {"Prima de riesgo ±1 pp": "Prima de riesgo ±1 pp", "Beta 1,44 / 1,09": "Beta 1,44 / 1,09",
              "Crecimiento consenso ×0,85 / ×1,15": "Crecimiento ×0,85/×1,15", "Capex 2027-30 ∓15%": "Capex 2027-30 ∓15%",
              "Margen operacional ±3 pp": "Margen ±3 pp", "RONIC 11% / 25%": "RONIC 11% / 25%",
-             "Crecimiento perpetuo ∓1 pp": "g perpetuo ∓1 pp", "Tasa de impuestos 22% / 16%": "Impuestos 22% / 16%"}
+             "Crecimiento perpetuo ∓1 pp": "g perpetuo ∓1 pp", "Tasa de impuestos 18% / 13%": "Impuestos 18% / 13%"}
     filas = [(corto.get(r[0], r[0]), r[1], r[2]) for r in d]
-    fig = tornado(filas, 473.12, L, alto=1.95, ancho=A, etiqueta_bajo="Desfavorable", etiqueta_alto="Favorable")
+    fig = tornado(filas, V["dcf"], L, alto=1.95, ancho=A, etiqueta_bajo="Desfavorable", etiqueta_alto="Favorable")
     ax = fig.axes[0]
-    ax.axvline(626.42, color=NEGRO, linewidth=0.8, linestyle=(0, (4, 2)), zorder=4)
-    ax.text(626.42, -1.0, "Precio 626", ha="center", fontsize=4.0, fontweight="bold", color=NEGRO)
-    ax.text(473.12, -1.0, "Base 473", ha="center", fontsize=4.0, fontweight="bold", color=NEGRO)
-    ax.set_xlim(330, 680)
+    ax.axvline(valor_meta.PRECIO, color=NEGRO, linewidth=0.8, linestyle=(0, (4, 2)), zorder=4)
+    ax.text(valor_meta.PRECIO, -1.0, f"Precio {num(valor_meta.PRECIO, L)}", ha="center", fontsize=4.0, fontweight="bold", color=NEGRO)
+    ax.text(V["dcf"], -1.0, f"Base {num(V['dcf'], L)}", ha="center", fontsize=4.0, fontweight="bold", color=NEGRO)
+    xs = [x for f in filas for x in f[1:]] + [valor_meta.PRECIO]
+    ax.set_xlim(min(xs) * 0.93, max(xs) * 1.05)
     ax.set_ylim(-1.3, len(filas) - 0.4)
     return izq(fig, 0.37)
 
@@ -338,6 +342,11 @@ def f21(wb):
 def f22(wb):
     """Panel de ratios clave: Meta frente a Google y Amazon (Bloomberg, Pares)."""
     p = valor_meta.pares()
+    meta = dict(p["META US Equity"])                         # múltiplos de Meta al cierre del 23-11-2026 (regla D08)
+    ebitda_fwd = meta["EV actual (USD MM)"] / meta["EV/EBITDA fwd (x)"]
+    meta["P/E fwd (x)"] = valor_meta.PRECIO / (626.42 / meta["P/E fwd (x)"])
+    meta["EV/EBITDA fwd (x)"] = (valor_meta.PRECIO * valor_meta.ACCIONES + 112095 + 2747 - 82449) / ebitda_fwd
+    p["META US Equity"] = meta
     emp = [("META US Equity", "Meta"), ("GOOGL US Equity", "Google"), ("AMZN US Equity", "Amazon")]
     paneles = [("Margen operacional, %", lambda r: r["Margen operacional (%)"], 0),
                ("ROIC, %", lambda r: r["ROIC (%)"], 0),

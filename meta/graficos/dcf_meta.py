@@ -41,9 +41,12 @@ class Supuestos:
     oneoff: float = 0.0             # cargo deducido del patrimonio (p. ej. contingencias legales)
     caja: float = 82449             # caja + valores negociables
     acciones: float = 2596.224
+    wacc_fijo: float = 0.0          # si > 0, reemplaza el WACC calculado (DCF inverso)
 
 
 def wacc(s: Supuestos):
+    if s.wacc_fijo > 0:
+        return s.wacc_fijo
     wd = s.deuda / (s.deuda + s.cap)
     return (1 - wd) * (s.rf + s.beta * s.erp) + wd * s.kd * (1 - s.tax)
 
