@@ -17,6 +17,8 @@ Vigente: `meta/informe/Meta_Informe_CFA_v3` (top-down; 20% DCF / 80% múltiplos 
 - [ ] Área apilada de participación (Figura 4): es sobre Meta + Google + Amazon (10-K, cifras brutas). Para participación global con ByteDance y resto falta una serie oficial del mercado total por año.
 - [ ] Fuente oficial y fecha de las cuotas publicitarias 2026e (Meta 26,8%, Google 26,4%, Amazon 9,0%, ByteDance 7,9%).
 - [ ] Fuente de la prima de riesgo de 4,5% que usa la WACC del modelo (10,36%).
+- [ ] URGENTE: el precio de USD 626,42 podría estar desactualizado (+11,7% sobre el cierre del 20-11 y coincide con el cierre del 16-11, 626,41). Captura `META US Equity HP <GO>` (16-11 a 24-11-2026) o `=BDH("META US Equity","PX_LAST","20261123","20261123")`. Si el cierre es < USD 600, la recomendación pasa a COMPRAR.
+- [ ] Aplicar hallazgos del 10-Q 3T26 (en espera de aprobación): cargo legal USD 9.890 MM en G&A, contingencias USD 5.300 MM + multa NM USD 25.000 MM, porción corriente de bonos USD 2.747 MM omitida por Bloomberg, razón corriente 1,90x, vencimientos; tasa normalizada 15,3% (etapa 2).
 - [ ] Regla D08: todos los precios al lunes 23-11-2026 (USD 626,42). Confirmar en la captura que es el cierre oficial del 23-11 (el libro lo extrajo a las 14:00; el cierre del 20-11 fue USD 560,84).
 - [ ] Decisiones por aprobar: D01, D03, D05-D07, D10 (D02, D04 y D09 definidas por el equipo).
 - [ ] Gerencia y directorio: verificar cambios posteriores al proxy del 16-04-2026.
