@@ -392,15 +392,60 @@ def f23(wb):
     return fig
 
 
+def f24(wb):
+    """Participación evolutiva (área apilada al 100%) de los ingresos publicitarios de Meta, Google y Amazon.
+    Real 2019-2025 (10-K), 2026e (datos del equipo) y proyección 2027E-2030E con la CAGR 2023-2026e de cada empresa."""
+    import csv
+    ruta = RAIZ / "modelos" / "ingresos_publicitarios.csv"
+    filas = [r for r in csv.DictReader(open(ruta, encoding="utf-8")) if not r["anio"].startswith("#")]
+    emp = ["Meta", "Google", "Amazon"]
+    anios = [int(r["anio"]) for r in filas]
+    v = {e: [float(r[e]) for r in filas] for e in emp}
+    ult = anios[-1]
+    i23, i26 = anios.index(2023), anios.index(2026)
+    for e in emp:                                            # proyección: CAGR 2023-2026e constante (ESTIMACIÓN DEL EQUIPO)
+        g = (v[e][i26] / v[e][i23]) ** (1 / 3) - 1
+        for k in range(1, 5):
+            v[e].append(v[e][i26] * (1 + g) ** k)
+    anios = anios + list(range(ult + 1, ult + 5))
+    tot = [sum(v[e][i] for e in emp) for i in range(len(anios))]
+    sh = {e: [v[e][i] / tot[i] * 100 for i in range(len(anios))] for e in emp}
+    fig = figura(1.9, A)
+    ax = ejes(fig, (0.08, 0.12, 0.74, 0.76))
+    cols = {"Meta": AZUL, "Google": NEGRO, "Amazon": tinte(AZUL_OSCURO, 0.45)}
+    ax.stackplot(anios, [sh[e] for e in emp], colors=[cols[e] for e in emp], edgecolor=BLANCO, linewidth=0.4, zorder=3)
+    ax.axvspan(2025.5, anios[-1] + 0.3, color=BLANCO, alpha=0.35, zorder=4, hatch="////", edgecolor=TINTA_SECUNDARIA, linewidth=0)
+    ax.axvline(2025.5, color=NEGRO, linewidth=0.6, linestyle=(0, (3, 2)), zorder=5)
+    ax.text(2025.6, 101.5, "Estimado / proyección →", fontsize=3.8, color=TINTA_SECUNDARIA, va="bottom")
+    acum = [0.0] * len(anios)
+    for e in emp:                                            # etiquetas: inicio, 2026e y último año, centradas en su banda
+        mid = [a_ + x / 2 for a_, x in zip(acum, sh[e])]
+        tc = BLANCO if e != "Amazon" else NEGRO
+        for i in (0, anios.index(2026)):
+            ax.text(anios[i] + (0.12 if i == 0 else 0), mid[i], num(sh[e][i], L, 0) + "%", fontsize=3.9, color=tc,
+                    fontweight="bold", va="center", ha="left" if i == 0 else "center", zorder=6)
+        ax.text(anios[-1] + 0.3, mid[-1], f"{e} {num(sh[e][-1], L, 0)}%", fontsize=4.2, fontweight="bold", va="center",
+                color=cols[e] if e != "Amazon" else AZUL_OSCURO, clip_on=False)
+        acum = [a_ + x for a_, x in zip(acum, sh[e])]
+    ax.set_xlim(anios[0], anios[-1]); ax.set_ylim(0, 100)
+    ax.set_xticks(anios, [str(a) if a <= 2025 else (f"{a}e" if a == 2026 else f"{a}E") for a in anios], fontsize=3.7)
+    ax.set_ylabel("% de los ingresos publicitarios del grupo", fontsize=3.9, color=TINTA_SECUNDARIA)
+    return fig
+
+
 FIGURAS = {"F01": f01, "F02": f02, "F03": f03, "F04": f04, "F05": f05, "F06": f06, "F07": f07, "F08": f08, "F11": f11,
-           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23}
+           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24}
 
 
 def main(libro=LIBRO, salida=SALIDA):
     wb = openpyxl.load_workbook(libro, data_only=True)
     Path(salida).mkdir(parents=True, exist_ok=True)
     for cod, fn in FIGURAS.items():
-        guardar(fn(wb), Path(salida) / f"{cod}.png")
+        try:
+            guardar(fn(wb), Path(salida) / f"{cod}.png")
+        except FileNotFoundError as e:                       # p. ej. F24 sin modelos/ingresos_publicitarios.csv
+            print("omitida", cod, "→", e.filename)
+            continue
         print("ok", cod)
 
 
