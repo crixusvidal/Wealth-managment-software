@@ -18,8 +18,11 @@ meta/
     META_Bloomberg_RC_VF.xlsx   libro original de Bloomberg (EEFF, pares, mercado)
     datos_10k/                  cifras tomadas de los 10-K, con su fuente en cada CSV
   valuacion/
+    contexto_llm.py             genera contexto_llm/cifras_clave_meta.md desde el modelo
     dcf_meta.py                 réplica en Python del Modelo_DCF (verificada contra el Excel)
     valor_meta.py               precio objetivo con las reglas del equipo (precio, comparables, ponderación)
+  contexto_llm/
+    cifras_clave_meta.md        cifras vigentes con fuente, para subir a un chat (se regenera; no se edita)
   graficos/
     estilo_meta.py              paleta #0082fb / #0064e0 + negro + blanco, formato de números
     plantillas.py               barras, líneas, cascada, football field, tornado, mapa de calor…
@@ -36,6 +39,7 @@ meta/
 ```
 cd meta/graficos && python3 figuras_borrador.py
 cd ../informe   && python3 armar_borrador.py --cfa      # escribe en informe/vigente/
+cd ../valuacion && python3 contexto_llm.py              # actualiza contexto_llm/ (correr tras cada cambio de cifras)
 ```
 (`generar_todo.sh` en la raíz hace lo mismo.)
 
