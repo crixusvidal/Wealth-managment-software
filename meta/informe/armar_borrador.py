@@ -48,7 +48,7 @@ ORDEN_TABLAS = ["decisiones", "fuentes", "conjeturas", "vrio", "foda", "gobierno
 TNUM = {k: i + 1 for i, k in enumerate(ORDEN_TABLAS)}
 PEND = {}
 LIBRO_BBG = AQUI.parent / "modelos" / "META_Bloomberg_RC_VF.xlsx"
-FNUM = {k: i + 1 for i, k in enumerate(['F01', 'F05', 'F26', 'F13', 'F21', 'F24', 'F04', 'F22', 'F07', 'F03', 'F25', 'F08', 'F16', 'F23', 'R09', 'F28', 'F27', 'F12', 'F19', 'F18'])}
+FNUM = {k: i + 1 for i, k in enumerate(['F01', 'F05', 'F26', 'F13', 'F21', 'F24', 'F04', 'F22', 'F07', 'F03', 'F25', 'X01', 'F08', 'F16', 'F23', 'X05', 'R09', 'F28', 'X04', 'F27', 'X02', 'F12', 'X03', 'F18'])}
 ACT = {"izq": None, "der": None, "anexo": False, "usados": set()}
 
 
@@ -212,7 +212,7 @@ def figuras(*pares, ancho_cfa=None):
             q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0
             runs(q, FUENTE, tam=7)
         return nfig[0]
-    ancho = (Inches(2.55) if CFA else Inches(3.0)) if len(pares) == 2 else Inches(3.4)
+    ancho = (Inches(2.55) if CFA else Inches(3.0)) if len(pares) == 2 else (Inches(2.6) if CFA else Inches(3.4))
     t = doc.add_table(rows=1, cols=len(pares))
     sin_bordes(t)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -229,6 +229,19 @@ def figuras(*pares, ancho_cfa=None):
     fila = t.rows[0]._tr
     trPr = fila.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
     return nfig[0]
+
+
+def fig_ancha(clave, archivo, titulo, ancho=Inches(5.4)):
+    """Figura 16:9 a ancho de página, fuera de los bloques de dos celdas (ya trae su título y su fuente dentro)."""
+    cerrar()
+    nfig[0] += 1
+    assert FNUM[clave] == nfig[0], f"orden de figuras: {clave} es la {nfig[0]} y FNUM dice {FNUM[clave]}"
+    p = doc.add_paragraph(); p.paragraph_format.line_spacing = 1.0; p.paragraph_format.keep_with_next = True
+    p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(0)
+    runs(p, f"**Figura {nfig[0]}: {titulo}**", tam=8.5, color=AZUL)
+    q = doc.add_paragraph(); q.paragraph_format.line_spacing = 1.0; q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    q.paragraph_format.space_after = Pt(4)
+    q.add_run().add_picture(str(FIGS / "extra" / archivo), width=ancho)
 
 
 def tabla(titulo, enc, filas, anchos=None, tam=9, nota=FUENTE, resaltar=()):
@@ -473,7 +486,7 @@ def negocio():
     par("En los últimos doce meses (LTM, 4T25-3T26) Meta ingresó USD 241.606 millones, 27,5% más que el periodo previo. "
         "**La publicidad aporta 97,5%**; otros ingresos de FoA (mensajería de negocios, pagos) pesan 1,6% y crecen 65%, y RL "
         "solo 0,9% (Figura {F:F26}). FoA generó USD 98.177 millones de resultado operacional LTM y RL perdió USD 18.797 millones, "
-        "19% de lo que gana FoA (Anexo, Figura {F:F19}). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
+        "19% de lo que gana FoA (Figura {F:X03}). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
         "23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura {F:F13}). ")
     figuras(("F26", "Meta es la menos diversificada: 98% de sus ingresos de 2025 viene de publicidad"),
             ("F13", "EE. UU. y Canadá aportan 44% de los ingresos y crecen 32% (USD miles de MM)"))
@@ -513,13 +526,15 @@ def financiero():
     par("**Márgenes.** El margen bruto es estable (78%-82% desde 2019), por lo que el deterioro no viene del precio de los "
         "anuncios sino de gastos operativos y depreciación: el margen EBITDA bajó de 52% a 43% y el operacional de 41% a 33%, o "
         "37% sin el cargo legal del 3T26 (Figura {F:F25}). La parte estructural es el costo de ingresos, de 18,0% a 20,7% de las "
-        "ventas por la mayor depreciación.")
+        "ventas por la mayor depreciación. En 2025, de cada dólar de ingreso Meta retuvo 41 centavos como margen operativo; "
+        "el mayor costo es I+D, 28,5% de los ingresos (Figura {F:X01}).")
     par("**Recurrente versus extraordinario.** Tres partidas discretas, identificadas en los 10-Q. (i) El G&A del 3T26 incluye "
         "un cargo de USD 9.890 millones (11.890 en nueve meses) por el acuerdo de agosto de 2026 con 52 fiscales estatales, con "
         "pagos de hasta USD 18.590 millones; sin él, el margen operacional del 3T26 habría sido 35,4% y no 20,1%. Lo tratamos "
         "como extraordinario, pero no la exposición: quedan USD 5.300 millones contingentes y la multa de USD 25.000 millones de "
         "Nuevo México (21-10-2026, en apelación), que llevamos a riesgos; las provisiones registradas (USD 19.881 millones) se "
         "restan como deuda. (ii)-(iii) Un cargo tributario de USD 15.930 millones (OBBBA, 3T25) y un beneficio de USD 8.030 millones (impuesto mínimo, 1T26): sin ellos, la tasa efectiva promedio es 15,3% y no 19,0%.")
+    fig_ancha("X01", "01_cascada_margen_operativo_FY2025.png", "Puente del margen operativo de 2025 (% de los ingresos)")
     h2("4.2 Generación de caja")
     par("El flujo operativo LTM fue USD 133.088 millones, pero el capex se triplicó, de USD 37.256 millones en 2024 a USD "
         "104.438 millones, y el flujo libre bajó a USD 28.650 millones. El consenso proyecta capex de USD 139.369 millones en "
@@ -539,9 +554,10 @@ def financiero():
         "(USD 28.654 millones, hasta el 19-11-2027) y bonos por USD 15.000 millones y EUR 9.000 millones.")
     figuras(("F23", "La deuda crece más rápido que la caja: deuda total / EBITDA de 0,3x a 1,1x"),)
     h2("4.4 Ratios clave, drivers y proyecciones")
-    par("El ROE se mantiene cerca de 28% (Anexo, Tabla {T:dupont}): la rotación de activos cae de 0,71 a 0,51 veces y lo compensa el apalancamiento (1,33 a 1,76 veces). Meta conserva el mayor margen y ROIC del grupo, pero necesita más capital por dólar vendido (Figura {F:F22}). Para 2027-2030 usamos el consenso; para 2031-2035, una convergencia propia (capex a 24,15% de las ventas, depreciación a 17%; Anexo, Tabla {T:proyeccion}). El flujo libre a la firma es negativo "
+    par("El ROE se mantiene cerca de 28% (Anexo, Tabla {T:dupont}): la rotación de activos cae de 0,71 a 0,51 veces y lo compensa el apalancamiento (1,33 a 1,76 veces). Meta conserva el mayor margen y ROIC del grupo, pero necesita más capital por dólar vendido (Figura {F:F22}). El consenso supone que las ventas crecen 22% en 2027; con las impresiones (+10%) y el precio por anuncio (+14%) del 3T26 el ingreso publicitario crecería 25%, y mantener 22% exige que ambos sigan subiendo (Figura {F:X05}). Para 2027-2030 usamos el consenso; para 2031-2035, una convergencia propia (capex a 24,15% de las ventas, depreciación a 17%; Anexo, Tabla {T:proyeccion}). El flujo libre a la firma es negativo "
         "en 2027-2028 y positivo desde 2029, y queda USD 16.000 a 30.000 millones por año bajo el del consenso (Anexo, Figura "
         "{F:F18}).")
+    fig_ancha("X05", "05_drivers_ingresos_publicitarios.png", "Impresiones y precio por anuncio frente al crecimiento que supone el consenso")
 
 
 def valuacion():
@@ -593,15 +609,17 @@ def valuacion():
         "las diluidas, porque el costo de las 134 millones de RSU sin consolidar ya está en los flujos futuros. Llevado a 12 meses y restado el dividendo (USD 2,10): USD 551. Por múltiplos: "
         "18,3 × 37,20 = USD 682. **Precio objetivo: 20% × 551 + 80% × 682 = USD 656.** Los instrumentos de oct-nov son casi neutros en el valor, pero sus 46 millones de acciones y el dividendo (USD 813 millones al año) bajan el BPA 2027 hasta 2,6% y el objetivo a USD 642 (+7,4%), también Mantener (Anexo, Tabla {T:sensibilidad}).  ")
     h2("5.5 Contraste con el mercado")
-    par("El precio de mercado queda sobre nuestro DCF y bajo el valor por múltiplos (Figura {F:F05}). El objetivo de consenso "
+    par("El precio de mercado queda sobre nuestro DCF y bajo el valor por múltiplos (Figura {F:F05}). Con los precios de referencia de Bloomberg, Meta cotiza a 17,0 veces el P/E y 11,1 veces el EV/EBITDA, bajo la mediana de Google, Microsoft y Reddit (18,3 y 12,1), pero sobre la del grupo ampliado (Figura {F:X04}). El objetivo de consenso "
         "(USD 843) equivale a 22,7 veces el BPA de 2027; como el BPA de consenso ya resta la remuneración en acciones  nuestra **conjetura** es que la "
         "diferencia es de múltiplo y no de flujo: el consenso paga por Meta lo que el mercado paga por Microsoft. El DCF inverso indica qué creer para justificar USD 597,60 solo con flujos, de a una variable: un capex 23% bajo el consenso, un margen 4,4 puntos mayor, un WACC de 9,5% o un crecimiento perpetuo de 5,3% (Anexo, Tabla {T:dcf_inverso}). Meta transa a 16,2x utilidad esperada y 10,4x EV/EBITDA, frente a 18,3x y 12,1x de sus comparables.")
+    fig_ancha("X04", "04_multiplos_vs_comparables.png", "P/E y EV/EBITDA forward de Meta frente a los comparables")
     h2("5.6 Sensibilidad")
     figuras(("F27", "El P/E de los comparables y el margen mueven el precio objetivo más que cualquier otro driver (USD)"),)
     par("El P/E de los comparables es el driver que más mueve el precio objetivo (±20%: USD 547-765), seguido del margen "
         "operacional (±3 puntos: USD 592-720); la prima de riesgo mueve solo USD 55 (el DCF pesa 20%) (Figura {F:F27}; "
         "Anexo, Tabla {T:sensibilidad}). El supuesto decisivo es el set de comparables: Google y Amazon darían USD 696 y "
-        "Google y Microsoft USD 720 (Comprar); los cinco pares originales, USD 656.")
+        "Google y Microsoft USD 720 (Comprar); los cinco pares originales, USD 656. Con la WACC ±1 punto y g entre 2,5% y 4,5%, el objetivo queda entre USD 631 y 700; solo dos de las 25 combinaciones superan +15% (Figura {F:X02}).")
+    fig_ancha("X02", "02_mapa_calor_PO_wacc_g.png", "Precio objetivo según WACC y crecimiento terminal (USD)")
 
 def riesgos():
     h1("6. Riesgos de inversión")
@@ -624,8 +642,9 @@ def riesgos():
     par("**R2, margen estructural 5 puntos bajo el consenso** (costo de ingresos y depreciación): USD 549. Meta depende de "
         "Apple y Google para la señal de datos y la distribución, compite con TikTok y con nuevos formatos de IA, y obtiene 97,5% "
         "de sus ingresos de la publicidad, por lo que un shock del ciclo publicitario la golpea más que a sus comparables. Reality "
-        "Labs perdió USD 18.797 millones en el LTM (≈15.000 esperados en 2027); a la mitad, el objetivo sube a USD 664. "
+        "Labs perdió USD 18.797 millones en el LTM, 19% del resultado de FoA (Figura {F:X03}; ≈15.000 esperados en 2027); a la mitad, el objetivo sube a USD 664. "
         "")
+    fig_ancha("X03", "03_reality_labs_vs_foa.png", "Reality Labs frente a Family of Apps: resultado operacional trimestral")
     h2("6.4 Financiero y de mercado")
     par("**R1, el capex no rinde sobre el costo de capital (riesgo principal):** bajan el margen y el flujo libre y hay que "
         "financiarse. Valor: con margen −5,8 puntos y retorno sobre capital nuevo igual a la WACC, el DCF cae USD 178 y el objetivo "
@@ -653,8 +672,7 @@ def anexos():
         a, k = PEND[clave]
         tabla(*a, **k)
     h2("B. Figuras")
-    figuras(("F19", "Reality Labs consume 19% del resultado operacional de FoA (USD miles de MM)"),
-            ("F18", "Nuestro flujo libre está bajo el del consenso (USD miles de MM)"))
+    figuras(("F18", "Nuestro flujo libre está bajo el del consenso (USD miles de MM)"))
 
 
 
