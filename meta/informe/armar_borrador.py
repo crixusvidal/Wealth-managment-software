@@ -677,7 +677,7 @@ def riesgos():
         "margen y el flujo libre, y hay que financiarse. (i) **Valor:** con margen −5,8 puntos y retorno sobre capital "
         "nuevo igual a la WACC, el DCF cae USD 178 y, con el BPA 2027 −17,5%, el objetivo baja a USD 521 (−12,8%); VENDER llega "
         "con −6,5 puntos. (ii) **Liquidez:** el consenso espera flujo libre de −USD 93.453 millones hasta 2028; "
-        "mantener USD 20.000 millones de caja exigiría USD 59.000-89.000 millones (sin y con la multa de Nuevo México); lo levantado en oct-nov cubre el caso base y deja USD 24.000 millones por financiar en el adverso; la deuda "
+        "mantener USD 20.000 millones de caja exigiría USD 59.000-89.000 millones (sin y con la multa de Nuevo México); lo levantado en oct-nov cubre el caso base y deja USD 25.000 millones por financiar en el adverso; la deuda "
         "sube de 0,8 a 1,0-1,2 veces el EBITDA (Anexo, Tabla {T:estres}). **Al alza:** múltiplo de Microsoft (USD 784) o capex −20% (USD 675).")
 
 
@@ -724,10 +724,10 @@ def tablas_equipo():
              ["Bloomberg, libro del equipo (META_Bloomberg_RC_VF)", "extracción 23-11-2026", "Estados financieros, consenso, múltiplos, insumos de la WACC y precios (la literatura de la sección 5.1 se cita en el texto)"],
              ["Método WACC de Bloomberg: Lei y Li (alojado por Bloomberg) y Cutler Center (Babson)", "—", "CAPM, beta 0,67/0,33, pesos de mercado, deuda después de impuestos (no es documentación oficial)"],
              ["Nasdaq y Damodaran", "01-12-2026", "Cierre de USD 597,60 del 23-11-2026 (Nasdaq, Historical Data); prima implícita de 4,41% (01-11) y 4,62% (01-12-2026)"],
-             ["Sin fuente verificada", "—", "Cuotas publicitarias 2026e (datos del equipo, cifras netas; no hay fuente oficial); EUR/USD de los bonos (supuesto 1,15); sobreasignación de las preferentes"]],
+             ["Sin fuente verificada", "—", "Cuotas publicitarias 2026e (datos del equipo, cifras netas; no hay fuente oficial); ejercicio de la sobreasignación de las preferentes (no consta)"]],
             anchos=(6.4, 2.6, 8.6), tam=8, resaltar=(10,),
-            nota="Las páginas son las impresas en cada documento cuando se pudieron leer; el resto se ubica por nota o página XBRL (R). Financiamiento de oct-nov: "
-                 "424B5 y 8-K definitivos; no verificados: sobreasignación de las preferentes y tipo de cambio de los bonos.")
+            nota="Las páginas son las impresas en cada documento cuando se pudieron leer; el resto se ubica por nota o página XBRL (R). Tipo de cambio: "
+                 "BCE, 12-11-2026 (USD 1,1081 por euro).")
     diferir("decisiones", "Decisiones del equipo",
             ["ID", "Decisión", "Criterio adoptado", "Estado"],
             [["D08", "Fecha de los precios", "Cierre del lunes 23-11-2026: USD 597,60 (declarado)", "Definida"],
@@ -769,7 +769,7 @@ def tablas_equipo():
              ["Social", "Más tiempo en video corto y mensajería; preocupación por menores y salud mental", "Uso alto; riesgo reputacional y legal"],
              ["Tecnológico", "IA generativa para segmentar y crear anuncios; cambios de privacidad en sistemas operativos", "Mejora el precio por anuncio; exige capex"],
              ["Ecológico", "Consumo de energía y agua de los centros de datos", "Costos y exigencias de reporte"],
-             ["Legal", "10-Q 3T26, Nota 10: acuerdo con 52 fiscales (hasta USD 18.590 MM; ≈12.700 en cuotas por 10 años; 5.300 contingentes); Nuevo México: multa de 25.000 apelada; FTC antimonopolio: fallo favorable apelado (audiencia del 12-11-2026: resultado no verificado); UE: multas de EUR 798 y 200 MM apeladas; DMA con costos de cumplimiento", "Multas y límites al uso de datos"]],
+             ["Legal", "10-Q 3T26, Nota 10: acuerdo con 52 fiscales (hasta USD 18.590 MM; ≈12.700 en cuotas por 10 años; 5.300 contingentes); Nuevo México: multa de 25.000 apelada; FTC antimonopolio: fallo favorable apelado; FTC, orden de consentimiento de 2020: audiencia del 12-11-2026 sin resultado verificado; UE: multas de EUR 798 y 200 MM apeladas; DMA con costos de cumplimiento", "Multas y límites al uso de datos"]],
             anchos=(2.3, 9.0, 6.3), tam=8.5,
             nota="Fuente: 10-K 2025 de Meta (Item 1A, factores de riesgo); elaboración propia.")
     diferir("porter", "Cinco fuerzas de Porter: industria atractiva para quien tiene escala",
@@ -911,7 +911,7 @@ def tablas_equipo():
              ["Solo DCF (100%)", "USD 551", "−7,8%", "Mantener"],
              ["Solo múltiplos (100%)", "USD 682", "+14,2%", "Mantener"]],
             anchos=(7, 3, 2.5, 3.5), resaltar=(1,),
-            nota="Cifras por acción anteriores al dividendo de acciones clase C (equivale a un split 2:1). Bandas: Comprar sobre +15%, Vender bajo −15%; Comprar exige un P/E de comparables sobre 19,4x y Vender bajo 13,4x. "
+            nota="Cifras por acción anteriores al dividendo de acciones clase C (equivale a un split 2:1; pospuesto por litigio, juicio desde el 19-04-2027). Bandas: Comprar sobre +15%, Vender bajo −15%; Comprar exige un P/E de comparables sobre 19,4x y Vender bajo 13,4x. "
                  "Escenario bajista: crecimiento ×0,85, margen −4 pp, capex ×1,10, RONIC 12%, g 3,0%; alcista: ×1,10, +3 pp, ×0,85, "
                  "20%, 3,5%. " + FUENTE)
     diferir("riesgos", "Riesgos priorizados: transmisión, impacto y mitigación",
@@ -1074,7 +1074,7 @@ def tablas_eeff():
              ["Caja al cierre de 2028 sin lo levantado en oct-nov", n(L_["base"]["caja_sin_fin"]), n(L_["adverso"]["caja_sin_fin"])],
              ["Preferentes al 6,50% (250 MM × USD 50, neto de comisiones) menos dividendos 2027-28", n(R["preferentes_neto"] - 2 * R["div_pref"]), n(R["preferentes_neto"] - 2 * R["div_pref"])],
              ["Venta a plazo de 46 MM de acciones a ≈USD 622,92 (liquida a más tardar el 19-11-2027)", n(R["forward_monto"]), n(R["forward_monto"])],
-             ["Bonos de noviembre: USD 15.000 MM y EUR 9.000 MM (supuesto USD 1,15 por euro)", n(R["bonos_nov"]), n(R["bonos_nov"])],
+             ["Bonos de noviembre: USD 15.000 MM y EUR 9.000 MM (BCE: 1,1081)", n(R["bonos_nov"]), n(R["bonos_nov"])],
                           ["Caja al cierre de 2028 con lo levantado", n(L_["base"]["caja_final"]), n(L_["adverso"]["caja_final"])],
              ["Financiamiento adicional para mantener USD 20.000 MM de caja: sin / con lo levantado",
               n(L_["base"]["deuda_nueva_sin_fin"]) + " / " + n(L_["base"]["deuda_nueva"]),
@@ -1085,8 +1085,9 @@ def tablas_eeff():
               n(L_["adverso"]["x_ebitda"], 2) + "x / " + n(L_["adverso"]["x_ebitda_con_pref"], 2) + "x"]],
             anchos=(9.6, 3.4, 4.6), tam=8, resaltar=(10, 12),
             nota="Supuestos del equipo: sin recompras, dividendo constante, caja mínima de USD 20.000 MM, EBITDA constante. Verificado: "
-                 "preferentes USD 12.500 MM (sobreasignación no verificada), forward de 46 MM de acciones, bonos. El tipo de cambio de los "
-                 "bonos en euros es un supuesto. No incluye la venta continua de acciones clase C (≈USD 60.000 MM, postergada). "
+                 "preferentes USD 12.500 MM (sin sobreasignación), forward de 46 MM de acciones, "
+                 "bonos (euros al tipo del BCE del 12-11-2026). No incluye la venta continua de acciones clase C (≈USD 60.000 MM, "
+                 "postergada) ni arriendos aún no iniciados (USD 355.730 MM). "
                  "Cálculo: meta/valuacion/riesgo_capex.py.")
     ni, ven = g("Utilidad neta", True), g("Ingresos", True)
     act = g("Total activos")

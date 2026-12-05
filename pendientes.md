@@ -15,9 +15,9 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 ## Meta Platforms (ruta `meta/`)
 Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Lo pendiente está en amarillo dentro del Word.
 - [ ] Confirmar en el original cada cifra de `insumos/Meta_datos_verificados_2026-12-05.md` (el chat leyó tramos y resúmenes; páginas impresas no verificadas salvo proxy p. 64).
-- [ ] Financiamiento oct-nov (verificado el 06-12): confirmar la sobreasignación de las preferentes (12.500 → hasta 14.375) y el EUR/USD del 12-11-2026 (hoy supuesto 1,15). El ATM clase C (≈USD 60.000 MM) está postergado y no se incluye.
+- [x] Financiamiento oct-nov verificado en EDGAR (07-12): bonos USD 15.000 MM (5 series, 5,85-7,50%) y EUR 9.000 MM (6 series, 4,30-6,40%); EUR/USD 1,1081 (BCE 12-11). Falta solo saber si se ejerció la sobreasignación de las preferentes (opción de USD 1.875 MM; ningún 8-K la informa; saldrá en el 10-K 2026).
 - [ ] Decidir si el puente del DCF incorpora preferentes (neutras) y forward (+USD 2) en la base; hoy son sensibilidad (objetivo USD 642, +7,4%).
-- [ ] Resultado de la audiencia FTC del 12-11-2026 y hechos legales posteriores; monto ya provisionado por la multa de Nuevo México (posible doble conteo con los USD 19.881 MM).
+- [ ] Resultado de la audiencia del 12-11-2026 (es sobre la orden de consentimiento de privacidad de la FTC de 2020, no el caso antimonopolio): buscar la resolución del tribunal (PACER/CourtListener) o el 10-K 2026. Monto provisionado por Nuevo México: el 10-Q solo dice «accrued an amount».
 - [ ] Mitigaciones: el 10-K 2025 solo declara diálogo con reguladores por DMA/GDPR (pp. 17 y 40); las demás son juicio del equipo (marcado en la Tabla 21).
 - [ ] Etapa 3: proyección de ingresos desde drivers (DAP 3.640 MM +3%, impresiones +10%, precio por anuncio +14%; FoA vs RL; guía de pérdida RL 2027 ≈15.000) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
 - [ ] Etapas 5 y 6: probabilidades de riesgos con criterio explícito; 10 preguntas del profesor.
@@ -26,7 +26,7 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [ ] Gráficos nuevos de v4 (05-12): matriz de riesgo 3×3 (Fig. 18), tornado del precio objetivo (Fig. 17) y creación de valor ROIC/RONIC vs WACC (Fig. 16). Probabilidades de la matriz por validar (etapa 5).
 - [ ] Prima de 4,5%: Damodaran implícita 4,41% (01-11) y 4,62% (01-12) la acotan; falta la de Bloomberg. Fuente oficial de cuotas publicitarias 2026e; revisar crecimiento 2026E de Google; estado de TikTok.
 - [ ] Múltiplos de Trade Desk (Bloomberg): cumple 2 de 3 criterios (margen 20,3%) pero no entra sin P/E.
-- [ ] Arrendamientos financieros al 30-09-2026 (no revelados en el tramo leído; 31-12-2025: 308 + 876).
+- [ ] Arrendamientos financieros al 30-09-2026: el balance del 10-Q no los separa (se ven pagos de principal por USD 2.769 MM en 9M26). Hecho nuevo: arriendos aún no iniciados por USD 355.730 MM (10-Q Nota 10); evaluar si entra al análisis.
 - [x] Cierre de USD 597,60 del 23-11-2026 verificado en Nasdaq. Sin capturas por decisión del equipo.
 - [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). Nombres de los estudiantes en la portada.
 

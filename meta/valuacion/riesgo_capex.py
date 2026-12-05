@@ -34,7 +34,7 @@ FORWARD_PRECIO = 622.91875         # precio forward inicial; se ajusta a diario 
 FORWARD_MONTO = FORWARD_ACC * FORWARD_PRECIO
 BONOS_USD = 15000.0                # 05-11-2026
 BONOS_EUR = 9000.0                 # 12-11-2026 (en euros)
-EURUSD = 1.15                      # SUPUESTO DEL EQUIPO sin verificar (tipo de cambio de la fecha de emisión)
+EURUSD = 1.1081                    # tipo de referencia del BCE del 12-11-2026 (fecha de emisión); el cambio de liquidación puede diferir
 BONOS_NOV = BONOS_USD + BONOS_EUR * EURUSD
 
 
