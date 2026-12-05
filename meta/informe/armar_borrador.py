@@ -42,7 +42,7 @@ doc = Document()
 nfig = [0]
 ntab = [0]
 # Tablas: todas van en Anexos, numeradas en el orden de su primera cita en el texto ({T:clave} en el texto).
-ORDEN_TABLAS = ["fuentes", "decisiones", "conjeturas", "pestel", "porter", "comparables", "vrio", "foda", "gobierno",
+ORDEN_TABLAS = ["decisiones", "fuentes", "conjeturas", "pestel", "porter", "comparables", "vrio", "foda", "gobierno",
                 "resultados", "flujo", "horizontal", "liquidez", "dupont", "proyeccion", "predictibilidad",
                 "wacc", "seleccion", "sensibilidad", "dcf_inverso", "riesgos", "estres"]
 TNUM = {k: i + 1 for i, k in enumerate(ORDEN_TABLAS)}
@@ -377,7 +377,7 @@ def datos_clave():
              ("Ponderación DCF / múltiplos", "20% / 80%"), ("Cuota publicitaria 2026e", "26,8% (1.º)"),
              ("Objetivo de consenso", "USD 843 (+34,5%)"), ("Compra / mantener / venta", "73 / 6 / 1"),
              ("Rango 52 semanas (23-11-2026)", "USD 520 – 780"), ("Capitalización", "USD 1,53 billones"),
-             ("Acciones (10-Q, 16-10-2026)", "2.556 MM"), ("Beta ajustada 5 años", "1,27"), ("WACC / Ke", "10,35% / 10,64%"),
+             ("Acciones (al 16-10-2026)", "2.556 MM"), ("Beta ajustada 5 años", "1,27"), ("WACC / Ke", "10,35% / 10,64%"),
              ("Rating S&P / Moody's", "AA- / Aa3"), ("Próximos resultados", "28-01-2027")]
     t = der.add_table(rows=len(filas), cols=2)
     for i, (a, b) in enumerate(filas):
