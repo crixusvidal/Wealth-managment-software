@@ -30,7 +30,7 @@ FIGS = AQUI / "figuras"
 CFA = "--cfa" in sys.argv
 SALIDA = AQUI / "vigente" / ("Meta_Informe_CFA_v4.docx" if CFA else "Meta_Informe_Pauta_v4.docx")
 IZQ, DER = Cm(11.3), Cm(7.29)          # CFA: columna de texto (~60%) y de gráficos (~40%) sobre 18,59 cm útiles
-ANCHO_FIG_CFA = Inches(2.5)
+ANCHO_FIG_CFA = Inches(2.78)
 AZUL = RGBColor(0x00, 0x64, 0xE0)
 FUENTE = "Fuente: Bloomberg; precios al lunes 23-11-2026; elaboración propia. USD nominales."
 REGLA_FECHA = ("Regla de fechas: todos los precios, capitalizaciones y múltiplos están al lunes 23-11-2026. La tasa del "
@@ -42,13 +42,13 @@ doc = Document()
 nfig = [0]
 ntab = [0]
 # Tablas: todas van en Anexos, numeradas en el orden de su primera cita en el texto ({T:clave} en el texto).
-ORDEN_TABLAS = ["decisiones", "fuentes", "conjeturas", "pestel", "porter", "comparables", "vrio", "foda", "gobierno",
+ORDEN_TABLAS = ["decisiones", "fuentes", "conjeturas", "vrio", "foda", "gobierno", "pestel", "porter", "comparables",
                 "resultados", "flujo", "horizontal", "liquidez", "dupont", "proyeccion", "predictibilidad",
                 "wacc", "seleccion", "sensibilidad", "dcf_inverso", "riesgos", "estres"]
 TNUM = {k: i + 1 for i, k in enumerate(ORDEN_TABLAS)}
 PEND = {}
 LIBRO_BBG = AQUI.parent / "modelos" / "META_Bloomberg_RC_VF.xlsx"
-FNUM = {k: i + 1 for i, k in enumerate(['F01', 'F05', 'F21', 'F24', 'F04', 'F22', 'F26', 'F13', 'F07', 'F03', 'F25', 'F08', 'F16', 'F23', 'R09', 'F28', 'F27', 'F12', 'F19', 'F18'])}
+FNUM = {k: i + 1 for i, k in enumerate(['F01', 'F05', 'F26', 'F13', 'F21', 'F24', 'F04', 'F22', 'F07', 'F03', 'F25', 'F08', 'F16', 'F23', 'R09', 'F28', 'F27', 'F12', 'F19', 'F18'])}
 ACT = {"izq": None, "der": None, "anexo": False, "usados": set()}
 
 
@@ -194,7 +194,7 @@ def leyenda(contenedor, texto, tam=10, negrita=True, antes=0):
     return p
 
 
-def figuras(*pares):
+def figuras(*pares, ancho_cfa=None):
     """Una o dos figuras lado a lado: pares = (archivo, título). Numera en orden de aparición.
     En CFA (cuerpo) se apilan en la columna derecha del bloque actual, junto al texto que las cita."""
     if CFA and not ACT["anexo"]:
@@ -208,7 +208,7 @@ def figuras(*pares):
             p.paragraph_format.keep_with_next = True
             runs(p, f"**Figura {nfig[0]}: {titulo}**", tam=8.5, color=AZUL)
             q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0; q.paragraph_format.keep_with_next = True
-            q.add_run().add_picture(str(FIGS / f"{archivo}.png"), width=ANCHO_FIG_CFA)
+            q.add_run().add_picture(str(FIGS / f"{archivo}.png"), width=ancho_cfa or ANCHO_FIG_CFA)
             q = der.add_paragraph(); q.paragraph_format.line_spacing = 1.0
             runs(q, FUENTE, tam=7)
         return nfig[0]
@@ -291,8 +291,9 @@ def h1(t):
 
 
 def h2(t):
-    cerrar()                                     # CFA: cada subsección abre su bloque, así sus figuras quedan al lado
-    h = nuevo_par(cont(), "Heading 2"); h.add_run(t)
+    if ACT["anexo"]:
+        cerrar()
+    h = nuevo_par(cont(), "Heading 2"); h.add_run(t)      # CFA: un solo bloque por sección (texto corrido, figuras a la derecha)
     if CFA and not ACT["anexo"]:
         h.paragraph_format.keep_with_next = False       # en una celda, «mantener con el siguiente» impide partir la fila
 
@@ -414,7 +415,7 @@ def resumen():
         "nuestro DCF de flujo libre a la firma llevado a 12 meses (USD 551) y 80% el P/E forward mediano de los comparables "
         "Google, Microsoft y Reddit (18,3x) aplicado a la utilidad por acción de consenso de 2027 (USD 682). Usamos 20/80 porque el flujo libre es impredecible: cayó en tres de cinco años y el consenso lo espera negativo en 2026-2028. Con bandas de ±15%, un alza de 9,8% queda en la zona de Mantener (Figura {F:F01}; fuentes primarias en Anexo, Tabla {T:fuentes}).")
     figuras(("F01", "El precio objetivo (USD 656) queda 9,8% sobre el precio"),
-            ("F05", "El objetivo queda entre el DCF y los múltiplos; el consenso queda muy arriba"))
+            ("F05", "El objetivo queda entre el DCF y los múltiplos; el consenso queda muy arriba"), ancho_cfa=Inches(2.35))
     par("**Escenarios del DCF (Figura {F:F01}):** bajista USD 279 y alcista USD 727, con cinco supuestos a la vez (Anexo, Tabla {T:decisiones}); sin probabilidades asignadas.")
     par("**Tesis.** Meta es líder del mercado publicitario mundial (26,8% de participación estimada para 2026, a la par de "
         "Google) y su negocio es más rentable que el de sus comparables: margen operacional de 41,4% y ROIC de 24,0% en "
@@ -432,14 +433,14 @@ def resumen():
         "Microsoft (USD 720), y a VENDER si cae bajo 13,4x. ")
 
 def industria():
-    h1("2. Industria y posicionamiento competitivo")
+    h1("3. Industria y posicionamiento competitivo")
     par("Enfoque **top-down** frente a Google, Amazon y ByteDance (no cotiza; solo entra en la participación de mercado).")
-    h2("2.1 Entorno (PESTEL)")
+    h2("3.1 Entorno (PESTEL)")
     par("El entorno favorece a los grandes actores digitales, con más regulación (Anexo, Tabla {T:pestel}). Pesan más lo "
         "**político y legal** (leyes de competencia, privacidad y protección de menores, y TikTok en EE. UU. [[estado no "
         "verificado]]) y lo **tecnológico**: la IA mejora la segmentación y medición de anuncios, pero exige centros de datos. "
         "Lo **económico** liga la publicidad al ciclo y al dólar (56% de los ingresos viene de fuera de EE. UU. y Canadá).")
-    h2("2.2 Tamaño, estructura y crecimiento")
+    h2("3.2 Tamaño, estructura y crecimiento")
     par("Para 2026 se estiman ingresos publicitarios netos de USD 243,5 mil millones para Meta, 239,5 para Google y 82,1 para "
         "Amazon (26,8%, 26,4% y 9,0% del mercado global; ByteDance 7,9%, con TikTok 4,8% y Douyin 3,1%) (Figura {F:F21}) [[fuente oficial de estas cifras: no verificada]]. Las cuatro concentran 70,1% de un mercado de unos USD 910 mil millones; el índice Herfindahl del grupo (1.560) lo hace moderadamente concentrado y dominado por dos líderes.  "
         "Entre los tres que cotizan, Meta subió de 32% a 35% de los ingresos publicitarios entre 2019 y 2025 y Amazon de 6% a "
@@ -447,13 +448,13 @@ def industria():
     figuras(("F21", "Meta y Google concentran 53% del mercado publicitario global (participación 2026e)"),
             ("F24", "Ingresos publicitarios de los comparables (total 2025 = 100): el grupo se duplica a 2030E y Meta llega a 44%"),
             ("F04", "Meta crecería 27,8% en 2026, sobre Amazon y Google (crecimiento de ventas, %)"))
-    h2("2.3 Fuerzas competitivas (Porter)")
+    h2("3.3 Fuerzas competitivas (Porter)")
     par("Industria atractiva para quien tiene escala (Anexo, Tabla {T:porter}).  **Rivalidad alta**: los anunciantes mueven "
         "presupuesto según el retorno medido. **Entrada baja a media**: efectos de red y datos propios, aunque TikTok mostró que "
         "un formato nuevo puede ganar audiencia. **Compradores, poder bajo**: millones de anunciantes en una plataforma de "
         "autoservicio. **Proveedores, medio-alto**: Apple y Google controlan la señal de datos y la distribución, y pocos "
         "fabricantes proveen chips de IA. **Sustitutos** (TV conectada, tiendas en línea): media.")
-    h2("2.4 Comparables y drivers de rentabilidad")
+    h2("3.4 Comparables y drivers de rentabilidad")
     par("Meta tiene el mayor margen operacional (41,4%) y ROIC (24,0%) del grupo y casi no tiene deuda neta (0,03 veces el "
         "EBITDA), pero es la que más invierte: capex de 35% de las ventas, frente a 23% en Google y 18% en Amazon (Figura {F:F22}; "
         "Anexo, Tabla {T:comparables}). Sus drivers son el precio por anuncio y las impresiones; los de Google, el buscador, YouTube y la nube; los de Amazon, AWS y la publicidad en su tienda.  **Conclusión:** Meta está "
@@ -464,7 +465,7 @@ def industria():
 
 
 def negocio():
-    h1("3. Descripción del negocio")
+    h1("2. Descripción del negocio")
     par("Meta reporta dos segmentos. **Family of Apps** (FoA: Facebook, Instagram, Messenger, Meta AI, "
         "Threads y WhatsApp) conecta personas y comunidades, descubre contenido y ayuda a crecer a los negocios; casi todos sus "
         "ingresos vienen de la venta de publicidad. **Reality Labs** (RL) vende Quest, la tienda Horizon y gafas con IA. Ningún "
@@ -483,13 +484,13 @@ def negocio():
         "investigación y desarrollo (31%, incluida RL), ventas y marketing (5%) y gastos generales (que incluyen costos "
         "legales). El margen depende del precio por anuncio, de la depreciación que dejará el capex (ya 4,2 veces la "
         "depreciación) y de las pérdidas de RL.")
-    h2("3.1 Recursos y posición estratégica (VRIO y FODA)")
+    h2("2.1 Recursos y posición estratégica (VRIO y FODA)")
     par("Según el VRIO (Anexo, Tabla {T:vrio}), la ventaja sostenible descansa en la red de usuarios y los datos propios con que "
         "su IA ordena contenido y anuncios: valiosos, raros, difíciles de imitar y bien explotados. La capacidad financiera y el "
         "talento en IA solo dan paridad y Reality Labs aún no demuestra valor. El FODA (Anexo, Tabla {T:foda}) resume la "
         "tensión: **fortalezas** de escala y rentabilidad frente a la **debilidad** de depender 97,5% de la publicidad, con "
         "**oportunidades** en mensajería e IA y **amenazas** regulatorias y competitivas.")
-    h2("3.2 Gerencia y directorio")
+    h2("2.2 Gerencia y directorio")
     par("Mark Zuckerberg, fundador, es presidente del directorio y CEO; controla 60,8% del voto con 99,8% de las acciones clase "
         "B (10 votos), por lo que Meta es una «controlled company» (Anexo, Tabla {T:gobierno}). El equipo ejecutivo es estable "
         "(Olivan, Li y Bosworth desde 2022; Cox desde 2020). El directorio tiene 12 miembros, 11 independientes, con Robert "
@@ -604,23 +605,38 @@ def valuacion():
 
 def riesgos():
     h1("6. Riesgos de inversión")
-    par("Cada riesgo se mide como cambio del precio objetivo (Anexo, Tabla {T:riesgos}; Figura {F:F12}; [[probabilidades por validar]]).")
-    figuras(("F12", "Los riesgos de retorno del capex y de margen combinan mayor impacto y probabilidad"),)
-    par("**El riesgo principal (R1) es una cadena:** el capex de 2027-2030 no rinde sobre el costo de capital, bajan el "
-        "margen y el flujo libre, y hay que financiarse. (i) **Valor:** con margen −5,8 puntos y retorno sobre capital "
-        "nuevo igual a la WACC, el DCF cae USD 178 y, con el BPA 2027 −17,5%, el objetivo baja a USD 521 (−12,8%); VENDER llega "
-        "con −6,5 puntos. (ii) **Liquidez:** el consenso espera flujo libre de −USD 93.453 millones hasta 2028; "
-        "mantener USD 20.000 millones de caja exigiría USD 59.000-89.000 millones (sin y con la multa de Nuevo México); lo levantado en oct-nov cubre el caso base y deja USD 25.000 millones por financiar en el adverso; la deuda "
-        "sube de 0,8 a 1,0-1,2 veces el EBITDA (Anexo, Tabla {T:estres}). **Al alza:** múltiplo de Microsoft (USD 784) o capex −20% (USD 675).")
-    par("**Otros riesgos** (cada uno medido solo, sobre el precio objetivo de USD 656; Anexo, Tabla {T:riesgos}). **R0, "
-        "compresión del múltiplo:** 80% del objetivo depende del P/E de los comparables; −20% lo lleva a USD 547 (−8,5%) y pesa casi tanto "
-        "como R1 y no tiene mitigación propia. **R2, margen estructural 5 puntos bajo el consenso** (costo de ingresos y "
-        "depreciación): USD 549. **R3, costos legales recurrentes** (G&A sin cargos +USD 5.820 millones al año): USD 624. **R4, "
-        "más deuda y sin recompras** (beta de 1,44): USD 641. **R5, gobierno** (60,8% del voto del fundador; prima de 0,5 "
-        "puntos): USD 645. **R6, contingencias no provisionadas** (USD 5.300 millones del acuerdo y la parte no provisionada de la "
-        "multa de Nuevo México, con posible doble conteo): USD 653, una cota superior. Ninguno por sí solo llega al umbral de VENDER "
-        "(USD 508); R1 es el que más se acerca (USD 521). Las mitigaciones son juicio del equipo y el 10-K 2025 declara "
-        "solo diálogo con reguladores por DMA y GDPR. Las probabilidades son un juicio del equipo todavía por validar.")
+    par("Agrupamos los riesgos por tipo y medimos cada uno solo, como cambio del precio objetivo de USD 656 (Figura {F:F12}; Anexo, "
+        "Tabla {T:riesgos}). Ninguno llega solo al umbral de VENDER (USD 508).  Las probabilidades de la matriz son juicio del "
+        "equipo [[por validar]]; los riesgos sin cifra no están cuantificados.")
+    figuras(("F12", "Matriz de riesgo: probabilidad e impacto en el precio objetivo (R0-R7)"), ancho_cfa=Inches(2.78))
+    h2("6.1 Político y regulatorio")
+    par("**R7, autarquía y aranceles:** que EE. UU. se cierre y suba aranceles, con represalias, restricciones a los flujos de "
+        "datos y menos demanda de anunciantes del exterior (56% de los ingresos viene de fuera de EE. UU. y Canadá).  Encarece además servidores y chips. Lo medimos con capex +15% y crecimiento ×0,90: objetivo USD 623 "
+        "(−33), probabilidad baja y sin mitigación propia; los supuestos son del equipo. **Regulación de competencia, "
+        "privacidad y menores:** DMA y GDPR en Europa (multas de EUR 798 y 200 millones apeladas), la orden de consentimiento y el "
+        "caso antimonopolio de la FTC y la protección de menores pueden limitar el uso de datos que sostiene la segmentación; "
+        "su costo entra por R3 y R6.")
+    h2("6.2 Legal")
+    par("**R3, costos legales recurrentes** (G&A sin cargos +USD 5.820 millones al año): USD 624. **R6, contingencias no "
+        "provisionadas** (USD 5.300 millones del acuerdo con 52 fiscales y la parte no provisionada de la multa de USD 25.000 "
+        "millones de Nuevo México, en apelación): USD 653, una cota superior porque Meta ya provisionó un monto no revelado.")
+    h2("6.3 Competitivo y tecnológico")
+    par("**R2, margen estructural 5 puntos bajo el consenso** (costo de ingresos y depreciación): USD 549. Meta depende de "
+        "Apple y Google para la señal de datos y la distribución, compite con TikTok y con nuevos formatos de IA, y obtiene 97,5% "
+        "de sus ingresos de la publicidad, por lo que un shock del ciclo publicitario la golpea más que a sus comparables. Reality "
+        "Labs perdió USD 18.797 millones en el LTM (≈15.000 esperados en 2027); a la mitad, el objetivo sube a USD 664. "
+        "")
+    h2("6.4 Financiero y de mercado")
+    par("**R1, el capex no rinde sobre el costo de capital (riesgo principal):** bajan el margen y el flujo libre y hay que "
+        "financiarse. Valor: con margen −5,8 puntos y retorno sobre capital nuevo igual a la WACC, el DCF cae USD 178 y el objetivo "
+        "baja a USD 521 (−12,8%); VENDER llega con −6,5 puntos. Liquidez: el consenso espera flujo libre de −USD 93.453 millones "
+        "hasta 2028; lo levantado en oct-nov (USD 66.000 millones) cubre el caso base y deja USD 25.000 millones por financiar en "
+        "el adverso, con deuda de 1,0-1,2 veces el EBITDA (Anexo, Tabla {T:estres}). **R0, compresión del múltiplo:** 80% del "
+        "objetivo depende del P/E de los comparables; −20% lo lleva a USD 547. **R4, más deuda y sin recompras** (beta 1,44, rating "
+        "AA- con perspectiva negativa): USD 641.  Sin cifra: tipo de cambio y tasas.")
+    h2("6.5 Gobierno corporativo")
+    par("**R5, control del fundador** (60,8% del voto; prima de 0,5 puntos en la WACC): USD 645, probabilidad baja.  Las mitigaciones son juicio del equipo (el 10-K 2025 solo declara diálogo con reguladores). **Al alza:** "
+        "múltiplo de Microsoft (USD 784) o capex −20% (USD 675).")
 
 
 def anexos():
@@ -858,8 +874,8 @@ def tablas_equipo():
                  "20%, 3,5%. " + FUENTE)
     diferir("riesgos", "Riesgos priorizados: transmisión, impacto y mitigación",
             ["Riesgo", "Cómo se transmite", "Prob.", "Efecto DCF / P. obj.", "Mitigación y exposición remanente"],
-            [["**R1 (principal)** El capex no rinde sobre el WACC, baja el flujo y sube la deuda", "Margen −5,8 pp y BPA −17,5%; flujo libre de −USD 93.453 MM hasta 2028; necesidad de USD 59.000-89.000 MM, que en el caso base cubren los USD 66.000 MM levantados en oct-nov", "Media",
-              "−178 / USD 521", "Guía de capex 2026 de USD 135-145 mil MM, sin guía 2027 [[verificar]]; caja USD 82.449 MM, bonos sin restricciones, USD 66.000 MM levantados. Persiste: dependencia del mercado y rating AA- con perspectiva negativa"],
+            [["**R1 (principal)** El capex no rinde sobre el WACC, baja el flujo y sube la deuda", "Margen −5,8 pp, BPA −17,5%; flujo libre de −USD 93.453 MM hasta 2028; necesidad de USD 59.000-89.000 MM", "Media",
+              "−178 / USD 521", "Caja USD 82.449 MM y USD 66.000 MM levantados en oct-nov. Persiste: dependencia del mercado y rating"],
              ["R0 Compresión del múltiplo de comparables (−20%)", "80% del objetivo depende del P/E de comparables", "Media", "— / USD 547",
               "Ninguna propia: depende del mercado. Persiste completa"],
              ["R2 Margen estructural 5 pp bajo consenso", "Costo de ingresos y D&A crecientes; baja el BPA", "Media", "−110 / USD 549",
@@ -869,8 +885,10 @@ def tablas_equipo():
              ["R5 Gobierno: control del fundador", "60,8% del voto; prima de 0,5 pp", "Baja", "−50 / USD 645",
               "Directorio con 11 independientes. Persiste: control"],
              ["R3 Costos legales recurrentes", "G&A sin cargos +USD 5.820 MM al año; baja el BPA 5%", "Media", "−21 / USD 624", "Provisiones de USD 19.881 MM ya restadas"],
+             ["R7 Autarquía y aranceles (político)", "Capex +15% y crecimiento ×0,90", "Baja", "−106 / USD 623",
+              "Ninguna propia; supuestos del equipo. Persiste completa"],
              ["R6 Contingencias no provisionadas", "USD 5.300 MM contingentes + parte no provisionada de la multa de USD 25.000 MM (apelación)", "Media", "−12 / USD 653",
-              "Apelación. cota superior: ya hay una provisión no revelada (posible doble conteo con los USD 19.881 MM)"]],
+              "Apelación; cota superior (posible doble conteo con los 19.881)"]],
             anchos=(3.8, 3.9, 1.3, 2.6, 6.0), tam=8.5,
             nota="Mitigaciones: juicio del equipo; el 10-K 2025 solo declara diálogo con reguladores por el DMA y el GDPR (pp. 17 y 40). " + FUENTE)
 
@@ -1049,7 +1067,7 @@ def main(salida=SALIDA):
     base()
     pie_pagina()
     portada()
-    resumen(); industria(); negocio(); financiero(); valuacion(); riesgos(); anexos()
+    resumen(); negocio(); industria(); financiero(); valuacion(); riesgos(); anexos()
     doc.save(salida)
     print("guardado", salida, "·", nfig[0], "figuras ·", ntab[0], "tablas")
 

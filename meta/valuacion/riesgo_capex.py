@@ -139,10 +139,12 @@ def sensibilidades_po():
           "R3": ("Costos legales recurrentes (G&A +USD 5.820 MM/año)", None, None),
           "R4": ("Beta 1,44", None, None),
           "R5": ("Prima de gobierno +0,5 pp de WACC", None, None),
-          "R6": ("Contingencias no provisionadas USD 30.300 MM", None, None)}
+          "R6": ("Contingencias no provisionadas USD 30.300 MM", None, None),
+          "R7": ("Autarquía y aranceles (capex +15%, crecimiento ×0,90)", None, None)}
     x = {"R1": (valorar(replace(F, dm=-0.058, ronic=w)), bm(-0.058)), "R2": (valorar(replace(F, dm=-0.05)), bm(-0.05)),
          "R3": (valorar(replace(F, rl=-5820)), 1 - ga), "R4": (valorar(replace(F, beta=1.438859701156616)), 1.0),
-         "R5": (valorar(replace(F, wacc_fijo=w + 0.005)), 1.0), "R6": (valorar(replace(F, oneoff=19881 + 30300)), 1.0)}
+         "R5": (valorar(replace(F, wacc_fijo=w + 0.005)), 1.0), "R6": (valorar(replace(F, oneoff=19881 + 30300)), 1.0),
+         "R7": (valorar(replace(F, kcx=1.15, kg=0.90)), bg(0.90))}
     for k, (r, f) in x.items():
         rs[k] = (rs[k][0], r["ps"], po(r, f))
     out = {k: {"texto": t, "dcf": d, "delta_dcf": (d - b["ps"]) if k != "R0" else 0.0, "po": p, "delta_po": p - base, "pct": p / P - 1}

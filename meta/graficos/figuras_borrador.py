@@ -222,10 +222,12 @@ def f12(wb):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "valuacion"))
     import riesgo_capex
     R = riesgo_capex.sensibilidades_po()["riesgos"]
-    prob = {"R0": 2, "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 1, "R6": 2}
+    prob = {"R0": 2, "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 1, "R6": 2, "R7": 1}
     banda = lambda d: 0 if abs(d) < 25 else 1 if abs(d) < 75 else 2
-    fig = figura(1.9, A)
-    ax = fig.add_axes([0.17, 0.38, 0.80, 0.52])
+    H = A + 0.50                                              # matriz cuadrada arriba, leyenda abajo
+    fig = figura(H, A)
+    lado = 0.76 * A                                           # lado del cuadrado (in)
+    ax = fig.add_axes([0.19, 1 - (lado + 0.08) / H, lado / A, lado / H])
     for pr in range(3):
         for im in range(3):
             sc = pr + im
@@ -249,10 +251,10 @@ def f12(wb):
         sp.set_visible(False)
     ax.tick_params(length=0, colors=TINTA_SECUNDARIA)
     nombres = {"R0": "P/E comparables −20%", "R1": "Capex sin retorno (cadena)", "R2": "Margen −5 pp",
-               "R3": "Costos legales", "R4": "Beta 1,44", "R5": "Gobierno +0,5 pp", "R6": "Contingencias"}
+               "R3": "Costos legales", "R4": "Beta 1,44", "R5": "Gobierno +0,5 pp", "R6": "Contingencias", "R7": "Autarquía y aranceles"}
     for n_, k in enumerate(nombres):
         col, fila = divmod(n_, 4)
-        fig.text(0.04 + col * 0.52, 0.17 - fila * 0.045, f"{k} {nombres[k]}: USD {num(R[k]['delta_po'], L, 0)}", fontsize=3.5, color=NEGRO if k != "R1" else AZUL_OSCURO,
+        fig.text(0.04 + col * 0.52, (0.30 - fila * 0.105) / H, f"{k} {nombres[k]}: USD {num(R[k]['delta_po'], L, 0)}", fontsize=3.5, color=NEGRO if k != "R1" else AZUL_OSCURO,
                  fontweight="bold" if k == "R1" else "normal", va="center")
     return fig
 
