@@ -25,12 +25,17 @@ NM = 25000                # multa de Nuevo México (10-Q 3T26, Nota 10); escenar
 CONTINGENTE = 5300        # pagos contingentes del acuerdo multiestatal no provisionados
 VENCIMIENTOS = 2750 + 1500  # bonos 2027 y 2028 (10-Q 3T26, R54)
 EBITDA_LTM = 104300
-# Financiamiento de octubre de 2026 (datos verificados 05-12-2026; insumos/Meta_datos_verificados_2026-12-05.md)
-PREFERENTES = 287.5 * 50           # 250 MM + 37,5 MM de depositarias a USD 50 (comunicado de precio; 424B5 de la opción)
-DIV_PREFERENTE = 0.065 * PREFERENTES
-FORWARD_ACC = 40.0                 # millones de acciones clase A (inicial; la opción adicional no está verificada)
-FORWARD_PRECIO = 622.92            # USD aprox.; liquidación a más tardar 19-11-2027 (FWP preliminar)
+# Financiamiento de octubre-noviembre de 2026 (datos verificados 06-12-2026; insumos/Meta_datos_verificados_2026-12-06.md)
+PREFERENTES = 12500.0              # 250 MM de depositarias × USD 50 (424B5, 28-10-2026). La sobreasignación (hasta 1.875) NO está verificada
+PREFERENTES_NETO = 12458.375       # antes de gastos (portada del 424B5)
+DIV_PREFERENTE = 0.065 * PREFERENTES   # USD 812,5 MM al año; pagos trimestrales desde el 15-02-2027
+FORWARD_ACC = 46.0                 # 40 MM + 6 MM de la opción ejercida el 04-11-2026 (8-K 05-11-2026)
+FORWARD_PRECIO = 622.91875         # precio forward inicial; se ajusta a diario (OBFR menos un spread); liquida a más tardar el 19-11-2027
 FORWARD_MONTO = FORWARD_ACC * FORWARD_PRECIO
+BONOS_USD = 15000.0                # 05-11-2026
+BONOS_EUR = 9000.0                 # 12-11-2026 (en euros)
+EURUSD = 1.15                      # SUPUESTO DEL EQUIPO sin verificar (tipo de cambio de la fecha de emisión)
+BONOS_NOV = BONOS_USD + BONOS_EUR * EURUSD
 
 
 def calcular():
@@ -62,14 +67,14 @@ def calcular():
     fcf = fcf_q4 + c["F50"].value + c["G50"].value
     caja = 82449
     div = DIVIDENDO_ANUAL * 2.25
-    div_pref = DIV_PREFERENTE * 2                # 2027 y 2028; la fecha y forma de pago no están verificadas (se supone caja)
+    div_pref = DIV_PREFERENTE * 2                # 2027 y 2028: ocho pagos trimestrales desde el 15-02-2027 (se supone en efectivo)
     liq = {}
-    for nombre, extra in (("base", 0), ("adverso", NM + CONTINGENTE)):
-        sin_fin = caja + fcf - div - VENCIMIENTOS - LEGAL_CORRIENTE - extra               # sin los instrumentos de octubre
-        final = sin_fin + PREFERENTES + FORWARD_MONTO - div_pref                        # con preferentes, forward y su dividendo
+    for nombre, extra in (("base", 0), ("adverso", NM + CONTINGENTE)):                  # adverso: cota superior (la multa se suma completa)
+        sin_fin = caja + fcf - div - VENCIMIENTOS - LEGAL_CORRIENTE - extra               # sin los financiamientos de oct-nov
+        final = sin_fin + PREFERENTES_NETO + FORWARD_MONTO + BONOS_NOV - div_pref
         nueva = max(0, CAJA_MIN - final)
         nueva_sin = max(0, CAJA_MIN - sin_fin)
-        deuda = 83669 - VENCIMIENTOS + nueva
+        deuda = 83669 - VENCIMIENTOS + BONOS_NOV + nueva
         liq[nombre] = {"caja_sin_fin": sin_fin, "deuda_nueva_sin_fin": nueva_sin, "caja_final": final, "deuda_nueva": nueva,
                        "deuda_total": deuda, "x_ebitda": deuda / EBITDA_LTM, "x_ebitda_con_pref": (deuda + PREFERENTES) / EBITDA_LTM}
     # ajuste del precio objetivo por los instrumentos: dividendo preferente y acciones del forward al liquidar (efecto máximo en el BPA 2027)
@@ -82,7 +87,9 @@ def calcular():
             "po_bpa_fijo": po_fijo_bpa, "po_bpa_ajustado": po_bpa, "umbral_margen": umbral, "factor_bpa": (ven27 * (ebit27 / ven27 - 0.058)) / ebit27,
             "fcf_q4_26": fcf_q4, "fcf_27": c["F50"].value, "fcf_28": c["G50"].value, "fcf_acum": fcf, "caja": caja, "div": div,
             "venc": VENCIMIENTOS, "legal": LEGAL_CORRIENTE, "nm": NM, "contingente": CONTINGENTE, "liq": liq, "P": P, "ni27": ni27, "bpa_ajustado": bpa_aj, "po_ajustado": po_aj, "dcf_ajustado": dcf_aj,
-            "preferentes": PREFERENTES, "div_pref": DIV_PREFERENTE, "forward_monto": FORWARD_MONTO, "dil_forward": FORWARD_ACC / acc_base}
+            "preferentes": PREFERENTES, "preferentes_neto": PREFERENTES_NETO, "div_pref": DIV_PREFERENTE, "forward_monto": FORWARD_MONTO,
+            "dil_forward": FORWARD_ACC / acc_base, "bonos_nov": BONOS_NOV, "bonos_usd": BONOS_USD, "bonos_eur": BONOS_EUR, "eurusd": EURUSD,
+            "total_oct_nov": PREFERENTES_NETO + FORWARD_MONTO + BONOS_NOV}
 
 
 if __name__ == "__main__":

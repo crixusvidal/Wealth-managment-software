@@ -224,7 +224,7 @@ def f12(wb):
     R = riesgo_capex.sensibilidades_po()["riesgos"]
     prob = {"R0": 2, "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 1, "R6": 2}
     banda = lambda d: 0 if abs(d) < 25 else 1 if abs(d) < 75 else 2
-    fig = figura(1.85, A)
+    fig = figura(1.6, A)
     ax = fig.add_axes([0.17, 0.38, 0.80, 0.52])
     for pr in range(3):
         for im in range(3):

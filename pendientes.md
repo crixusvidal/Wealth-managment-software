@@ -15,19 +15,19 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 ## Meta Platforms (ruta `meta/`)
 Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Lo pendiente está en amarillo dentro del Word.
 - [ ] Confirmar en el original cada cifra de `insumos/Meta_datos_verificados_2026-12-05.md` (el chat leyó tramos y resúmenes; páginas impresas no verificadas salvo proxy p. 64).
-- [ ] Preferentes y forward de octubre-2026: confirmar términos finales (conversión, liquidación, dividendos, comisiones) y la opción adicional del forward de clase A; unidad del programa ATM clase C («hasta 60.000»). Si fuera USD 60.000 MM, cubriría por sí solo la necesidad de financiamiento (hoy no incluido).
-- [ ] Decidir si el puente del DCF incorpora las preferentes (neutras) y el forward (+USD 2) en la base; hoy van como sensibilidad (objetivo USD 643). Bloomberg ya cuenta 2.596,2 MM de acciones = 2.556,2 + 40,0 (coincide con el forward; no verificado).
-- [ ] Guía de capex 2027 y de gastos 2027 (no hay en el release); resultado de la audiencia FTC del 12-11-2026 y hechos legales posteriores al 22-10-2026; Item 3 del 10-K.
-- [ ] Subasta de anuncios (no verificada); mitigaciones de competencia, Apple/Google y menores (no aparecen en el tramo leído).
+- [ ] Financiamiento oct-nov (verificado el 06-12): confirmar la sobreasignación de las preferentes (12.500 → hasta 14.375) y el EUR/USD del 12-11-2026 (hoy supuesto 1,15). El ATM clase C (≈USD 60.000 MM) está postergado y no se incluye.
+- [ ] Decidir si el puente del DCF incorpora preferentes (neutras) y forward (+USD 2) en la base; hoy son sensibilidad (objetivo USD 642, +7,4%).
+- [ ] Resultado de la audiencia FTC del 12-11-2026 y hechos legales posteriores; monto ya provisionado por la multa de Nuevo México (posible doble conteo con los USD 19.881 MM).
+- [ ] Mitigaciones: el 10-K 2025 solo declara diálogo con reguladores por DMA/GDPR (pp. 17 y 40); las demás son juicio del equipo (marcado en la Tabla 21).
 - [ ] Etapa 3: proyección de ingresos desde drivers (DAP 3.640 MM +3%, impresiones +10%, precio por anuncio +14%; FoA vs RL; guía de pérdida RL 2027 ≈15.000) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
 - [ ] Etapas 5 y 6: probabilidades de riesgos con criterio explícito; 10 preguntas del profesor.
 - [ ] Riesgo principal del equipo (capex sin retorno, menos flujo libre, más deuda): validar supuestos de la Tabla 22 (caja mínima USD 20.000 MM, sin recompras, dividendo constante, dividendo preferente en caja).
 - [ ] WACC: contrastar con la pantalla de Bloomberg (`META US Equity WACC <GO>`: costo del patrimonio, de la deuda, pesos y WACC; buscar «Market Risk Premium» y `EQRP <GO>` para la prima de Bloomberg e implícita). Hoy solo la prima (4,5%) es del equipo; el método (CAPM, beta ajustada 0,67/0,33, pesos de mercado) coincide con el de Bloomberg según guías (Babson, Lei y Li), no según su documentación oficial.
 - [ ] Gráficos nuevos de v4 (05-12): matriz de riesgo 3×3 (Fig. 18), tornado del precio objetivo (Fig. 17) y creación de valor ROIC/RONIC vs WACC (Fig. 16). Probabilidades de la matriz por validar (etapa 5).
-- [ ] Fuente de la prima de riesgo de 4,5%; fuente oficial de las cuotas publicitarias 2026e; revisar crecimiento 2026E de Google; estado de TikTok.
-- [ ] Publicidad/ingresos exacta de Pinterest y 10-K 2025 de Snap; datos de Trade Desk (Bloomberg).
-- [ ] 8-K Item 5.02 posteriores al 16-04-2026 y cambios de gerencia; arrendamientos financieros al 30-09-2026.
-- [ ] Confirmar el cierre de USD 597,60 del 23-11-2026 (Bloomberg HP o Nasdaq). Sin capturas por decisión del equipo.
+- [ ] Prima de 4,5%: Damodaran implícita 4,41% (01-11) y 4,62% (01-12) la acotan; falta la de Bloomberg. Fuente oficial de cuotas publicitarias 2026e; revisar crecimiento 2026E de Google; estado de TikTok.
+- [ ] Múltiplos de Trade Desk (Bloomberg): cumple 2 de 3 criterios (margen 20,3%) pero no entra sin P/E.
+- [ ] Arrendamientos financieros al 30-09-2026 (no revelados en el tramo leído; 31-12-2025: 308 + 876).
+- [x] Cierre de USD 597,60 del 23-11-2026 verificado en Nasdaq. Sin capturas por decisión del equipo.
 - [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). Nombres de los estudiantes en la portada.
 
 ## Valuación
