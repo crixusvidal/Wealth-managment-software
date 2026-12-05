@@ -1087,7 +1087,7 @@ def tablas_eeff():
             nota="Supuestos del equipo: sin recompras, dividendo constante, caja mínima de USD 20.000 MM, EBITDA constante. Verificado: "
                  "preferentes USD 12.500 MM (sin sobreasignación), forward de 46 MM de acciones, "
                  "bonos (euros al tipo del BCE del 12-11-2026). No incluye la venta continua de acciones clase C (≈USD 60.000 MM, "
-                 "postergada) ni arriendos aún no iniciados (USD 355.730 MM). "
+                 "postergada) ni compromisos no cancelables (USD 454.520 MM; 121.410 en 2027, en parte en el capex de consenso; 10-Q Nota 10). "
                  "Cálculo: meta/valuacion/riesgo_capex.py.")
     ni, ven = g("Utilidad neta", True), g("Ingresos", True)
     act = g("Total activos")

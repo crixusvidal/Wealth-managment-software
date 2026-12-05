@@ -26,7 +26,7 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [ ] Gráficos nuevos de v4 (05-12): matriz de riesgo 3×3 (Fig. 18), tornado del precio objetivo (Fig. 17) y creación de valor ROIC/RONIC vs WACC (Fig. 16). Probabilidades de la matriz por validar (etapa 5).
 - [ ] Prima de 4,5%: Damodaran implícita 4,41% (01-11) y 4,62% (01-12) la acotan; falta la de Bloomberg. Fuente oficial de cuotas publicitarias 2026e; revisar crecimiento 2026E de Google; estado de TikTok.
 - [ ] Múltiplos de Trade Desk (Bloomberg): cumple 2 de 3 criterios (margen 20,3%) pero no entra sin P/E.
-- [ ] Arrendamientos financieros al 30-09-2026: el balance del 10-Q no los separa (se ven pagos de principal por USD 2.769 MM en 9M26). Hecho nuevo: arriendos aún no iniciados por USD 355.730 MM (10-Q Nota 10); evaluar si entra al análisis.
+- [x] Nota de arrendamientos leída (10-Q 3T26, Nota 10): el 10-Q condensado no revela el saldo de arrendamientos financieros (solo principal pagado 9M26: USD 2.769 MM); se sabrá en el 10-K 2026. Compromisos verificados: arriendos por iniciar USD 355.730 MM, no cancelables USD 454.520 MM (45.850 en 2026; 121.410 en 2027), compras contingentes de nube 14.720, caja restringida 10.800 en garantía. Pendiente: decidir si el stress de liquidez debe tratar los compromisos de 2027 por separado del capex de consenso.
 - [x] Cierre de USD 597,60 del 23-11-2026 verificado en Nasdaq. Sin capturas por decisión del equipo.
 - [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). Nombres de los estudiantes en la portada.
 
