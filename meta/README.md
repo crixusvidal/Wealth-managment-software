@@ -28,6 +28,7 @@ meta/
     estilo_meta.py              paleta #0082fb / #0064e0 + negro + blanco, formato de números
     plantillas.py               barras, líneas, cascada, football field, tornado, mapa de calor…
     figuras_borrador.py         figuras del informe → informe/figuras/
+    figuras_extra.py            5 figuras 16:9 (cascada de margen, mapa PO, RL vs FoA, múltiplos, drivers) → informe/figuras/extra/
     generar_meta.py             generador genérico (fichas Fig_NN del libro)
   informe/
     armar_borrador.py           arma el Word (formato CFA con --cfa)
