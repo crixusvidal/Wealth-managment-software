@@ -28,7 +28,7 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [ ] Múltiplos de Trade Desk (Bloomberg): cumple 2 de 3 criterios (margen 20,3%) pero no entra sin P/E.
 - [x] Nota de arrendamientos leída (10-Q 3T26, Nota 10): el 10-Q condensado no revela el saldo de arrendamientos financieros (solo principal pagado 9M26: USD 2.769 MM); se sabrá en el 10-K 2026. Compromisos verificados: arriendos por iniciar USD 355.730 MM, no cancelables USD 454.520 MM (45.850 en 2026; 121.410 en 2027), compras contingentes de nube 14.720, caja restringida 10.800 en garantía. Pendiente: decidir si el stress de liquidez debe tratar los compromisos de 2027 por separado del capex de consenso.
 - [x] Cierre de USD 597,60 del 23-11-2026 verificado en Nasdaq. Sin capturas por decisión del equipo.
-- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). Nombres de los estudiantes en la portada.
+- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5).
 
 ## Valuación
 - [x] Modelo v4: lo construye `valuacion/graficos/modelo_v4.py`; no se necesita un modelo externo.
@@ -65,4 +65,4 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [x] 17-oct-26: consenso de Bloomberg (14 fuentes, CLP 4.111) incorporado; inconsistencias 9, 12, 13, 14, 15 y 16 resueltas; textos de Industria y Riesgos con cifras vigentes (se cerró el +3,9% por impuesto, ahora +5,2%).
 
 
-- **Meta: cuerpo en 12 páginas (presupuesto 10).** Se insertaron 5 figuras 16:9 a ancho de página (§4.1 cascada, §4.4 drivers, §5.5 múltiplos, §5.6 mapa del PO, §6.3 Reality Labs); Financiero y Valuación quedaron en ~3 páginas y Riesgos en 1,5. Decidir qué figura pasa al anexo o se achica (el anexo está lleno en 5 páginas). Insights de las figuras 12 a 17 por escribir.
+- **Meta: figuras con déficit.** Cuerpo en 9 páginas (presupuesto 10) con 23 figuras. Secciones con menos gráficos para su carga: Riesgos (2 figuras para 8 riesgos; falta el impacto en el PO por riesgo R0-R7) y Descripción del negocio (2; falta el modelo de ingresos o los usuarios). Insights de las figuras nuevas (9, 13, 17, 19, 21, 23) por escribir.

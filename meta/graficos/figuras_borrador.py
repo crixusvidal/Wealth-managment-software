@@ -9,6 +9,7 @@ Las figuras se dibujan a 2,3 in de ancho y se insertan en el Word a ~3,2 in: el 
 import sys
 from pathlib import Path
 
+import statistics as st
 import numpy as np
 from matplotlib.patches import Rectangle
 import openpyxl
@@ -602,8 +603,132 @@ def f26(wb):
     return fig
 
 
+
+# ---------------------------------------------------------------- figuras compactas X01-X05 (versión de columna de las 16:9 de figuras_extra.py)
+def x01(wb):
+    """Puente del margen operativo FY2025 (% de los ingresos): 10-K 2025."""
+    ing, mo = 200966, 83276
+    costos = [("Costo de\nventas", "Infraes-\ntructura", 36175), ("I+D", "Tecnología\ne IA", 57372),
+              ("Marketing\ny ventas", "Ventas y\nservicio", 11991), ("G&A", "Soporte\ncorporativo", 12152)]
+    assert ing - sum(c[2] for c in costos) == mo
+    fig = figura(1.9, A)
+    ax = ejes(fig, (0.10, 0.30, 0.88, 0.62))
+    limpiar(ax, None)
+    barras = [("Ingresos", "Total", 0, 100.0, AZUL, 1.0, "100,0%")]
+    tope = 100.0
+    for nom, esl, v in costos:
+        pc = v / ing * 100
+        barras.append((nom, esl, tope - pc, tope, NEGRO, 0.85, "−" + num(pc, L, 1) + "%"))
+        tope -= pc
+    barras.append(("Margen\noperativo", "USD 83.276\nMM", 0, mo / ing * 100, AZUL, 1.0, num(mo / ing * 100, L, 1) + "%"))
+    for i, (nom, esl, b, t, col, al, lab) in enumerate(barras):
+        ax.bar(i, t - b, bottom=b, width=0.66, color=col, alpha=al, zorder=3, linewidth=0)
+        ax.text(i, t + 2.5, lab, ha="center", va="bottom", fontsize=4.4, fontweight="bold", color=NEGRO)
+        if i < len(barras) - 1:
+            ax.plot([i + 0.33, i + 0.67], [b if col == NEGRO else t] * 2, color=TINTA_SECUNDARIA, lw=0.4, ls=":", zorder=2)
+        fig.text(0.10 + 0.88 * (i + 0.5) / len(barras), 0.245, nom, ha="center", va="top", fontsize=3.7, fontweight="bold", color=NEGRO)
+        fig.text(0.10 + 0.88 * (i + 0.5) / len(barras), 0.135, esl, ha="center", va="top", fontsize=3.1, color=TINTA_SECUNDARIA)
+    ax.set_ylim(0, 118); ax.set_xlim(-0.5, len(barras) - 0.5); ax.set_xticks([])
+    ax.set_yticks([0, 50, 100], ["0%", "50%", "100%"], fontsize=3.8)
+    ax.axhline(0, color=NEGRO, lw=0.4)
+    return fig
+
+
+def x02(wb):
+    """Precio objetivo (USD) según WACC y crecimiento terminal g; 20% DCF a 12 meses + 80% P/E."""
+    from dataclasses import replace
+    import dcf_meta
+    from riesgo_capex import _base
+    _, _, F, _ = _base()
+    w0 = dcf_meta.wacc(F)
+    waccs = [w0 + d for d in (-0.01, -0.005, 0, 0.005, 0.01)]
+    gs = [0.025, 0.030, 0.035, 0.040, 0.045]
+    M = np.zeros((5, 5))
+    for i, g in enumerate(gs):
+        for j, w in enumerate(waccs):
+            r = dcf_meta.valorar(replace(F, g=g, wacc_fijo=w))
+            M[i, j] = 0.2 * (r["ps"] * (1 + V["ke"] + (w - w0)) - V["div"]) + 0.8 * V["mult"]
+    P = valor_meta.PRECIO
+    fig = figura(1.85, A)
+    ax = fig.add_axes([0.19, 0.20, 0.78, 0.68])
+    from matplotlib.colors import LinearSegmentedColormap
+    cm = LinearSegmentedColormap.from_list("m", [tinte(AZUL, 0.12), tinte(AZUL, 0.55), AZUL_OSCURO])
+    ax.imshow(M, cmap=cm, aspect="auto", vmin=M.min() - 8, vmax=M.max() + 4)
+    for i in range(5):
+        for j in range(5):
+            f = (M[i, j] - M.min()) / (M.max() - M.min())
+            ax.text(j, i, num(M[i, j], L, 0), ha="center", va="center", fontsize=4.6, color=BLANCO if f > 0.55 else NEGRO,
+                    fontweight="bold" if (i, j) == (2, 2) else "normal")
+            if M[i, j] / P - 1 > 0.15:
+                ax.add_patch(Rectangle((j - .5, i - .5), 1, 1, fill=False, ec=NEGRO, lw=0.5, ls=":"))
+    ax.add_patch(Rectangle((1.5, 1.5), 1, 1, fill=False, ec=NEGRO, lw=1.0))
+    ax.set_xticks(range(5), [num(w * 100, L, 1) + "%" for w in waccs], fontsize=4.2)
+    ax.set_yticks(range(5), [num(g * 100, L, 1) + "%" for g in gs], fontsize=4.2)
+    ax.set_xlabel("WACC", fontsize=4.4, labelpad=1.5)
+    ax.set_ylabel("Crecimiento terminal g", fontsize=4.4, labelpad=1.5)
+    for s_ in ax.spines.values():
+        s_.set_visible(False)
+    ax.tick_params(length=0, pad=1.5)
+    return fig
+
+
+def x04(wb):
+    """P/E y EV/EBITDA forward: Meta (al cierre, como F22) frente a los comparables."""
+    p = valor_meta.pares()
+    meta = dict(p["META US Equity"])
+    ebitda_fwd = meta["EV actual (USD MM)"] / meta["EV/EBITDA fwd (x)"]
+    meta["P/E fwd (x)"] = valor_meta.PRECIO / (626.42 / meta["P/E fwd (x)"])
+    meta["EV/EBITDA fwd (x)"] = (valor_meta.PRECIO * valor_meta.ACCIONES + 112095 + 2747 - 82449) / ebitda_fwd
+    p["META US Equity"] = meta
+    usados = ["GOOGL US Equity", "MSFT US Equity", "RDDT US Equity"]
+    orden = ["META US Equity", "MSFT US Equity", "AMZN US Equity", "GOOGL US Equity", "RDDT US Equity", "PINS US Equity", "SNAP US Equity"]
+    fig = figura(1.75, A)
+    for k, (campo, tit) in enumerate((("P/E fwd (x)", "P/E forward"), ("EV/EBITDA fwd (x)", "EV/EBITDA forward"))):
+        ax = fig.add_axes([0.17 + k * 0.42, 0.08, 0.36, 0.76])
+        limpiar(ax, None)
+        vals = [p[t][campo] for t in orden]
+        y = np.arange(len(orden))[::-1]
+        cols = [AZUL if t.startswith("META") else NEGRO if t in usados else tinte(NEGRO, 0.3) for t in orden]
+        ax.barh(y, vals, 0.62, color=cols, zorder=3)
+        for yi, v_ in zip(y, vals):
+            ax.text(v_ + 0.4, yi, num(v_, L, 1), va="center", fontsize=3.8, color=NEGRO, zorder=5, bbox=dict(fc="white", ec="none", pad=0.4))
+        med = st.median([p[t][campo] for t in usados])
+        ax.axvline(med, color=TINTA_SECUNDARIA, lw=0.5, ls="--", zorder=2)
+        ax.set_xlim(0, max(vals) * 1.25); ax.set_xticks([])
+        ax.set_yticks(y, [t.split()[0] for t in orden] if k == 0 else [""] * len(orden), fontsize=4.2)
+        fig.text(0.17 + k * 0.42, 0.93, tit, fontsize=4.6, fontweight="bold", color=NEGRO)
+        fig.text(0.17 + k * 0.42 + 0.36, 0.045, "mediana " + num(med, L, 1) + "x", fontsize=3.4, color=TINTA_SECUNDARIA, ha="right")
+    return fig
+
+
+def x05(wb):
+    """Crecimiento del ingreso = (1 + impresiones) × (1 + precio) − 1, con el consenso y el 3T26."""
+    fig = figura(1.7, A)
+    ax = fig.add_axes([0.13, 0.17, 0.83, 0.78])
+    from matplotlib.colors import LinearSegmentedColormap
+    cm = LinearSegmentedColormap.from_list("m", [tinte(AZUL, 0.1), tinte(AZUL, 0.6), AZUL_OSCURO])
+    xs = np.linspace(0, 20, 120)
+    xx, yy = np.meshgrid(xs, np.linspace(0, 20, 120))
+    ax.imshow((1 + xx / 100) * (1 + yy / 100) * 100 - 100, extent=(0, 20, 0, 20), origin="lower", cmap=cm, aspect="auto")
+    ax.plot(xs, (1.221 / (1 + xs / 100) - 1) * 100, color=NEGRO, lw=0.8, ls="--")
+    ax.plot(xs, (1.278 / (1 + xs / 100) - 1) * 100, color=NEGRO, lw=0.8)
+    ax.set_xlim(0, 20); ax.set_ylim(0, 20)
+    ax.plot(10, 14, marker="o", ms=3.2, mfc=BLANCO, mec=NEGRO, mew=0.8, zorder=4)
+    ax.text(10.9, 17.0, "3T26: impresiones +10%,\nprecio +14% (≈ +25%)", fontsize=3.6, color=BLANCO, fontweight="bold", va="bottom")
+    ax.text(13.2, 11.2, "Consenso 2026: +27,8%", fontsize=3.6, color=BLANCO, fontweight="bold", rotation=-24)
+    ax.text(0.8, 1.0, "Consenso 2027: +22,1% (punteada)", fontsize=3.6, color=NEGRO, fontweight="bold")
+    ax.set_xticks([0, 5, 10, 15, 20], ["0", "5", "10", "15", "20"], fontsize=4.0)
+    ax.set_yticks([0, 5, 10, 15, 20], ["0", "5", "10", "15", "20"], fontsize=4.0)
+    ax.set_xlabel("Impresiones de anuncios, crecimiento %", fontsize=4.2, labelpad=1.5)
+    ax.set_ylabel("Precio por anuncio, crecimiento %", fontsize=4.2, labelpad=1.5)
+    for s_ in ax.spines.values():
+        s_.set_visible(False)
+    ax.tick_params(length=0, pad=1.5)
+    return fig
+
+
 FIGURAS = {"F01": f01, "F02": f02, "F03": f03, "F04": f04, "F05": f05, "F06": f06, "F07": f07, "F08": f08, "F11": f11,
-           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24, "F25": f25, "F26": f26, "F27": f27, "F28": f28}
+           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24, "F25": f25, "F26": f26, "F27": f27, "F28": f28, "X01": x01, "X02": x02, "X04": x04, "X05": x05}
 
 
 def main(libro=LIBRO, salida=SALIDA):
