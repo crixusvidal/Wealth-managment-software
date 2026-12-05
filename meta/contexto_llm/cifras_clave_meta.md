@@ -85,6 +85,23 @@ Si un texto contradice esta tabla, está mal el texto. Todas las cifras son USD 
 | Participación global 2026e (cifras netas del equipo) | Meta 26,8%; Google 26,4%; Amazon 9,0%; ByteDance 7,9% | `insumos/Instrucciones_equipo_2026-11-30_top_down.docx`; **sin fuente oficial** |
 | Publicidad / ingresos 2025 | Meta 97,6%; Alphabet 73,1%; Amazon 9,6% (equivalen a 1,0 / 2,8 / 4,1 negocios por Herfindahl) | `modelos/datos_10k/mezcla_ingresos_2025.csv` |
 
+## Financiamiento de octubre de 2026 y guía de la empresa (datos verificados 05-12-2026)
+
+| Dato | Valor | Fuente |
+|---|---|---|
+| Preferentes convertibles obligatorias al 6,50% | 287,5 MM de depositarias × USD 50 = USD 14.375 MM; dividendo ≈ USD 934 MM/año; conversión ≈15-08-2029 (FWP preliminar) | comunicado de precio, 424B5, FWP (oct-2026) |
+| Venta a plazo de acciones clase A | 40 MM a ≈USD 622,92 = USD 24.917 MM; liquida a más tardar 19-11-2027; dilución 1,6%; opción adicional NO VERIFICADA | 8-K y FWP (oct-2026) |
+| Efecto en el precio objetivo | DCF +USD 2 por acción; BPA 2027 hasta −2,5%; objetivo USD 643 (7,5%), Mantener | `riesgo_capex.py` |
+| Programa ATM clase C | «hasta 60.000» (unidad no verificada); clase C sin voto efectiva 19-01-2027 | FWP preliminar; 10-Q 3T26 Nota 14 |
+| Guía de capex 2026 | USD 135.000-145.000 MM (antes 130.000-145.000); consenso 2026E USD 139.369 MM dentro de la guía; sin cifra para 2027 | release 3T26; FWP |
+| Gastos totales 2026; pérdida RL 2027 | USD 175.000-179.000 MM (incluye cargo legal); RL ≈ USD 15.000 MM en 2027 | release 3T26 |
+| Usuarios e impulsores 3T26 | DAP 3.640 MM (+3%); impresiones +10%; precio por anuncio +14% | release 3T26 |
+| Tasa de impuestos esperada 4T26 | 15%-17% (9M26: 2%) | 10-Q 3T26, MD&A |
+| Procesos legales | 52 fiscales: hasta ≈18.590 (≈12.700 en cuotas anuales por 10 años; 5.300 contingentes); Nuevo México: veredicto 375 (24-03-2026) y multa 25.000 (21-10-2026); FTC antimonopolio: fallo favorable apelado; UE: EUR 798 MM y 200 MM apeladas | 10-Q 3T26, Nota 10 |
+| Publicidad / ingresos de comparables | Microsoft 4,6% (Search advertising 15.176 / 331.839; piso); Reddit 93,6%; Snap ≈87%; Pinterest «sustancialmente todo» (monto no verificado) | 10-K y 10-Q de cada empresa |
+| Junta 27-05-2026 | 12 directores elegidos; propuesta sobre estructura dual rechazada (1.312.681.056 a favor; 3.647.675.248 en contra) | 8-K 27-05-2026 |
+| NO VERIFICADO | páginas impresas (salvo proxy p. 64); subasta de anuncios; 8-K Item 5.02 posteriores al 16-04-2026; arrendamientos financieros al 30-09-2026 (31-12-2025: 308 + 876); Item 3 del 10-K; resultado de la audiencia FTC del 12-11-2026 | `insumos/Meta_datos_verificados_2026-12-05.md` |
+
 ## Gobierno (proxy DEF 14A, 16-04-2026)
 
 Zuckerberg: 60,8% del voto con 99,8% de la clase B (10 votos); controlled company. Directorio de 12 (11 independientes), director líder Robert Kimmitt. Remuneración 2025 del CEO USD 25,1 MM (casi todo seguridad). Verificar cambios posteriores a abril de 2026.
@@ -109,16 +126,17 @@ C01 reformulada: la brecha con el consenso (USD 843 = 22,7x el BPA 2027, el P/E 
 
 ## Pendientes de Meta (de `pendientes.md`)
 
-Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Entrega 04-12-2026. Lo pendiente está en amarillo dentro del Word.
-- [ ] Notas del equipo (01-12-2026) aplicadas en v4: parámetros de escenarios (Fig. 1), definición de SBC (§4.2), gráfico de márgenes (Fig. 12), respaldo de la ponderación (Yee 2004; Kaplan y Ruback 1995; Liu, Nissim y Thomas 2002) y diversificación (Fig. 7). Validar redacción.
-- [ ] Riesgo principal definido por el equipo (05-12-2026): el capex no rinde sobre el WACC, baja el flujo libre y sube la deuda con riesgo de liquidez; ya está en §6 y en la Tabla 22 (prueba de liquidez, `meta/valuacion/riesgo_capex.py`). Validar supuestos (caja mínima USD 20.000 MM, sin recompras, dividendo constante) y probabilidades.
-- [ ] Etapa 3 de la revisión: proyección de ingresos desde drivers (DAP, impresiones, precio por anuncio; FoA vs RL) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
-- [ ] Etapa 4: cerrar marcadores [verificar], [citar fuente] y capturas (comando Bloomberg por cada una); revisar crecimiento 2026E de Google.
+Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Lo pendiente está en amarillo dentro del Word.
+- [ ] Confirmar en el original y tomar captura de cada cifra de `insumos/Meta_datos_verificados_2026-12-05.md` (el chat leyó tramos y resúmenes; páginas impresas no verificadas salvo proxy p. 64).
+- [ ] Preferentes y forward de octubre-2026: confirmar términos finales (conversión, liquidación, dividendos, comisiones) y la opción adicional del forward de clase A; unidad del programa ATM clase C («hasta 60.000»). Si fuera USD 60.000 MM, cubriría por sí solo la necesidad de financiamiento (hoy no incluido).
+- [ ] Decidir si el puente del DCF incorpora las preferentes (neutras) y el forward (+USD 2) en la base; hoy van como sensibilidad (objetivo USD 643). Bloomberg ya cuenta 2.596,2 MM de acciones = 2.556,2 + 40,0 (coincide con el forward; no verificado).
+- [ ] Guía de capex 2027 y de gastos 2027 (no hay en el release); resultado de la audiencia FTC del 12-11-2026 y hechos legales posteriores al 22-10-2026; Item 3 del 10-K.
+- [ ] Subasta de anuncios (no verificada); mitigaciones de competencia, Apple/Google y menores (no aparecen en el tramo leído).
+- [ ] Etapa 3: proyección de ingresos desde drivers (DAP 3.640 MM +3%, impresiones +10%, precio por anuncio +14%; FoA vs RL; guía de pérdida RL 2027 ≈15.000) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
 - [ ] Etapas 5 y 6: probabilidades de riesgos con criterio explícito; 10 preguntas del profesor.
-- [ ] Fuente de la prima de riesgo de 4,5% (WACC 10,35%).
-- [ ] Fuente oficial de las cuotas publicitarias 2026e (tabla del equipo, cifras netas).
-- [ ] Publicidad / ingresos de Microsoft, Reddit, Pinterest y Snap (10-K) para la tabla de selección de comparables; datos de Trade Desk (Bloomberg).
-- [ ] Gerencia y directorio: verificar cambios posteriores al proxy del 16-04-2026.
-- [ ] Arrendamientos financieros del 3T26 (Bloomberg n.d.).
-- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5).
-- [ ] Nombres de los estudiantes en la portada.
+- [ ] Riesgo principal del equipo (capex sin retorno, menos flujo libre, más deuda): validar supuestos de la Tabla 22 (caja mínima USD 20.000 MM, sin recompras, dividendo constante, dividendo preferente en caja).
+- [ ] Fuente de la prima de riesgo de 4,5%; fuente oficial de las cuotas publicitarias 2026e; revisar crecimiento 2026E de Google; estado de TikTok.
+- [ ] Publicidad/ingresos exacta de Pinterest y 10-K 2025 de Snap; datos de Trade Desk (Bloomberg).
+- [ ] 8-K Item 5.02 posteriores al 16-04-2026 y cambios de gerencia; arrendamientos financieros al 30-09-2026.
+- [ ] Capturas de pantalla (Bloomberg HP del cierre del 23-11; filings) y confirmar el cierre de USD 597,60.
+- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). Nombres de los estudiantes en la portada.

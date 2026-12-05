@@ -8,6 +8,7 @@ Archivos originales tal como llegaron; no se editan.
 | Meta_Datos_Graficos_original_2026-11-30.xlsx | Libro de datos y modelo DCF original (antes de las correcciones del 01-12-2026) | 30-11-2026 |
 | Instrucciones_equipo_2026-11-30_top_down.docx | Reglas del equipo: top-down, 4 comparables, ponderación 50/50 o 20/80, WACC del Excel, gerencia | 30-11-2026 |
 | Meta_Conjeturas_y_Supuestos.docx | Conjeturas, supuestos y decisiones del equipo (documento de trabajo) | 30-11-2026 |
+| Meta_datos_verificados_2026-12-05.md | Datos leídos en fuentes primarias por el chat (10-K, 10-Q, release, FWP, 8-K, proxy, competidores) con lo NO VERIFICADO; incluye las preferentes y el forward de octubre-2026 | 05-12-2026 |
 | Notas_equipo_2026-12-01_tesis_bajista.docx | Notas: escenario bajista, SBC, gráfico de márgenes, ponderación, diversificación | 01-12-2026 |
 
 Los datos que leen los scripts están en `../modelos/` (Meta_Datos_Graficos.xlsx corregido, META_Bloomberg_RC_VF.xlsx y `datos_10k/` con los CSV de los 10-K).

@@ -13,19 +13,20 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 - [ ] Renta variable: 5,1% del ingreso (1S26) frente a 5,7% (UDM); el texto rotula cada cifra con su período; unificar cuando el equipo defina cuál usar.
 
 ## Meta Platforms (ruta `meta/`)
-Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Entrega 04-12-2026. Lo pendiente está en amarillo dentro del Word.
-- [ ] Notas del equipo (01-12-2026) aplicadas en v4: parámetros de escenarios (Fig. 1), definición de SBC (§4.2), gráfico de márgenes (Fig. 12), respaldo de la ponderación (Yee 2004; Kaplan y Ruback 1995; Liu, Nissim y Thomas 2002) y diversificación (Fig. 7). Validar redacción.
-- [ ] Riesgo principal definido por el equipo (05-12-2026): el capex no rinde sobre el WACC, baja el flujo libre y sube la deuda con riesgo de liquidez; ya está en §6 y en la Tabla 22 (prueba de liquidez, `meta/valuacion/riesgo_capex.py`). Validar supuestos (caja mínima USD 20.000 MM, sin recompras, dividendo constante) y probabilidades.
-- [ ] Etapa 3 de la revisión: proyección de ingresos desde drivers (DAP, impresiones, precio por anuncio; FoA vs RL) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
-- [ ] Etapa 4: cerrar marcadores [verificar], [citar fuente] y capturas (comando Bloomberg por cada una); revisar crecimiento 2026E de Google.
+Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Lo pendiente está en amarillo dentro del Word.
+- [ ] Confirmar en el original y tomar captura de cada cifra de `insumos/Meta_datos_verificados_2026-12-05.md` (el chat leyó tramos y resúmenes; páginas impresas no verificadas salvo proxy p. 64).
+- [ ] Preferentes y forward de octubre-2026: confirmar términos finales (conversión, liquidación, dividendos, comisiones) y la opción adicional del forward de clase A; unidad del programa ATM clase C («hasta 60.000»). Si fuera USD 60.000 MM, cubriría por sí solo la necesidad de financiamiento (hoy no incluido).
+- [ ] Decidir si el puente del DCF incorpora las preferentes (neutras) y el forward (+USD 2) en la base; hoy van como sensibilidad (objetivo USD 643). Bloomberg ya cuenta 2.596,2 MM de acciones = 2.556,2 + 40,0 (coincide con el forward; no verificado).
+- [ ] Guía de capex 2027 y de gastos 2027 (no hay en el release); resultado de la audiencia FTC del 12-11-2026 y hechos legales posteriores al 22-10-2026; Item 3 del 10-K.
+- [ ] Subasta de anuncios (no verificada); mitigaciones de competencia, Apple/Google y menores (no aparecen en el tramo leído).
+- [ ] Etapa 3: proyección de ingresos desde drivers (DAP 3.640 MM +3%, impresiones +10%, precio por anuncio +14%; FoA vs RL; guía de pérdida RL 2027 ≈15.000) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
 - [ ] Etapas 5 y 6: probabilidades de riesgos con criterio explícito; 10 preguntas del profesor.
-- [ ] Fuente de la prima de riesgo de 4,5% (WACC 10,35%).
-- [ ] Fuente oficial de las cuotas publicitarias 2026e (tabla del equipo, cifras netas).
-- [ ] Publicidad / ingresos de Microsoft, Reddit, Pinterest y Snap (10-K) para la tabla de selección de comparables; datos de Trade Desk (Bloomberg).
-- [ ] Gerencia y directorio: verificar cambios posteriores al proxy del 16-04-2026.
-- [ ] Arrendamientos financieros del 3T26 (Bloomberg n.d.).
-- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5).
-- [ ] Nombres de los estudiantes en la portada.
+- [ ] Riesgo principal del equipo (capex sin retorno, menos flujo libre, más deuda): validar supuestos de la Tabla 22 (caja mínima USD 20.000 MM, sin recompras, dividendo constante, dividendo preferente en caja).
+- [ ] Fuente de la prima de riesgo de 4,5%; fuente oficial de las cuotas publicitarias 2026e; revisar crecimiento 2026E de Google; estado de TikTok.
+- [ ] Publicidad/ingresos exacta de Pinterest y 10-K 2025 de Snap; datos de Trade Desk (Bloomberg).
+- [ ] 8-K Item 5.02 posteriores al 16-04-2026 y cambios de gerencia; arrendamientos financieros al 30-09-2026.
+- [ ] Capturas de pantalla (Bloomberg HP del cierre del 23-11; filings) y confirmar el cierre de USD 597,60.
+- [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). Nombres de los estudiantes en la portada.
 
 ## Valuación
 - [x] Modelo v4: lo construye `valuacion/graficos/modelo_v4.py`; no se necesita un modelo externo.
