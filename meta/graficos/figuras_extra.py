@@ -53,7 +53,7 @@ def limpio(ax, y=True):
 
 
 # ---------------------------------------------------------------- 1. cascada de margen operativo FY2025
-def cascada_margen():
+def cascada_margen(meta=True):
     ing = 200966
     costos = [("Costo de ventas", "Infraestructura", 36175), ("I+D", "Tecnología e IA", 57372),
               ("Marketing y ventas", "Ventas y servicio", 11991), ("G&A", "Soporte corporativo", 12152)]
@@ -62,6 +62,7 @@ def cascada_margen():
     if calc != mo:
         raise SystemExit(f"NO CUADRA: ingresos − costos = {calc:,} ≠ {mo:,}")
     p = lambda x: x / ing * 100
+    TOT, COS, ALF = (AZUL, NEGRO, 0.85) if meta else (GRIS, ROJO, 0.55)
     fmt = lambda x, signo="": signo + num(x, "es", 1) + "%"
     fig = lienzo()
     cabecera(fig, "De cada US$ 1 de ingreso, Meta retuvo 41¢ como margen operativo en 2025",
@@ -69,16 +70,16 @@ def cascada_margen():
              "Fuente: Meta Platforms, Formulario 10-K FY2025 y comunicado de resultados Q4 2025. Cifras en US$ millones.")
     ax = fig.add_axes([0.07, 0.25, 0.90, 0.56])
     fondo, tope = [], 100.0
-    barras = [("Ingresos", "Total", 0, 100.0, GRIS, 1.0, fmt(100.0))]
+    barras = [("Ingresos", "Total", 0, 100.0, TOT, 1.0, fmt(100.0))]
     for nom, eslabon, v in costos:
-        barras.append((nom, eslabon, tope - p(v), tope, ROJO, 0.55, fmt(p(v), "−")))
+        barras.append((nom, eslabon, tope - p(v), tope, COS, ALF, fmt(p(v), "−")))
         tope -= p(v)
-    barras.append(("Margen operativo", "US$ 83.276 mm", 0, p(mo), GRIS, 1.0, fmt(p(mo))))
+    barras.append(("Margen operativo", "US$ 83.276 mm", 0, p(mo), TOT, 1.0, fmt(p(mo))))
     for i, (nom, esl, b, t, col, al, lab) in enumerate(barras):
         ax.bar(i, t - b, bottom=b, width=0.62, color=col, alpha=al, zorder=3, linewidth=0)
         ax.text(i, t + 2.0, lab, ha="center", va="bottom", fontsize=11, fontweight="bold")
         if i < len(barras) - 1:
-            nivel = b if (col == ROJO) else t
+            nivel = b if (col == COS) else t
             ax.plot([i + 0.31, i + 1 - 0.31], [nivel, nivel], color=GRIS, lw=0.7, ls=":", zorder=2)
     ax.set_ylim(0, 112); ax.set_xlim(-0.5, len(barras) - 0.5)
     ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"], fontsize=9, color=GRIS_T)
@@ -88,8 +89,11 @@ def cascada_margen():
         x = (0.07 + 0.90 * (i + 0.5) / len(barras))
         fig.text(x, 0.20, nom, ha="center", fontsize=10.5, fontweight="bold")
         fig.text(x, 0.155, esl, ha="center", fontsize=9, color=GRIS_T)
-    fig.text(0.5, 0.095, "■ Rojo: eslabón de la cadena que consume margen   ·   ■ Gris: totales", ha="center", fontsize=9, color=GRIS_T)
-    guardar(fig, "01_cascada_margen_operativo_FY2025.png")
+    fig.text(0.30, 0.095, "■", ha="right", fontsize=11, color=COS, alpha=ALF)
+    fig.text(0.305, 0.095, "Negro: eslabón de la cadena que consume margen" if meta else "Rojo: eslabón de la cadena que consume margen", ha="left", fontsize=9, color=GRIS_T)
+    fig.text(0.665, 0.095, "■", ha="right", fontsize=11, color=TOT)
+    fig.text(0.67, 0.095, "Azul: totales" if meta else "Gris: totales", ha="left", fontsize=9, color=GRIS_T)
+    guardar(fig, "01_cascada_margen_operativo_FY2025.png" if meta else "01_cascada_margen_operativo_FY2025_gris_rojo.png")
     return calc, [round(p(c[2]), 1) for c in costos]
 
 
@@ -260,6 +264,7 @@ def drivers():
 
 
 if __name__ == "__main__":
+    cascada_margen(False)
     print(cascada_margen())
     M, w0 = mapa_po(); print(w0, M.min(), M.max(), M[2, 2])
     print(reality_labs())
