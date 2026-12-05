@@ -35,6 +35,8 @@ AZUL = RGBColor(0x00, 0x64, 0xE0)
 FUENTE = "Fuente: Bloomberg; precios al lunes 23-11-2026; elaboración propia. USD nominales."
 FUENTES = {"X01": "Fuente: Meta, Formulario 10-K 2025; elaboración propia. USD millones.",
            "X02": "Fuente: modelo DCF del equipo y múltiplos Bloomberg; cierre de USD 597,60 del 23-11-2026. USD por acción.",
+           "X07": "Fuente: Meta, comunicados trimestrales (8-K, Anexo 99.1), 3T24 a 3T26.",
+           "X06": "Fuente: modelo DCF y múltiplos del equipo; cada riesgo se mide solo. USD por acción.",
            "X05": "Fuente: Meta, resultados 3T26; consenso Bloomberg de ventas totales; elaboración propia."}
 REGLA_FECHA = ("Regla de fechas: todos los precios, capitalizaciones y múltiplos están al lunes 23-11-2026. La tasa del "
                "Tesoro y las betas usan el último dato disponible (viernes 20-11-2026) y los estados financieros llegan al "
@@ -51,7 +53,7 @@ ORDEN_TABLAS = ["decisiones", "fuentes", "conjeturas", "vrio", "foda", "gobierno
 TNUM = {k: i + 1 for i, k in enumerate(ORDEN_TABLAS)}
 PEND = {}
 LIBRO_BBG = AQUI.parent / "modelos" / "META_Bloomberg_RC_VF.xlsx"
-FNUM = {k: i + 1 for i, k in enumerate(['F01', 'F05', 'F26', 'F13', 'F21', 'F24', 'F04', 'F22', 'X05', 'F07', 'F03', 'F25', 'X01', 'F08', 'F16', 'F23', 'R09', 'F28', 'X04', 'F27', 'X02', 'F12', 'F19', 'F18'])}
+FNUM = {k: i + 1 for i, k in enumerate(['F01', 'F05', 'F26', 'F13', 'X07', 'F21', 'F24', 'F04', 'F22', 'X05', 'F07', 'F03', 'F25', 'X01', 'F08', 'F16', 'F23', 'R09', 'F28', 'X04', 'F27', 'X02', 'F12', 'X06', 'F19', 'F18'])}
 ACT = {"izq": None, "der": None, "anexo": False, "usados": set()}
 
 
@@ -478,12 +480,13 @@ def negocio():
         "**La publicidad aporta 97,5%**; otros ingresos de FoA (mensajería de negocios, pagos) pesan 1,6% y crecen 65%, y RL "
         "solo 0,9% (Figura {F:F26}). FoA generó USD 98.177 millones de resultado operacional LTM y RL perdió USD 18.797 millones, "
         "19% de lo que gana FoA (§6.3, Figura {F:F19}). EE. UU. y Canadá concentran 44% de los ingresos y crecen 32%; Europa aporta "
-        "23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura {F:F13}). ")
+        "23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura {F:F13}). Los usuarios casi no crecen: las personas activas diarias (DAP) son 3.640 millones, +3% frente a +8% un año antes; el ingreso crece por impresiones (de +19% en el 1T26 a +10% en el 3T26) y por precio por anuncio (+14%) (Figura {F:X07}). ")
     figuras(("F26", "Meta es la menos diversificada: 98% de sus ingresos de 2025 viene de publicidad"),
-            ("F13", "EE. UU. y Canadá aportan 44% de los ingresos y crecen 32% (USD miles de MM)"))
+            ("F13", "EE. UU. y Canadá aportan 44% de los ingresos y crecen 32% (USD miles de MM)"),
+            ("X07", "Los usuarios crecen 3%; el ingreso depende de impresiones y precio por anuncio"))
     par("**Cómo cobra y qué determina el margen.** Vende publicidad con una plataforma de autoservicio y una fuerza de "
         "ventas, y cobra por impresiones entregadas o por acciones, como los clics; el ingreso depende de las impresiones y del precio por "
-        "anuncio, que en el 3T26 subieron 10% y 14%, con 3.640 millones de usuarios diarios (+3%). Los "
+        "anuncio. Los "
         "costos principales son el costo de ingresos (centros de datos y depreciación; 20,7% de las ventas en el 3T26), "
         "investigación y desarrollo (31%, incluida RL), ventas y marketing (5%) y gastos generales (que incluyen costos "
         "legales). El margen depende del precio por anuncio, de la depreciación que dejará el capex (ya 4,2 veces la "
@@ -615,16 +618,15 @@ def valuacion():
 def riesgos():
     h1("6. Riesgos de inversión")
     par("Agrupamos los riesgos por tipo y medimos cada uno solo, como cambio del precio objetivo de USD 656 (Figura {F:F12}; Anexo, "
-        "Tabla {T:riesgos}). Ninguno llega solo al umbral de VENDER (USD 508).  Las probabilidades de la matriz son juicio del "
+        "Tabla {T:riesgos}). Ninguno llega solo al umbral de VENDER (USD 508): R1, R0 y R2 bajan el objetivo entre USD 107 y 135 y los otros cinco, menos de USD 35 cada uno (Figura {F:X06}).  Las probabilidades de la matriz son juicio del "
         "equipo [[por validar]]; los riesgos sin cifra no están cuantificados.")
-    figuras(("F12", "Matriz de riesgo: probabilidad e impacto en el precio objetivo (R0-R7)"), ancho_cfa=Inches(2.78))
+    figuras(("F12", "Matriz de riesgo: probabilidad e impacto en el precio objetivo (R0-R7)"), ("X06", "R1, R0 y R2 bajan el objetivo USD 107-135; ninguno llega a VENDER (USD 508)"), ancho_cfa=Inches(2.45))
     h2("6.1 Político y regulatorio")
     par("**R7, autarquía y aranceles:** que EE. UU. se cierre y suba aranceles, con represalias, restricciones a los flujos de "
         "datos y menos demanda de anunciantes del exterior (56% de los ingresos viene de fuera de EE. UU. y Canadá).  Lo medimos con capex +15% y crecimiento ×0,90 (supuestos del equipo): objetivo USD 623 "
         "(−33), probabilidad baja. **Regulación de competencia, "
-        "privacidad y menores:** DMA y GDPR en Europa (multas de EUR 798 y 200 millones apeladas), la orden de consentimiento y el "
-        "caso antimonopolio de la FTC y la protección de menores pueden limitar el uso de datos que sostiene la segmentación; "
-        "su costo entra por R3 y R6.")
+        "privacidad y menores:** DMA y GDPR en Europa (multas de EUR 798 y 200 millones, apeladas), la FTC y la protección de menores "
+        "pueden limitar los datos de la segmentación; su costo entra por R3 y R6.")
     h2("6.2 Legal")
     par("**R3, costos legales recurrentes** (G&A sin cargos +USD 5.820 millones al año): USD 624. **R6, contingencias no "
         "provisionadas** (USD 5.300 millones del acuerdo con 52 fiscales y parte de la multa de USD 25.000 millones de Nuevo "
@@ -633,7 +635,7 @@ def riesgos():
     par("**R2, margen estructural 5 puntos bajo el consenso** (costo de ingresos y depreciación): USD 549. Depende de "
         "Apple y Google para datos y distribución, compite con TikTok y con la IA, y su 97,5% de ingresos publicitarios la expone "
         "más que a sus pares a un shock del ciclo. Reality "
-        "Labs perdió USD 18.797 millones en el LTM, 19% del resultado de FoA: la pérdida se mantiene entre USD 4.000 y 6.000 millones por trimestre, así que su peso sube cuando FoA cae, como en el 3T26 (USD 17.117 millones frente a 24.967 un año antes; Figura {F:F19}; ≈15.000 esperados en 2027); a la mitad, el objetivo sube a USD 664. "
+        "Labs perdió USD 18.797 millones en el LTM, 19% del resultado de FoA: la pérdida se mantiene entre USD 4.000 y 6.000 millones por trimestre, así que su peso sube cuando FoA cae, como en el 3T26 (Figura {F:F19}; ≈15.000 esperados en 2027); a la mitad, el objetivo sube a USD 664. "
         "")
     figuras(("F19", "Reality Labs consume 19% del resultado operacional de FoA (USD miles de MM)"),)
     h2("6.4 Financiero y de mercado")

@@ -65,4 +65,4 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [x] 17-oct-26: consenso de Bloomberg (14 fuentes, CLP 4.111) incorporado; inconsistencias 9, 12, 13, 14, 15 y 16 resueltas; textos de Industria y Riesgos con cifras vigentes (se cerró el +3,9% por impuesto, ahora +5,2%).
 
 
-- **Meta: figuras con déficit.** Cuerpo en 9 páginas (presupuesto 10) con 23 figuras. Secciones con menos gráficos para su carga: Riesgos (2 figuras para 8 riesgos; falta el impacto en el PO por riesgo R0-R7) y Descripción del negocio (2; falta el modelo de ingresos o los usuarios). Insights de las figuras nuevas (9, 13, 17, 19, 21, 23) por escribir.
+- **Meta: figuras.** Cuerpo en 9 páginas (presupuesto 10) con 25 figuras; se cerraron los déficits de Riesgos (impacto por riesgo, Fig. 24) y Negocio (usuarios, Fig. 5). Insights de las figuras nuevas (5, 9, 13, 19, 21, 24) por escribir; versiones 16:9 en `meta/informe/figuras/extra/` (6 y 7 son las nuevas).

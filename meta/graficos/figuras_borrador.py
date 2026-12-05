@@ -727,8 +727,62 @@ def x05(wb):
     return fig
 
 
+
+def x06(wb):
+    """Precio objetivo (USD) si se materializa cada riesgo, medido solo (riesgo_capex.py)."""
+    from riesgo_capex import sensibilidades_po
+    r = sensibilidades_po()
+    base, P = r["base"], r["precio"]
+    nom = {"R0": "P/E comparables −20%", "R1": "Capex sin retorno", "R2": "Margen −5 pp", "R3": "Costos legales", "R4": "Más deuda (beta)",
+           "R5": "Control fundador", "R6": "Contingencias", "R7": "Autarquía/aranceles"}
+    datos = sorted(((k, r["riesgos"][k]["po"]) for k in nom), key=lambda x: x[1])
+    fig = figura(1.9, A)
+    ax = fig.add_axes([0.34, 0.10, 0.62, 0.78])
+    limpiar(ax, None)
+    y = np.arange(len(datos))[::-1]
+    for yi, (k, po) in zip(y, datos):
+        ax.barh(yi, po - base, left=base, height=0.62, color=AZUL if k == datos[0][0] else NEGRO, zorder=3)
+        ax.text(po - 3, yi, num(po, L, 0), ha="right", va="center", fontsize=3.9, color=NEGRO, fontweight="bold")
+    for xv, txt, col in ((base, "Base 656", NEGRO), (P, "Cierre 598", AZUL_OSCURO), (P * 0.85, "VENDER 508", TINTA_SECUNDARIA)):
+        ax.axvline(xv, color=col, lw=0.6, ls="-" if xv == base else "--", zorder=2)
+        ax.text(xv, len(datos) - 0.3, txt, ha="center", va="bottom", fontsize=3.5, color=col, fontweight="bold")
+    ax.set_xlim(470, 665); ax.set_ylim(-0.6, len(datos) + 0.2)
+    ax.set_yticks(y, [f"{k} {nom[k]}" for k, _ in datos], fontsize=3.8)
+    ax.set_xticks([500, 550, 600, 650], ["500", "550", "600", "650"], fontsize=3.8)
+    return fig
+
+
+def x07(wb):
+    """DAP trimestral (3T24-3T26) y crecimiento anual de impresiones y precio por anuncio (8-K de Meta)."""
+    dap = [("3T24", 3.29, 5, 7, 11), ("4T24", 3.35, 5, 6, 14), ("1T25", 3.43, 6, 5, 10), ("2T25", 3.48, 6, 11, 9), ("3T25", 3.54, 8, 14, 10),
+           ("4T25", 3.58, 7, 18, 6), ("1T26", 3.56, 4, 19, 12), ("2T26", 3.60, 3, 14, 12), ("3T26", 3.64, 3, 10, 14)]
+    x = np.arange(9)
+    fig = figura(1.9, A)
+    a1 = fig.add_axes([0.04, 0.56, 0.94, 0.28])
+    limpiar(a1, None)
+    a1.bar(x, [d[1] for d in dap], 0.64, color=AZUL, zorder=3)
+    for xi, d in zip(x, dap):
+        a1.text(xi, d[1] + 0.025, f"{num(d[1], L, 2)}\n+{d[2]}%", ha="center", va="bottom", fontsize=3.4, color=NEGRO)
+    a1.set_ylim(3.0, 3.95); a1.set_xticks(x, [""] * 9); a1.set_yticks([])
+    a1.axhline(3.0, color=NEGRO, lw=0.3)
+    fig.text(0.04, 0.95, "DAP, miles de millones (variación anual)", fontsize=4.2, fontweight="bold", color=NEGRO, va="center")
+    a2 = fig.add_axes([0.04, 0.12, 0.94, 0.26])
+    limpiar(a2, None)
+    a2.bar(x - 0.17, [d[3] for d in dap], 0.32, color=AZUL, zorder=3)
+    a2.bar(x + 0.17, [d[4] for d in dap], 0.32, color=NEGRO, zorder=3)
+    for xi, d in zip(x, dap):
+        a2.text(xi - 0.17, d[3] + 0.6, str(d[3]), ha="center", fontsize=3.4, color=NEGRO)
+        a2.text(xi + 0.17, d[4] + 0.6, str(d[4]), ha="center", fontsize=3.4, color=NEGRO)
+    a2.set_ylim(0, 24); a2.set_xticks(x, [d[0] for d in dap], fontsize=3.5); a2.set_yticks([])
+    a2.axhline(0, color=NEGRO, lw=0.3)
+    fig.text(0.04, 0.46, "■ Impresiones", fontsize=4.0, fontweight="bold", color=AZUL, va="center")
+    fig.text(0.31, 0.46, "■ Precio por anuncio", fontsize=4.0, fontweight="bold", color=NEGRO, va="center")
+    fig.text(0.65, 0.46, "(variación anual, %)", fontsize=3.6, color=TINTA_SECUNDARIA, va="center")
+    return fig
+
+
 FIGURAS = {"F01": f01, "F02": f02, "F03": f03, "F04": f04, "F05": f05, "F06": f06, "F07": f07, "F08": f08, "F11": f11,
-           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24, "F25": f25, "F26": f26, "F27": f27, "F28": f28, "X01": x01, "X02": x02, "X04": x04, "X05": x05}
+           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24, "F25": f25, "F26": f26, "F27": f27, "F28": f28, "X01": x01, "X02": x02, "X04": x04, "X05": x05, "X06": x06, "X07": x07}
 
 
 def main(libro=LIBRO, salida=SALIDA):

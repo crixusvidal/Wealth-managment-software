@@ -263,6 +263,75 @@ def drivers():
     return float((1.10 * 1.14 - 1) * 100), float((1.221 / 1.05 - 1) * 100), float((1.221 / 1.08 - 1) * 100)
 
 
+
+# ---------------------------------------------------------------- 6. impacto de cada riesgo en el precio objetivo
+RIESGOS = [("R0", "P/E de comparables −20%", "Financiero"), ("R1", "Capex sin retorno sobre la WACC", "Financiero"),
+           ("R2", "Margen 5 pp bajo el consenso", "Competitivo"), ("R3", "Costos legales recurrentes", "Legal"),
+           ("R4", "Más deuda (beta 1,44)", "Financiero"), ("R5", "Control del fundador", "Gobierno"),
+           ("R6", "Contingencias no provisionadas", "Legal"), ("R7", "Autarquía y aranceles", "Político")]
+
+
+def impacto_riesgos():
+    from riesgo_capex import sensibilidades_po
+    r = sensibilidades_po()
+    base, P = r["base"], r["precio"]
+    datos = sorted(((k, n, t, r["riesgos"][k]["po"]) for k, n, t in RIESGOS), key=lambda x: x[3])
+    vender = P * 0.85
+    fig = lienzo()
+    cabecera(fig, "Ningún riesgo, por sí solo, lleva el precio objetivo al umbral de VENDER",
+             f"Precio objetivo (USD) si se materializa cada riesgo · base USD {num(base,'es',0)} · cierre USD {num(P,'es',2)}",
+             "Fuente: modelo DCF y múltiplos del equipo (riesgo_capex.py); cada riesgo se mide solo. Los supuestos de R7 y las magnitudes son del equipo.")
+    ax = fig.add_axes([0.30, 0.15, 0.64, 0.68])
+    y = np.arange(len(datos))[::-1]
+    for yi, (k, n, t, po) in zip(y, datos):
+        ax.barh(yi, po - base, left=base, height=0.62, color=AZUL if k == datos[0][0] else NEGRO, alpha=1.0 if k == datos[0][0] else 0.85, zorder=3)
+        ax.text(po - 3, yi, f"USD {num(po,'es',0)} ({num(po-base,'es',0)})", ha="right", va="center", fontsize=9.5, color=NEGRO, fontweight="bold", zorder=4, bbox=dict(fc="white", ec="none", pad=1))
+    for xv, txt, col in ((base, "Base 656", NEGRO), (P, "Cierre 597,6", AZUL_OSCURO), (vender, "VENDER 508", GRIS_T)):
+        ax.axvline(xv, color=col, lw=1.2, ls="--" if xv != base else "-", zorder=2)
+        ax.text(xv, len(datos) - 0.35, txt, ha="center", va="bottom", fontsize=9, color=col, fontweight="bold", bbox=dict(fc="white", ec="none", pad=1.5), zorder=5)
+    ax.set_xlim(445, 670); ax.set_ylim(-0.6, len(datos) + 0.1)
+    ax.set_yticks(y, [f"{k}  {n}" for k, n, t, po in datos], fontsize=10)
+    for yi, (k, n, t, po) in zip(y, datos):
+        ax.text(-0.02, yi - 0.34, t, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8, color=GRIS_T)
+    ax.set_xticks([450, 500, 550, 600, 650], ["450", "500", "550", "600", "650"], fontsize=9, color=GRIS_T)
+    limpio(ax); ax.spines["bottom"].set_color(GRIS)
+    guardar(fig, "06_impacto_riesgos_precio_objetivo.png")
+    return [(k, round(po)) for k, n, t, po in datos]
+
+
+# ---------------------------------------------------------------- 7. usuarios e impulsores del ingreso publicitario
+DAP = [("3T24", 3.29, 5, 7, 11), ("4T24", 3.35, 5, 6, 14), ("1T25", 3.43, 6, 5, 10), ("2T25", 3.48, 6, 11, 9), ("3T25", 3.54, 8, 14, 10),
+       ("4T25", 3.58, 7, 18, 6), ("1T26", 3.56, 4, 19, 12), ("2T26", 3.60, 3, 14, 12), ("3T26", 3.64, 3, 10, 14)]
+
+
+def usuarios():
+    fig = lienzo()
+    cabecera(fig, "Los usuarios crecen 3%: el ingreso depende de impresiones y precio por anuncio",
+             "Personas activas diarias de la familia de apps (DAP, miles de millones) y crecimiento anual de impresiones y precio por anuncio",
+             "Fuente: Meta, comunicados de resultados trimestrales (8-K, Anexo 99.1), 3T24 a 3T26. Variaciones anuales.")
+    q = [d[0] for d in DAP]; x = np.arange(len(DAP))
+    a1 = fig.add_axes([0.07, 0.52, 0.90, 0.30])
+    a1.bar(x, [d[1] for d in DAP], 0.62, color=AZUL, zorder=3)
+    for xi, d in zip(x, DAP):
+        a1.text(xi, d[1] + 0.03, f"{num(d[1],'es',2)}\n(+{d[2]}%)", ha="center", va="bottom", fontsize=9)
+    a1.set_ylim(3.0, 3.95); a1.set_xticks(x, [""] * 9); a1.set_yticks([])
+    limpio(a1, y=False); a1.spines["bottom"].set_color(GRIS)
+    a1.text(-0.45, 3.9, "DAP (mil millones) y variación anual", fontsize=9.5, fontweight="bold", va="top")
+    a2 = fig.add_axes([0.07, 0.11, 0.90, 0.30])
+    a2.bar(x - 0.17, [d[3] for d in DAP], 0.32, color=AZUL, zorder=3)
+    a2.bar(x + 0.17, [d[4] for d in DAP], 0.32, color=NEGRO, zorder=3)
+    for xi, d in zip(x, DAP):
+        a2.text(xi - 0.17, d[3] + 0.5, str(d[3]), ha="center", fontsize=8.5)
+        a2.text(xi + 0.17, d[4] + 0.5, str(d[4]), ha="center", fontsize=8.5)
+    a2.set_ylim(0, 24); a2.set_xticks(x, q, fontsize=9.5); a2.set_yticks([])
+    limpio(a2, y=False); a2.spines["bottom"].set_color(GRIS)
+    fig.text(0.07, 0.455, "■ Impresiones", color=AZUL, fontsize=9.5, fontweight="bold")
+    fig.text(0.19, 0.455, "■ Precio por anuncio", color=NEGRO, fontsize=9.5, fontweight="bold")
+    fig.text(0.34, 0.455, "(variación anual, %)", color=GRIS_T, fontsize=9)
+    guardar(fig, "07_usuarios_impresiones_precio.png")
+
+
+
 if __name__ == "__main__":
     cascada_margen(False)
     print(cascada_margen())
@@ -270,3 +339,5 @@ if __name__ == "__main__":
     print(reality_labs())
     print(multiplos())
     print(drivers())
+    print(impacto_riesgos())
+    usuarios()

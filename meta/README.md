@@ -28,7 +28,7 @@ meta/
     estilo_meta.py              paleta #0082fb / #0064e0 + negro + blanco, formato de números
     plantillas.py               barras, líneas, cascada, football field, tornado, mapa de calor…
     figuras_borrador.py         figuras del informe → informe/figuras/
-    figuras_extra.py            5 figuras 16:9 (cascada de margen, mapa PO, RL vs FoA, múltiplos, drivers) → informe/figuras/extra/
+    figuras_extra.py            7 figuras 16:9 (cascada de margen, mapa PO, RL vs FoA, múltiplos, drivers) → informe/figuras/extra/
     generar_meta.py             generador genérico (fichas Fig_NN del libro)
   informe/
     armar_borrador.py           arma el Word (formato CFA con --cfa)
@@ -53,7 +53,7 @@ cd ../valuacion && python3 contexto_llm.py              # actualiza contexto_llm
 
 ## Convenciones del informe
 - Cada sección es un solo bloque de dos columnas (texto corrido a la izquierda, figuras a la derecha, 2,78 in) para no dejar huecos entre párrafos; `figuras(..., ancho_cfa=)` permite achicar una figura.
-- Las figuras X01, X02, X04 y X05 (`figuras_borrador.py`) son la versión de columna de las 16:9 de `figuras_extra.py` (cascada, mapa del PO, múltiplos, drivers); Reality Labs usa F19.
+- Las figuras X01, X02, X04, X05, X06 y X07 (`figuras_borrador.py`) son la versión de columna de las 16:9 de `figuras_extra.py` (cascada, mapa del PO, múltiplos, drivers, impacto por riesgo, usuarios); Reality Labs usa F19.
 - **Presupuesto de páginas del cuerpo** (portada aparte; cada sección parte en página nueva): Resumen 1, Negocio 1, Industria 1,5, Valuación 2, Financiero 2, Riesgos 1 (orden: 1 Resumen, 2 Negocio, 3 Industria, 4 Financiero, 5 Valuación, 6 Riesgos por tipo) ≈ 8,5; el resto es margen (énfasis en Valuación y Financiero). Anexos: 5.
 - **Sin capturas de pantalla** (decisión del 05-12-2026): el texto solo cita Figuras y Anexo; las fuentes primarias están en la Tabla 1 de fuentes y en el pie de cada figura y tabla.
 - Paleta: AZUL identifica siempre a Meta; grises solo en ejes y grillas; series distinguidas por color, línea y marcador.
