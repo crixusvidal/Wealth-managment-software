@@ -116,7 +116,7 @@ def f03(wb):
 def f04(wb):
     _, d = tabla(wb, "Fig_04_crecimiento_pares")
     d = [r for r in d if r[0] in ("META", "GOOGL", "AMZN")]
-    fig = barras([r[0] for r in d], {"2026E": [r[1] * 100 for r in d], "2027E": [r[2] * 100 for r in d]}, L, alto=1.7, ancho=A,
+    fig = barras([r[0] for r in d], {"2026E": [r[1] * 100 for r in d], "2027E": [r[2] * 100 for r in d]}, L, alto=1.45, ancho=A,
                  formato=lambda x: num(x, L, 0))
     ax = fig.axes[0]
     ax.set_yticks([]); ax.grid(False)
@@ -401,7 +401,7 @@ def r09(wb):
 def f21(wb):
     """Cuotas del mercado publicitario global 2026e (datos entregados por el equipo)."""
     d = [("Meta", 243.5, 26.8), ("Google", 239.5, 26.4), ("Amazon", 82.1, 9.0), ("ByteDance", None, 7.9), ("Resto", None, 29.9)]
-    fig = barras([r[0] for r in d], {"Participación": [r[2] for r in d]}, L, horizontal=True, alto=1.3, ancho=A,
+    fig = barras([r[0] for r in d], {"Participación": [r[2] for r in d]}, L, horizontal=True, alto=1.45, ancho=A,
                  formato=lambda x: f"{num(x, L, 1)}%")
     ax = fig.axes[0]
     cols = [AZUL, NEGRO, NEGRO, NEGRO, tinte(AZUL_OSCURO, 0.3)]
@@ -430,7 +430,7 @@ def f22(wb):
                ("Deuda neta / EBITDA, x", lambda r: r["Deuda neta / EBITDA (x)"], 2),
                ("P/E forward, x", lambda r: r["P/E fwd (x)"], 1),
                ("EV/EBITDA forward, x", lambda r: r["EV/EBITDA fwd (x)"], 1)]
-    fig = figura(1.8, A)
+    fig = figura(2.3, A)
     for k, (tit, fn, dec) in enumerate(paneles):
         fila_, col = divmod(k, 2)
         ax = fig.add_axes([0.04 + col * 0.50, 0.70 - fila_ * 0.32, 0.43, 0.20])
@@ -502,7 +502,7 @@ def f24(wb):
     idx = {e: [v[e][i] / tot[i25] * 100 for i in range(len(anios))] for e in emp}   # total 2025 = 100
     sh = {e: [v[e][i] / tot[i] * 100 for i in range(len(anios))] for e in emp}
     itot = [t / tot[i25] * 100 for t in tot]
-    fig = figura(2.0, A)
+    fig = figura(1.7, A)
     ax = ejes(fig, (0.12, 0.12, 0.63, 0.78))
     cols = {"Meta": AZUL, "Google": NEGRO, "Amazon": tinte(AZUL_OSCURO, 0.45)}
     ax.stackplot(anios, [idx[e] for e in emp], colors=[cols[e] for e in emp], edgecolor=BLANCO, linewidth=0.4, zorder=3)

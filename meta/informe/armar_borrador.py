@@ -48,7 +48,7 @@ ORDEN_TABLAS = ["decisiones", "fuentes", "conjeturas", "pestel", "porter", "comp
 TNUM = {k: i + 1 for i, k in enumerate(ORDEN_TABLAS)}
 PEND = {}
 LIBRO_BBG = AQUI.parent / "modelos" / "META_Bloomberg_RC_VF.xlsx"
-FNUM = {k: i + 1 for i, k in enumerate(['F01', 'F05', 'F21', 'F22', 'F26', 'F13', 'F07', 'F03', 'F25', 'F08', 'F16', 'F23', 'R09', 'F28', 'F27', 'F12', 'F19', 'F18'])}
+FNUM = {k: i + 1 for i, k in enumerate(['F01', 'F05', 'F21', 'F24', 'F04', 'F22', 'F26', 'F13', 'F07', 'F03', 'F25', 'F08', 'F16', 'F23', 'R09', 'F28', 'F27', 'F12', 'F19', 'F18'])}
 ACT = {"izq": None, "der": None, "anexo": False, "usados": set()}
 
 
@@ -441,12 +441,12 @@ def industria():
         "Lo **económico** liga la publicidad al ciclo y al dólar (56% de los ingresos viene de fuera de EE. UU. y Canadá).")
     h2("2.2 Tamaño, estructura y crecimiento")
     par("Para 2026 se estiman ingresos publicitarios netos de USD 243,5 mil millones para Meta, 239,5 para Google y 82,1 para "
-        "Amazon (26,8%, 26,4% y 9,0% del mercado global; ByteDance 7,9%) (Figura {F:F21}) [[fuente oficial de estas cifras: no "
-        "verificada]]. Las cuatro concentran 70,1% de un mercado de unos USD 910 mil millones.  "
+        "Amazon (26,8%, 26,4% y 9,0% del mercado global; ByteDance 7,9%, con TikTok 4,8% y Douyin 3,1%) (Figura {F:F21}) [[fuente oficial de estas cifras: no verificada]]. Las cuatro concentran 70,1% de un mercado de unos USD 910 mil millones; el índice Herfindahl del grupo (1.560) lo hace moderadamente concentrado y dominado por dos líderes.  "
         "Entre los tres que cotizan, Meta subió de 32% a 35% de los ingresos publicitarios entre 2019 y 2025 y Amazon de 6% a "
-        "12%, mientras Google bajó de 62% a 53% (cifras brutas).  El consenso espera que Meta crezca 27,8% en 2026 y 22,1% en 2027, sobre "
-        "Amazon (15,6% y 15,8%).")
-    figuras(("F21", "Meta y Google concentran 53% del mercado publicitario global (participación 2026e)"),)
+        "12%, mientras Google bajó de 62% a 53% (Figura {F:F24}; cifras brutas, por eso difieren de las netas de la Figura {F:F21}). Con el crecimiento de 2023-2025 (Meta 21,9%, Google 11,3%, Amazon 21,0%), en 2030 Meta tendría 44% del grupo, Google 42% y Amazon 15%: proyección del equipo, no un dato.  El consenso espera que Meta crezca 27,8% en 2026 y 22,1% en 2027, sobre Amazon (15,6% y 15,8%) (Figura {F:F04}) [[revisar Google: el salto de 7,8% a 31,3% puede ser un efecto de la extracción]].")
+    figuras(("F21", "Meta y Google concentran 53% del mercado publicitario global (participación 2026e)"),
+            ("F24", "Ingresos publicitarios de los comparables (total 2025 = 100): el grupo se duplica a 2030E y Meta llega a 44%"),
+            ("F04", "Meta crecería 27,8% en 2026, sobre Amazon y Google (crecimiento de ventas, %)"))
     h2("2.3 Fuerzas competitivas (Porter)")
     par("Industria atractiva para quien tiene escala (Anexo, Tabla {T:porter}).  **Rivalidad alta**: los anunciantes mueven "
         "presupuesto según el retorno medido. **Entrada baja a media**: efectos de red y datos propios, aunque TikTok mostró que "
