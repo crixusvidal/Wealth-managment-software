@@ -205,7 +205,7 @@ def f11(wb):
              "Margen operacional ±3 pp": "Margen ±3 pp", "RONIC 11% / 25%": "RONIC 11% / 25%",
              "Crecimiento perpetuo ∓1 pp": "g perpetuo ∓1 pp", "Tasa de impuestos 18% / 13%": "Impuestos 18% / 13%"}
     filas = [(corto.get(r[0], r[0]), r[1], r[2]) for r in d]
-    fig = tornado(filas, V["dcf"], L, alto=1.95, ancho=A, etiqueta_bajo="Desfavorable", etiqueta_alto="Favorable")
+    fig = tornado(filas, V["dcf"], L, alto=1.7, ancho=A, etiqueta_bajo="Desfavorable", etiqueta_alto="Favorable")
     ax = fig.axes[0]
     ax.axvline(valor_meta.PRECIO, color=NEGRO, linewidth=0.8, linestyle=(0, (4, 2)), zorder=4)
     ax.text(valor_meta.PRECIO, -1.0, f"Precio {num(valor_meta.PRECIO, L)}", ha="center", fontsize=4.0, fontweight="bold", color=NEGRO)

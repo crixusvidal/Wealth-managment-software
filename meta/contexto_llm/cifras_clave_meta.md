@@ -111,6 +111,7 @@ C01 reformulada: la brecha con el consenso (USD 843 = 22,7x el BPA 2027, el P/E 
 
 Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Entrega 04-12-2026. Lo pendiente está en amarillo dentro del Word.
 - [ ] Notas del equipo (01-12-2026) aplicadas en v4: parámetros de escenarios (Fig. 1), definición de SBC (§4.2), gráfico de márgenes (Fig. 12), respaldo de la ponderación (Yee 2004; Kaplan y Ruback 1995; Liu, Nissim y Thomas 2002) y diversificación (Fig. 7). Validar redacción.
+- [ ] Riesgo principal definido por el equipo (05-12-2026): el capex no rinde sobre el WACC, baja el flujo libre y sube la deuda con riesgo de liquidez; ya está en §6 y en la Tabla 22 (prueba de liquidez, `meta/valuacion/riesgo_capex.py`). Validar supuestos (caja mínima USD 20.000 MM, sin recompras, dividendo constante) y probabilidades.
 - [ ] Etapa 3 de la revisión: proyección de ingresos desde drivers (DAP, impresiones, precio por anuncio; FoA vs RL) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
 - [ ] Etapa 4: cerrar marcadores [verificar], [citar fuente] y capturas (comando Bloomberg por cada una); revisar crecimiento 2026E de Google.
 - [ ] Etapas 5 y 6: probabilidades de riesgos con criterio explícito; 10 preguntas del profesor.

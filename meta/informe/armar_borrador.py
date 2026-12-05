@@ -44,7 +44,7 @@ ntab = [0]
 # Tablas: todas van en Anexos, numeradas en el orden de su primera cita en el texto ({T:clave} en el texto).
 ORDEN_TABLAS = ["decisiones", "conjeturas", "pestel", "porter", "comparables", "vrio", "foda", "gobierno",
                 "resultados", "flujo", "balance", "horizontal", "liquidez", "dupont", "proyeccion", "predictibilidad",
-                "wacc", "seleccion", "dcf_inverso", "sensibilidad", "riesgos"]
+                "wacc", "seleccion", "dcf_inverso", "sensibilidad", "riesgos", "estres"]
 TNUM = {k: i + 1 for i, k in enumerate(ORDEN_TABLAS)}
 PEND = {}
 LIBRO_BBG = AQUI.parent / "modelos" / "META_Bloomberg_RC_VF.xlsx"
@@ -238,7 +238,7 @@ def figuras(*pares):
 
 def tabla(titulo, enc, filas, anchos=None, tam=9, nota=FUENTE, resaltar=()):
     cerrar()
-    tam = min(tam, 7.5) if CFA else tam
+    tam = min(tam, 7.2) if CFA else tam
     ntab[0] += 1
     leyenda(doc, f"Tabla {ntab[0]}: {titulo}", tam=9.5, antes=4)
     t = doc.add_table(rows=1 + len(filas), cols=len(enc))
@@ -690,25 +690,26 @@ def valuacion():
     par("Un punto menos de WACC lleva el DCF a USD 621 y un punto más a USD 408 (Figura 17); la variable que más mueve el "
         "DCF es la prima de riesgo, seguida de la beta y del crecimiento del consenso (Figura 18). Como el DCF pesa 20%, su "
         "efecto sobre el precio objetivo es acotado (Anexo, Tabla {T:sensibilidad}): con prima de 3,5% el objetivo sube a "
-        "USD 688 (+15,2%, en el límite de Comprar), con 5,5% baja a USD 634, y los escenarios bajista y alcista lo llevan a "
-        "USD 607 y 706. El supuesto decisivo es el set de comparables: con solo Google y Amazon el objetivo sería USD 696 y "
+        "USD 688 (+15,2%, límite de Comprar) y los escenarios bajista y alcista lo llevan a USD 607 y 706. El supuesto decisivo es el set de comparables: con solo Google y Amazon el objetivo sería USD 696 y "
         "con Google y Microsoft USD 720, ambos Comprar; con los cinco pares originales, USD 656.")
 
 def riesgos():
     h1("6. Riesgos de inversión")
-    par("Cuantificamos cada riesgo como un cambio en el DCF de hoy y en el precio objetivo, de a uno y sin sumarlos (Anexo, "
-        "Tabla {T:riesgos}; matriz de probabilidad e impacto en la Figura 19). Las probabilidades son juicio del equipo "
-        "[[por validar]].")
-    captura("10-K 2025, Item 1A (factores de riesgo) e Item 3; 10-Q 3T26, Nota 10 (procesos legales)")
+    par("Cada riesgo se mide como cambio del DCF y del objetivo, de a uno (Anexo, Tabla {T:riesgos}; Figura 19) "
+        "[[probabilidades por validar]].")
+    captura("10-K 2025, Items 1A y 3; 10-Q 3T26, Nota 10")
     figuras(("F12", "Los riesgos de retorno del capex y de margen combinan mayor impacto y probabilidad"),)
-    par("**El riesgo principal es de valoración relativa (R0):** con 80% del precio objetivo en múltiplos, una caída de 20% del "
-        "P/E de los comparables (de 18,3x a 14,7x) bajaría el objetivo a USD 547 (−8,5%). Le sigue que el capex de "
-        "2027-2030 rinda solo su costo de capital (R1): el DCF caería USD 178, aunque por su peso el objetivo solo bajaría a "
-        "USD 617. El riesgo legal (R6) ya no es ilustrativo: además de las provisiones que restamos, quedan USD 5.300 millones "
-        "contingentes del acuerdo multiestatal y la multa de USD 25.000 millones de Nuevo México en apelación, con una "
-        "provisión que Meta no revela (10-Q 3T26, Nota 10). **Riesgos en contra de nuestra tesis** (al alza): que el mercado "
-        "pague por Meta el múltiplo de Microsoft, como supone el consenso (objetivo USD 784 con 22,7x), que el capex se recorte "
-        "20% sin perder crecimiento (USD 675) o que la pérdida de Reality Labs se reduzca a la mitad (USD 664).")
+    par("**El riesgo principal (R1) es una cadena:** el capex de 2027-2030 no rinde sobre el costo de capital, bajan el "
+        "margen y el flujo libre, y el ciclo se financia con deuda, con riesgo de liquidez y de refinanciamiento. (i) **Valor:** "
+        "con margen −5,8 puntos y retorno sobre capital nuevo igual al WACC, el DCF cae USD 178 y, como el BPA de 2027 cae "
+        "17,5%, el objetivo baja a USD 521 (−12,8%); VENDER llega con −6,5 puntos de margen. (ii) "
+        "**Flujo y liquidez:** el consenso espera −USD 93.453 millones de flujo libre entre el 4T26 y 2028; con la caja de USD "
+        "82.449 millones, dividendos, vencimientos y pagos legales, Meta necesitaría USD 59.000 millones de deuda nueva (89.000 "
+        "si paga la multa de Nuevo México) para mantener USD 20.000 millones de caja, y su deuda financiera subiría de 0,8 a "
+        "1,3-1,6 veces el EBITDA (Anexo, Tabla {T:estres}). No es insolvencia (emitió USD 25.000 millones en mayo de 2026; "
+        "cubre intereses más de 10 veces) sino dependencia del mercado de deuda y del rating AA-. **Al alza:** "
+        "múltiplo de Microsoft (USD 784), capex −20% (USD 675) o Reality Labs a la mitad (USD 664).")
+
 
 def anexos():
     cerrar()
@@ -931,10 +932,10 @@ def tablas_equipo():
                  "20%, 3,5%. " + FUENTE)
     diferir("riesgos", "Riesgos priorizados: transmisión, impacto y mitigación",
             ["Riesgo", "Cómo se transmite", "Prob.", "Efecto DCF / P. obj.", "Mitigación y exposición remanente"],
-            [["R0 Compresión del múltiplo de comparables (−20%)", "80% del objetivo depende del P/E de comparables", "Media", "— / USD 547",
+            [["**R1 (principal)** El capex no rinde sobre el WACC, baja el flujo y sube la deuda", "Margen −5,8 pp y BPA −17,5%; flujo libre de −USD 93.453 MM hasta 2028; deuda nueva de USD 59.000-89.000 MM", "Media",
+              "−178 / USD 521", "Capex parcialmente discrecional [[guía 2027]]; caja USD 82.449 MM, AA-, bonos sin restricciones. Persiste: dependencia del mercado de deuda"],
+             ["R0 Compresión del múltiplo de comparables (−20%)", "80% del objetivo depende del P/E de comparables", "Media", "— / USD 547",
               "Ninguna propia: depende del mercado. Persiste completa"],
-             ["R1 El capex no rinde sobre el WACC", "Mayor depreciación sin ingresos: margen −5,8 pp", "Media", "−178 / USD 617",
-              "Capex parcialmente discrecional [[guía 2027]]. Persiste: contratos de largo plazo"],
              ["R2 Margen estructural 5 pp bajo consenso", "Costo de ingresos y D&A crecientes", "Media", "−110 / USD 632",
               "Eficiencia en IA y precio por anuncio. Persiste: depreciación comprometida"],
              ["R4 Más deuda y sin recompras (beta 1,44)", "Flujo negativo 2026-28: mayor riesgo percibido", "Media", "−69 / USD 641",
@@ -1075,6 +1076,27 @@ def tablas_eeff():
             anchos=(8.2, 3.2, 5.2), tam=8, resaltar=(9, 10),
             nota="Fuente: 10-Q 3T26 (accesión 0001628280-26-066773, 22-10-2026), balance (R2) y nota de deuda (R53-R54). Prueba ácida = "
                  "(caja + valores + cuentas por cobrar) / pasivo corriente.")
+    sys.path.insert(0, str(AQUI.parent / "valuacion"))
+    import riesgo_capex
+    R = riesgo_capex.calcular()
+    L_ = R["liq"]
+    diferir("estres", "Prueba de liquidez 4T26-2028: el flujo libre negativo obliga a emitir deuda (USD millones)",
+            ["", "Base", "Adverso (multa NM y contingentes)"],
+            [["Caja y valores al 30-09-2026", n(R["caja"]), n(R["caja"])],
+             ["Flujo libre de consenso 4T26-2028 (4T26: −19.266; 2027: −50.587; 2028: −23.600)", n(R["fcf_acum"]), n(R["fcf_acum"])],
+             ["Dividendos (USD 5.398 MM al año, 2,25 años)", n(-R["div"]), n(-R["div"])],
+             ["Vencimientos de bonos 2027 y 2028", n(-R["venc"]), n(-R["venc"])],
+             ["Provisiones legales de corto plazo", n(-R["legal"]), n(-R["legal"])],
+             ["Multa de Nuevo México y pagos contingentes", "0", n(-(R["nm"] + R["contingente"]))],
+             ["Caja al cierre de 2028 sin emitir deuda", n(L_["base"]["caja_final"]), n(L_["adverso"]["caja_final"])],
+             ["Deuda nueva para mantener USD 20.000 MM de caja", n(L_["base"]["deuda_nueva"]), n(L_["adverso"]["deuda_nueva"])],
+             ["Deuda financiera resultante", n(L_["base"]["deuda_total"]), n(L_["adverso"]["deuda_total"])],
+             ["Deuda / EBITDA LTM (hoy 0,8x sin arrendamientos)", n(L_["base"]["x_ebitda"], 2) + "x", n(L_["adverso"]["x_ebitda"], 2) + "x"]],
+            anchos=(9.6, 3.4, 4.6), tam=8, resaltar=(8, 10),
+            nota="Supuestos del equipo: sin recompras (no hubo en 2026; USD 25.030 MM autorizados), dividendo constante, caja mínima de "
+                 "USD 20.000 MM, EBITDA constante. El flujo libre de consenso no resta la remuneración en acciones (no usa caja). 4T26 = "
+                 "consenso 2026E menos 9 meses reales. Fuente: Bloomberg (Consenso, EEFF_Trim); 10-Q 3T26 (Notas 8 y 10, R54); cálculo en "
+                 "meta/valuacion/riesgo_capex.py.")
     ni, ven = g("Utilidad neta", True), g("Ingresos", True)
     act = g("Total activos")
     diferir("dupont", "DuPont: el ROE se sostiene con más apalancamiento mientras cae la rotación de activos",
