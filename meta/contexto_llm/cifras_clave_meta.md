@@ -93,7 +93,7 @@ Si un texto contradice esta tabla, está mal el texto. Todas las cifras son USD 
 | Preferentes convertibles obligatorias al 6,50% | 250 MM de depositarias × USD 50 = USD 12.500 MM (neto de comisiones USD 12.458 MM); dividendo ≈ USD 812 MM/año desde 15-02-2027; sobreasignación NO VERIFICADA | 424B5 (acc. 0001193125-26-436405, 28-10-2026), 8-K 29-10 |
 | Venta a plazo de acciones clase A | 46 MM (40 + 6 por opción ejercida el 04-11) a USD 622,92 = USD 28.654 MM; liquida a más tardar 19-11-2027; dilución 1,8% | 424B5 (acc. -436410), 8-K 05-11 (acc. -450074) |
 | Bonos de noviembre | USD 15.000 MM (8-K 05-11) y EUR 9.000 MM (8-K 12-11, acc. -458525); equivalen a USD 25.350 MM con EUR/USD 1,15 (SUPUESTO sin verificar). Total oct-nov ≈ USD 66.463 MM | 8-K |
-| Efecto en el precio objetivo | DCF +USD 2 por acción; BPA 2027 −17,5%; objetivo USD 642 (7,4%), Mantener | `riesgo_capex.py` |
+| Efecto en el precio objetivo | DCF +USD 2 por acción; BPA 2027 36,24 (−2,6%); objetivo USD 642 (7,4%), Mantener | `riesgo_capex.py` |
 | Programa ATM clase C | ≈USD 60.000 MM (60 bn), postergado; no lanzado, no incluido; dividendo de acciones clase C 1:1 efectivo 19-01-2027 (pospuesto por litigio en Delaware): equivale a split 2:1, las cifras por acción son anteriores | 8-K 23-11-2026 (acc. 0001628280-26-075541) |
 | Calificación | S&P AA- con perspectiva NEGATIVA; Moody's Aa3 | FWP 03-11-2026 (acc. -445646) |
 | Guía de capex 2026 | USD 135.000-145.000 MM (antes 130.000-145.000); consenso 2026E USD 139.369 MM dentro de la guía; sin cifra para 2027 | release 3T26; FWP |
