@@ -19,7 +19,7 @@ meta/
     datos_10k/                  cifras tomadas de los 10-K, con su fuente en cada CSV
   valuacion/
     contexto_llm.py             genera contexto_llm/cifras_clave_meta.md desde el modelo
-    riesgo_capex.py             riesgo principal: valor, umbral de VENDER y prueba de liquidez 4T26-2028
+    riesgo_capex.py             riesgo principal (valor, umbral de VENDER, liquidez 4T26-2028), tornado del precio objetivo, impactos por riesgo y creación de valor (ROIC/RONIC vs WACC)
     dcf_meta.py                 réplica en Python del Modelo_DCF (verificada contra el Excel)
     valor_meta.py               precio objetivo con las reglas del equipo (precio, comparables, ponderación)
   contexto_llm/

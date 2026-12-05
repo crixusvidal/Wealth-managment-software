@@ -30,7 +30,7 @@ Si un texto contradice esta tabla, está mal el texto. Todas las cifras son USD 
 
 | Cifra | Valor | Fuente |
 |---|---|---|
-| WACC | 10,35% (sin métodos alternativos) | `Meta_Datos_Graficos.xlsx!Modelo_DCF!B22` |
+| WACC | 10,35% (CAPM con insumos de Bloomberg y la misma metodología de su función WACC; sin métodos alternativos) | `Meta_Datos_Graficos.xlsx!Modelo_DCF!B22` |
 | Costo del patrimonio (Ke) | 10,64% (rf 4,94% + beta 1,27 × prima 4,5%; **prima provisional, sin fuente**) | `Meta_Datos_Graficos.xlsx!Supuestos` S02-S04 |
 | Valor DCF de hoy por acción | USD 499,84 | `Meta_Datos_Graficos.xlsx!Modelo_DCF!D22` |
 | DCF a 12 meses | USD 550,94 (valor hoy × (1+Ke) − dividendo USD 2,10) | `Meta_Datos_Graficos.xlsx!Precio_Objetivo!B7` |
@@ -136,6 +136,8 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [ ] Etapa 3: proyección de ingresos desde drivers (DAP 3.640 MM +3%, impresiones +10%, precio por anuncio +14%; FoA vs RL; guía de pérdida RL 2027 ≈15.000) y ROIC del capex incremental (hoy 15,7% vs WACC 10,35%).
 - [ ] Etapas 5 y 6: probabilidades de riesgos con criterio explícito; 10 preguntas del profesor.
 - [ ] Riesgo principal del equipo (capex sin retorno, menos flujo libre, más deuda): validar supuestos de la Tabla 22 (caja mínima USD 20.000 MM, sin recompras, dividendo constante, dividendo preferente en caja).
+- [ ] WACC: contrastar con la pantalla de Bloomberg (`META US Equity WACC <GO>`: costo del patrimonio, de la deuda, pesos y WACC; buscar «Market Risk Premium» y `EQRP <GO>` para la prima de Bloomberg e implícita). Hoy solo la prima (4,5%) es del equipo; el método (CAPM, beta ajustada 0,67/0,33, pesos de mercado) coincide con el de Bloomberg según guías (Babson, Lei y Li), no según su documentación oficial.
+- [ ] Gráficos nuevos de v4 (05-12): matriz de riesgo 3×3 (Fig. 18), tornado del precio objetivo (Fig. 17) y creación de valor ROIC/RONIC vs WACC (Fig. 16). Probabilidades de la matriz por validar (etapa 5).
 - [ ] Fuente de la prima de riesgo de 4,5%; fuente oficial de las cuotas publicitarias 2026e; revisar crecimiento 2026E de Google; estado de TikTok.
 - [ ] Publicidad/ingresos exacta de Pinterest y 10-K 2025 de Snap; datos de Trade Desk (Bloomberg).
 - [ ] 8-K Item 5.02 posteriores al 16-04-2026 y cambios de gerencia; arrendamientos financieros al 30-09-2026.

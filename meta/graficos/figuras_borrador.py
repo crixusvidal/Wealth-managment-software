@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from matplotlib.patches import Rectangle
 import openpyxl
 
 from estilo_meta import (AZUL, AZUL_OSCURO, BLANCO, NEGRO, TINTA_SECUNDARIA, ejes, figura, guardar, limpiar, num, pct,
@@ -217,24 +218,97 @@ def f11(wb):
 
 
 def f12(wb):
-    _, d = tabla(wb, "Fig_12_matriz_riesgos")
-    fig = figura(1.75, A)
-    ax = ejes(fig, (0.12, 0.15, 0.84, 0.80))
-    limpiar(ax, "both")
-    ax.axvspan(1.5, 3.3, ymin=0.5, color=tinte(AZUL, 0.08), zorder=0)
-    vistos = {}
-    for r in d:
-        cod = r[0].split()[0]
-        x, y = r[1], abs(r[2])
-        k = vistos.get(x, 0); vistos[x] = k + 1
-        ax.scatter([x], [y], s=16, color=AZUL if y > 90 else NEGRO, edgecolor=BLANCO, linewidth=0.4, zorder=4)
-        dy = 9 if cod == "R5" else 0
-        ax.text(x + (0 if dy else 0.07), y + dy, f"{cod} {r[0].split(' ', 1)[1]}", fontsize=3.7, va="center", color=NEGRO,
-                ha="left" if not dy else "left")
-    ax.set_xlim(0.7, 3.3); ax.set_ylim(0, 190)
-    ax.set_xticks([1, 2, 3], ["Baja", "Media", "Alta"], fontsize=4.2)
-    ax.set_xlabel("Probabilidad (juicio del equipo)", fontsize=4.2, color=TINTA_SECUNDARIA)
-    ax.set_ylabel("Impacto, USD/acción", fontsize=4.2, color=TINTA_SECUNDARIA)
+    """Matriz de riesgo 3×3: probabilidad (juicio del equipo, S37) × impacto en el precio objetivo (USD/acción)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "valuacion"))
+    import riesgo_capex
+    R = riesgo_capex.sensibilidades_po()["riesgos"]
+    prob = {"R0": 2, "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 1, "R6": 2}
+    banda = lambda d: 0 if abs(d) < 25 else 1 if abs(d) < 75 else 2
+    fig = figura(1.85, A)
+    ax = fig.add_axes([0.17, 0.38, 0.80, 0.52])
+    for pr in range(3):
+        for im in range(3):
+            sc = pr + im
+            ax.add_patch(Rectangle((im, pr), 1, 1, facecolor=tinte(AZUL, 0.10 + 0.15 * sc), edgecolor=BLANCO, linewidth=1.0))
+    celdas = {}
+    for k, v in R.items():
+        celdas.setdefault((prob[k] - 1, banda(v["delta_po"])), []).append(k)
+    for (pr, im), ks in celdas.items():
+        ks.sort(key=lambda k: -abs(R[k]["delta_po"]))
+        for n_, k in enumerate(ks):
+            x = im + 0.5 + (n_ - (len(ks) - 1) / 2) * 0.30
+            col = AZUL_OSCURO if k == "R1" else NEGRO
+            ax.scatter([x], [pr + 0.5], s=70, color=BLANCO, edgecolor=col, linewidth=0.9, zorder=4)
+            ax.text(x, pr + 0.5, k, ha="center", va="center", fontsize=4.3, fontweight="bold", color=col, zorder=5)
+    ax.set_xlim(0, 3); ax.set_ylim(0, 3)
+    ax.set_xticks([0.5, 1.5, 2.5], ["Bajo\n< USD 25", "Medio\nUSD 25-75", "Alto\n> USD 75"], fontsize=3.9)
+    ax.set_yticks([0.5, 1.5, 2.5], ["Baja", "Media", "Alta"], fontsize=4.2)
+    ax.set_xlabel("Impacto en el precio objetivo (USD 656)", fontsize=4.0, color=TINTA_SECUNDARIA, labelpad=1)
+    ax.set_ylabel("Probabilidad", fontsize=4.1, color=TINTA_SECUNDARIA)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.tick_params(length=0, colors=TINTA_SECUNDARIA)
+    nombres = {"R0": "P/E comparables −20%", "R1": "Capex sin retorno (cadena)", "R2": "Margen −5 pp",
+               "R3": "Costos legales", "R4": "Beta 1,44", "R5": "Gobierno +0,5 pp", "R6": "Contingencias"}
+    for n_, k in enumerate(nombres):
+        col, fila = divmod(n_, 4)
+        fig.text(0.04 + col * 0.52, 0.17 - fila * 0.045, f"{k} {nombres[k]}: USD {num(R[k]['delta_po'], L, 0)}", fontsize=3.5, color=NEGRO if k != "R1" else AZUL_OSCURO,
+                 fontweight="bold" if k == "R1" else "normal", va="center")
+    return fig
+
+
+def f27(wb):
+    """Tornado del precio objetivo: cuánto mueve cada driver el objetivo (20% DCF + 80% múltiplos)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "valuacion"))
+    import riesgo_capex
+    S = riesgo_capex.sensibilidades_po()
+    corto = {"P/E de comparables ±20%": "P/E comparables ±20%", "Margen operacional ±3 pp": "Margen op. ±3 pp", "Peso del DCF 50% / 0%": "Peso DCF 50% / 0%",
+             "Crecimiento ×0,85 / ×1,15": "Crecim. ×0,85 / ×1,15", "Prima de riesgo +1 / −1 pp": "Prima riesgo ±1 pp", "Capex 2027-30 +15% / −15%": "Capex ±15%"}
+    filas = [(corto.get(n_, n_), min(a, b), max(a, b)) for n_, a, b in S["casos"]]
+    fig = tornado(filas, S["base"], L, alto=1.95, ancho=A, etiqueta_bajo="Desfavorable", etiqueta_alto="Favorable")
+    ax = fig.axes[0]
+    ax.axvline(valor_meta.PRECIO, color=NEGRO, linewidth=0.8, linestyle=(0, (4, 2)), zorder=2)
+    ax.text(valor_meta.PRECIO, -1.0, f"Precio {num(valor_meta.PRECIO, L)}", ha="right", fontsize=4.0, fontweight="bold", color=NEGRO)
+    ax.text(S["base"], -1.0, f" Objetivo {num(S['base'], L)}", ha="left", fontsize=4.0, fontweight="bold", color=AZUL_OSCURO)
+    ax.set_xlim(500, 810); ax.set_ylim(-1.3, len(filas) - 0.4)
+    return izq(fig, 0.34)
+
+
+def f28(wb):
+    """Creación de valor: ROIC (capital promedio) y retorno sobre capital nuevo frente al WACC."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "valuacion"))
+    import riesgo_capex
+    C = riesgo_capex.creacion_de_valor()
+    w = C["wacc"] * 100
+    fig = figura(2.55, A)
+    ax = ejes(fig, (0.11, 0.57, 0.66, 0.35))
+    h = [x * 100 for x in C["roic_hist"]]; pb = [x * 100 for x in C["roic_base"]]; p1 = [x * 100 for x in C["roic_r1"]]
+    xh = np.arange(len(h)); xp = np.arange(len(h), len(h) + len(pb))
+    ax.fill_between(np.r_[xh, xp], np.r_[h, pb], w, color=tinte(AZUL, 0.22), zorder=1)
+    ax.plot(xh, h, color=AZUL, linewidth=1.2, marker="o", markersize=2.2, zorder=4)
+    ax.plot(np.r_[xh[-1], xp], np.r_[h[-1], pb], color=AZUL, linewidth=1.0, linestyle=(0, (3, 1.5)), zorder=4)
+    ax.plot(np.r_[xh[-1], xp], np.r_[h[-1], p1], color=NEGRO, linewidth=0.9, linestyle=(0, (1, 1.2)), zorder=4)
+    ax.axhline(w, color=NEGRO, linewidth=0.8, zorder=3)
+    ax.text(0, w - 2.2, f"WACC {num(w, L, 1)}%", fontsize=4.0, fontweight="bold", color=NEGRO, va="top")
+    ax.text(xp[-1] + 0.3, pb[-1], f"Base {num(pb[-1], L, 0)}%", fontsize=3.8, color=AZUL, fontweight="bold", va="center", clip_on=False)
+    ax.text(xp[-1] + 0.3, p1[-1] - 1.5, f"R1 {num(p1[-1], L, 0)}%", fontsize=3.8, color=NEGRO, fontweight="bold", va="center", clip_on=False)
+    ax.axvline(len(h) - 0.5, color=TINTA_SECUNDARIA, linewidth=0.5, linestyle=(0, (2, 2)))
+    etiquetas = C["anios_hist"] + [f"'{a[2:]}E" for a in C["anios_proy"]]
+    ax.set_xticks(np.arange(len(etiquetas))[::2], [etiquetas[i] if i < len(h) else etiquetas[i] for i in range(0, len(etiquetas), 2)], fontsize=3.5)
+    ax.set_ylim(0, 62); ax.set_xlim(-0.3, len(etiquetas) - 0.2)
+    ax.set_title("ROIC sobre capital invertido promedio, %", fontsize=4.2, loc="left", fontweight="bold", color=NEGRO, pad=2)
+    ax2 = ejes(fig, (0.11, 0.09, 0.66, 0.30))
+    limpiar(ax2, None)
+    nombres = [a for a, _ in C["ronic"]]; vals = [v * 100 for _, v in C["ronic"]]
+    cols = [NEGRO if abs(v - w) < 0.01 else AZUL for v in vals]
+    ax2.bar(range(len(vals)), vals, width=0.62, color=cols, zorder=3)
+    ax2.axhline(w, color=NEGRO, linewidth=0.8, linestyle=(0, (4, 2)), zorder=4)
+    for i, v in enumerate(vals):
+        ax2.text(i, v + 0.8, f"{num(v, L, 1)}%" + (f"\n+{num(v - w, L, 1)} pp" if v - w > 0.05 else "\nsin valor"), ha="center", fontsize=3.6, fontweight="bold",
+                 color=NEGRO, linespacing=0.95)
+    ax2.set_xticks(range(len(vals)), nombres, fontsize=3.4, linespacing=0.95)
+    ax2.set_ylim(0, 31); ax2.set_yticks([])
+    ax2.set_title("Retorno sobre capital nuevo (RONIC) frente al WACC", fontsize=4.2, loc="left", fontweight="bold", color=NEGRO, pad=2)
     return fig
 
 
@@ -527,7 +601,7 @@ def f26(wb):
 
 
 FIGURAS = {"F01": f01, "F02": f02, "F03": f03, "F04": f04, "F05": f05, "F06": f06, "F07": f07, "F08": f08, "F11": f11,
-           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24, "F25": f25, "F26": f26}
+           "F12": f12, "F13": f13, "F16": f16, "F18": f18, "F19": f19, "R09": r09, "F21": f21, "F22": f22, "F23": f23, "F24": f24, "F25": f25, "F26": f26, "F27": f27, "F28": f28}
 
 
 def main(libro=LIBRO, salida=SALIDA):

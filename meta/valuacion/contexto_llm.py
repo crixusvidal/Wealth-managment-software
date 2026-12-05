@@ -76,7 +76,7 @@ def main():
     w("## Valuación (DCF de flujo libre a la firma)\n")
     w("| Cifra | Valor | Fuente |")
     w("|---|---|---|")
-    w(f"| WACC | {pc(M['B22'].value, 2)} (sin métodos alternativos) | `{MODELO}!Modelo_DCF!B22` |")
+    w(f"| WACC | {pc(M['B22'].value, 2)} (CAPM con insumos de Bloomberg y la misma metodología de su función WACC; sin métodos alternativos) | `{MODELO}!Modelo_DCF!B22` |")
     w(f"| Costo del patrimonio (Ke) | {pc(ke, 2)} (rf 4,94% + beta 1,27 × prima 4,5%; **prima provisional, sin fuente**) | `{MODELO}!Supuestos` S02-S04 |")
     w(f"| Valor DCF de hoy por acción | USD {n(base, 2)} | `{MODELO}!Modelo_DCF!D22` |")
     w(f"| DCF a 12 meses | USD {n(V['dcf12'], 2)} (valor hoy × (1+Ke) − dividendo USD 2,10) | `{MODELO}!Precio_Objetivo!B7` |")

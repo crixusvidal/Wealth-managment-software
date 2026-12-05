@@ -89,3 +89,91 @@ if __name__ == "__main__":
     r = calcular()
     for k, v in r.items():
         print(k, v)
+
+
+# ------------------------------------------------------------------ sensibilidades del precio objetivo, riesgos y creación de valor
+def _base():
+    V = valor_meta.precio_objetivo()
+    P = valor_meta.PRECIO
+    F = replace(Supuestos(), cap=P * valor_meta.ACCIONES, acciones=valor_meta.ACCIONES, deuda=83669, oneoff=19881, tax=0.1533, cxT=0.2415)
+    return V, P, F, wacc(F)
+
+
+def sensibilidades_po():
+    """Precio objetivo (20% DCF a 12 meses + 80% P/E × BPA 2027) al mover un driver a la vez, y precio objetivo por riesgo."""
+    from dcf_meta import _insumos
+    V, P, F, w = _base()
+    ins = _insumos()
+    E27, V27, V26 = ins["ebit"][2], ins["ventas"][2], ins["ventas"][1]
+    g27 = V27 / V26 - 1
+    ni27 = openpyxl.load_workbook(valor_meta.BBG, data_only=True)["Consenso"]["F29"].value
+
+    def po(r, bpa_f=1.0, pe=V["pe_comp"], wd=0.2):
+        d12 = r["ps"] * (1 + r["ke"]) - V["div"]
+        return wd * d12 + (1 - wd) * pe * V["bpa"] * bpa_f
+
+    b = valorar(F)
+    base = po(b)
+    bm = lambda dm: (V27 * (E27 / V27 + dm)) / E27                 # el BPA 2027 se mueve con el margen
+    bg = lambda k: (V26 * (1 + g27 * k)) / V27                     # y con el crecimiento de 2027
+    casos = [("P/E de comparables ±20%", po(b, pe=V["pe_comp"] * 0.8), po(b, pe=V["pe_comp"] * 1.2)),
+             ("Margen operacional ±3 pp", po(valorar(replace(F, dm=-0.03)), bm(-0.03)), po(valorar(replace(F, dm=0.03)), bm(0.03))),
+             ("BPA 2027 ±10%", po(b, 0.9), po(b, 1.1)),
+             ("Peso del DCF 50% / 0%", po(b, wd=0.5), po(b, wd=0.0)),
+             ("Crecimiento ×0,85 / ×1,15", po(valorar(replace(F, kg=0.85)), bg(0.85)), po(valorar(replace(F, kg=1.15)), bg(1.15))),
+             ("Prima de riesgo +1 / −1 pp", po(valorar(replace(F, erp=0.055))), po(valorar(replace(F, erp=0.035)))),
+             ("Capex 2027-30 +15% / −15%", po(valorar(replace(F, kcx=1.15))), po(valorar(replace(F, kcx=0.85)))),
+             ("RONIC 11% / 25%", po(valorar(replace(F, ronic=0.11))), po(valorar(replace(F, ronic=0.25))))]
+    casos.sort(key=lambda c: -abs(c[2] - c[1]))
+    ga = 5820 * (1 - 0.1533) / ni27
+    rs = {"R0": ("P/E de comparables −20%", b["ps"], po(b, pe=V["pe_comp"] * 0.8)),
+          "R1": ("Capex sin retorno sobre WACC (margen −5,8 pp, RONIC = WACC)", None, None),
+          "R2": ("Margen 5 pp bajo consenso", None, None),
+          "R3": ("Costos legales recurrentes (G&A +USD 5.820 MM/año)", None, None),
+          "R4": ("Beta 1,44", None, None),
+          "R5": ("Prima de gobierno +0,5 pp de WACC", None, None),
+          "R6": ("Contingencias no provisionadas USD 30.300 MM", None, None)}
+    x = {"R1": (valorar(replace(F, dm=-0.058, ronic=w)), bm(-0.058)), "R2": (valorar(replace(F, dm=-0.05)), bm(-0.05)),
+         "R3": (valorar(replace(F, rl=-5820)), 1 - ga), "R4": (valorar(replace(F, beta=1.438859701156616)), 1.0),
+         "R5": (valorar(replace(F, wacc_fijo=w + 0.005)), 1.0), "R6": (valorar(replace(F, oneoff=19881 + 30300)), 1.0)}
+    for k, (r, f) in x.items():
+        rs[k] = (rs[k][0], r["ps"], po(r, f))
+    out = {k: {"texto": t, "dcf": d, "delta_dcf": (d - b["ps"]) if k != "R0" else 0.0, "po": p, "delta_po": p - base, "pct": p / P - 1}
+           for k, (t, d, p) in rs.items()}
+    return {"base": base, "precio": P, "casos": casos, "riesgos": out}
+
+
+def creacion_de_valor():
+    """ROIC histórico y proyectado (capital promedio, impuesto normalizado) y retorno incremental frente al WACC."""
+    V, P, F, w = _base()
+    wb = openpyxl.load_workbook(valor_meta.BBG, data_only=True)
+
+    def h(nombre, cols):
+        f = list(wb[nombre].iter_rows(values_only=True))
+        i0 = next(i for i, r in enumerate(f) if r[0] == "Concepto")
+        idx = [f[i0].index(c) for c in cols]
+        return {r[0]: [r[i] for i in idx] for r in f[i0 + 1:] if r[0]}
+    A = h("EEFF_Anual", [f"FY {a}" for a in range(2019, 2026)])
+    T = h("EEFF_Trim", ["Q3 2026", "LTM"])
+    g = lambda k, ltm=False: A[k] + [T[k][1 if ltm else 0]]
+    arr = [a + b for a, b in zip(g("Arrendamiento operativo — corto plazo"), g("Arrendamiento operativo — largo plazo"))]
+    dfin = [d - a for d, a in zip(g("Deuda total (Bloomberg)"), arr)]
+    dfin[-1] += 2747
+    caja = [a + b for a, b in zip(g("Caja y equivalentes"), g("Inversiones de corto plazo"))]
+    ic = [e + d - c for e, d, c in zip(g("Patrimonio"), dfin, caja)]            # capital invertido operativo
+    nopat = [x * (1 - 0.1533) for x in g("Resultado operacional", True)]
+    hist = [nopat[i] / ((ic[i] + ic[i - 1]) / 2) for i in range(1, len(ic))]       # 2020..LTM
+
+    def proy(r):
+        icp, out = ic[-1], []
+        for k in range(9):
+            nuevo = icp + r["capex"][k] - r["da"][k]
+            out.append(r["nopat"][k] / ((icp + nuevo) / 2))
+            icp = nuevo
+        return out
+    base = proy(valorar(F))
+    r1 = proy(valorar(replace(F, dm=-0.058)))
+    ronic = [("Hist.\n23-LTM", 0.1567), ("Consenso\n26E-30E", 0.1513), ("Base\nterminal", 0.15), ("Bajista", 0.12),
+             ("R1", w), ("Alcista", 0.20)]
+    return {"wacc": w, "anios_hist": ["2020", "2021", "2022", "2023", "2024", "2025", "LTM"], "roic_hist": hist,
+            "anios_proy": [str(2027 + k) for k in range(9)], "roic_base": base, "roic_r1": r1, "ronic": ronic}
