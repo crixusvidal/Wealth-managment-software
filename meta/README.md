@@ -51,6 +51,7 @@ cd ../valuacion && python3 contexto_llm.py              # actualiza contexto_llm
 - Temporales y PDF de prueba van al scratchpad, nunca al repo.
 
 ## Convenciones del informe
+- **Sin capturas de pantalla** (decisión del 05-12-2026): el texto solo cita Figuras y Anexo; las fuentes primarias están en la Tabla 1 de fuentes y en el pie de cada figura y tabla.
 - Paleta: AZUL identifica siempre a Meta; grises solo en ejes y grillas; series distinguidas por color, línea y marcador.
 - Tablas: todas en Anexos, numeradas por orden de primera cita (`{T:clave}` y `ORDEN_TABLAS`); figuras numeradas por orden de aparición.
 - Precios al cierre del lunes 23-11-2026 (USD 597,60, regla D08); lo pendiente va en amarillo entre `[[...]]`.

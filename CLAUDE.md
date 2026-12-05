@@ -7,4 +7,4 @@
 - **Contexto del LLM:** antes de trabajar con cifras, lee `contexto_llm/cifras_clave.md` (cifras vigentes con su fuente, generadas de los modelos; no se editan a mano). Si cambia un modelo o el informe, invoca al agente `contexto-llm` (o corre `python3 contexto_llm/generar.py` y `python3 informe_consolidado/actualizar.py`): reemplaza lo viejo por lo nuevo.
 - **Pendientes:** todo lo abierto vive en `pendientes.md`; agregar ahí lo nuevo y pasar a «Cerrados» lo resuelto.
 - **Entregables:** los finales viven en `informe_consolidado/vigente/` (y la penúltima en `anterior/`); no dejar copias sueltas.
-
+- **Informe de Meta (`meta/`):** sin capturas de pantalla (decisión del equipo, 05-12-2026). El texto solo remite a Figuras y al Anexo (Tablas y Figuras de anexo); no usar marcadores «CAPTURA PENDIENTE» ni pedir capturas. Las fuentes primarias (documento, fecha, nota o página) van en la Tabla de fuentes del Anexo y en el pie de cada figura y tabla, no entre paréntesis en el texto; la literatura académica sí se cita en el texto. Lo que no se pudo verificar se marca en amarillo `[[...]]` sin mencionar capturas. Cuerpo 10 páginas y anexos 5.

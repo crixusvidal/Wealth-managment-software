@@ -10,6 +10,7 @@ Si un texto contradice esta tabla, está mal el texto. Todas las cifras son USD 
 - Usa solo fuentes oficiales (SEC, sitio de inversionistas, Bloomberg del equipo). Sin columnas de opinión de medios no estadounidenses.
 - Una conjetura no es un hecho: mantén «conjetura» o un condicional. No sumes efectos entre conjeturas (se calculan de a una).
 - Distingue siempre valor DCF de hoy, DCF a 12 meses y precio objetivo. La remuneración en acciones (SBC) se trata como costo.
+- El informe NO lleva capturas de pantalla: solo Figuras y Anexo. Las fuentes primarias van en la Tabla de fuentes del Anexo; no pidas ni propongas capturas.
 - Cualquier cambio de cifras se hace en Claude Code (modelo, scripts y Word); este chat entrega texto y datos con fuente para integrar.
 
 ## Recomendación y precio objetivo
@@ -127,7 +128,7 @@ C01 reformulada: la brecha con el consenso (USD 843 = 22,7x el BPA 2027, el P/E 
 ## Pendientes de Meta (de `pendientes.md`)
 
 Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Lo pendiente está en amarillo dentro del Word.
-- [ ] Confirmar en el original y tomar captura de cada cifra de `insumos/Meta_datos_verificados_2026-12-05.md` (el chat leyó tramos y resúmenes; páginas impresas no verificadas salvo proxy p. 64).
+- [ ] Confirmar en el original cada cifra de `insumos/Meta_datos_verificados_2026-12-05.md` (el chat leyó tramos y resúmenes; páginas impresas no verificadas salvo proxy p. 64).
 - [ ] Preferentes y forward de octubre-2026: confirmar términos finales (conversión, liquidación, dividendos, comisiones) y la opción adicional del forward de clase A; unidad del programa ATM clase C («hasta 60.000»). Si fuera USD 60.000 MM, cubriría por sí solo la necesidad de financiamiento (hoy no incluido).
 - [ ] Decidir si el puente del DCF incorpora las preferentes (neutras) y el forward (+USD 2) en la base; hoy van como sensibilidad (objetivo USD 643). Bloomberg ya cuenta 2.596,2 MM de acciones = 2.556,2 + 40,0 (coincide con el forward; no verificado).
 - [ ] Guía de capex 2027 y de gastos 2027 (no hay en el release); resultado de la audiencia FTC del 12-11-2026 y hechos legales posteriores al 22-10-2026; Item 3 del 10-K.
@@ -138,5 +139,5 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [ ] Fuente de la prima de riesgo de 4,5%; fuente oficial de las cuotas publicitarias 2026e; revisar crecimiento 2026E de Google; estado de TikTok.
 - [ ] Publicidad/ingresos exacta de Pinterest y 10-K 2025 de Snap; datos de Trade Desk (Bloomberg).
 - [ ] 8-K Item 5.02 posteriores al 16-04-2026 y cambios de gerencia; arrendamientos financieros al 30-09-2026.
-- [ ] Capturas de pantalla (Bloomberg HP del cierre del 23-11; filings) y confirmar el cierre de USD 597,60.
+- [ ] Confirmar el cierre de USD 597,60 del 23-11-2026 (Bloomberg HP o Nasdaq). Sin capturas por decisión del equipo.
 - [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5). Nombres de los estudiantes en la portada.

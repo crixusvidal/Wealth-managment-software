@@ -58,6 +58,7 @@ def main():
     w("- Usa solo fuentes oficiales (SEC, sitio de inversionistas, Bloomberg del equipo). Sin columnas de opinión de medios no estadounidenses.")
     w("- Una conjetura no es un hecho: mantén «conjetura» o un condicional. No sumes efectos entre conjeturas (se calculan de a una).")
     w("- Distingue siempre valor DCF de hoy, DCF a 12 meses y precio objetivo. La remuneración en acciones (SBC) se trata como costo.")
+    w("- El informe NO lleva capturas de pantalla: solo Figuras y Anexo. Las fuentes primarias van en la Tabla de fuentes del Anexo; no pidas ni propongas capturas.")
     w("- Cualquier cambio de cifras se hace en Claude Code (modelo, scripts y Word); este chat entrega texto y datos con fuente para integrar.\n")
 
     w("## Recomendación y precio objetivo\n")
