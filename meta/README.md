@@ -1,42 +1,51 @@
-# Meta Platforms · gráficos (ruta independiente)
+# Meta Platforms (META US) · informe de análisis fundamental
 
-Ruta de Python aparte de `secciones/` (que es el informe de Mallplaza): no comparte paleta ni código con él. Genera los gráficos del informe sobre Meta Platforms (META US Equity) desde un libro de datos.
+Ruta independiente de `secciones/` (Mallplaza): no comparte paleta ni código. Arma el informe de Meta para Análisis de
+Inversiones II (UdeC, entrega 04-12-2026) en formato CFA, con figuras y valuación reproducibles desde los libros de datos.
 
-## Paleta (estilo_meta.py)
-`#0082fb` (AZUL, identifica siempre a Meta) · `#0064e0` (AZUL_OSCURO) · negro · blanco. Grises solo para ejes, grillas y texto secundario. Las tintas (mezcla con blanco) se usan solo para rellenos y series secundarias. Con solo dos azules, las series se distinguen por color + estilo de línea + marcador; si hay más de 4 series o dos azules muy juntos, preferir etiquetas directas.
-
-## Carpetas
+## Carpetas (cada archivo va en su lugar; nada suelto)
 ```
 meta/
   README.md
-  modelos/                      libros de entrada: Meta_Datos_Graficos.xlsx (el que genera el prompt de datos y gráficos) y el libro de Bloomberg
+  insumos/                      ORIGINALES del equipo, sin editar (ver insumos/LEEME.md)
+    Pauta_Trabajo_analisis_fundamental.pdf
+    Instrucciones_equipo_2026-11-30_top_down.docx
+    Notas_equipo_2026-12-01_tesis_bajista.docx
+    Meta_Conjeturas_y_Supuestos.docx
+    Meta_Datos_Graficos_original_2026-11-30.xlsx
+  modelos/                      DATOS que leen los scripts
+    Meta_Datos_Graficos.xlsx    modelo vigente (DCF, supuestos, hojas Fig_*/Res_*), corregido el 01-12-2026
+    META_Bloomberg_RC_VF.xlsx   libro original de Bloomberg (EEFF, pares, mercado)
+    datos_10k/                  cifras tomadas de los 10-K, con su fuente en cada CSV
+  valuacion/
+    dcf_meta.py                 réplica en Python del Modelo_DCF (verificada contra el Excel)
+    valor_meta.py               precio objetivo con las reglas del equipo (precio, comparables, ponderación)
   graficos/
-    estilo_meta.py              paleta, formato de números ES/EN, figura/ejes/guardar, titulado (copia con título y fuente)
-    plantillas.py               barras, líneas (base 100), barras+línea, cascada, football field, tornado, histograma, mapa de calor
-    generar_meta.py             lee el libro y escribe las figuras
-    figuras/                    {es,en}_FigNN_tema.png y _titulado.png
+    estilo_meta.py              paleta #0082fb / #0064e0 + negro + blanco, formato de números
+    plantillas.py               barras, líneas, cascada, football field, tornado, mapa de calor…
+    figuras_borrador.py         figuras del informe → informe/figuras/
+    generar_meta.py             generador genérico (fichas Fig_NN del libro)
+  informe/
+    armar_borrador.py           arma el Word (formato CFA con --cfa)
+    figuras/                    PNG generados (se regeneran; no se editan a mano)
+    vigente/                    versión actual del informe (.docx y .pdf)
+    anterior/                   penúltima versión
 ```
 
-## Uso
+## Cómo regenerar todo
 ```
-cd meta/graficos
-python3 generar_meta.py ../modelos/Meta_Datos_Graficos.xlsx            # todas las figuras
-python3 generar_meta.py ../modelos/Meta_Datos_Graficos.xlsx figuras --solo 01,04
+cd meta/graficos && python3 figuras_borrador.py
+cd ../informe   && python3 armar_borrador.py --cfa      # escribe en informe/vigente/
 ```
+(`generar_todo.sh` en la raíz hace lo mismo.)
 
-## Convención del libro (una hoja por figura, nombre `Fig_NN_tema`)
-- **Ficha** (columna A = nombre, columna B = valor): `Tipo de gráfico`, `Título EN`, `Título ES`, `Nota y fuente EN`, `Nota y fuente ES`, y según el tipo `Precio actual`, `Precio objetivo`, `Caso base`, `Unidad`.
-- **Tabla de datos**: una fila de encabezado y filas de números. Las columnas cuyo encabezado contenga «origen», «celda» o «fuente» se ignoran.
-- Tipos y su tabla: `Barras` (categoría | serie…; si es una sola serie, «Meta» va en azul y el resto en negro) · `Líneas` o `Líneas, base 100` (fecha | serie…) · `Barras y línea` (categoría | barras | línea en %) · `Cascada` (paso | valor; primera fila = punto de partida, última = total) · `Football field` (método | bajo | alto | punto) · `Tornado` (variable | bajo | alto, ordenado de mayor a menor rango) · `Histograma` (una columna de valores simulados) · `Mapa de calor` (fila \ columna | valores).
-- Reglas del proyecto: sin título ni fuente dentro de la figura del informe; las `_titulado` son para compartir. Solo dos versiones de cada figura.
+## Reglas de orden
+- **Insumos nuevos del equipo** → `insumos/` con nombre descriptivo y fecha (`Tipo_tema_AAAA-MM-DD.ext`), y una línea en `insumos/LEEME.md`.
+- **Datos que usa un script** → `modelos/` (libros) o `modelos/datos_10k/` (CSV con fuente).
+- **Solo dos versiones del informe**: al crear una nueva, la de `vigente/` pasa a `anterior/` y la de `anterior/` se borra.
+- Temporales y PDF de prueba van al scratchpad, nunca al repo.
 
-## Estado
-La ruta se probó con un libro sintético (datos inventados, no incluido). Falta el libro real de Meta.
-
-## Borrador del informe (v1)
-- `graficos/figuras_borrador.py`: lee las hojas `Fig_*`/`Res_*` del libro real y dibuja 17 figuras en español (`informe/figuras/`), con la plantilla elegida a mano por figura.
-- `informe/armar_borrador.py`: Word con el formato de la pauta del curso (Times 12, interlineado 1,5, márgenes 2,5 cm, 10 + 5 páginas, portada con rúbrica). Lo pendiente queda resaltado en amarillo.
-- `graficos/valor_meta.py`: precio objetivo con las reglas del equipo (predictibilidad del flujo → 20/80 o 50/50; comparables Google y Amazon; WACC del modelo).
-- `python3 armar_borrador.py --cfa`: mismo contenido en formato CFA (banda de recomendación, texto 60% a la izquierda y gráficos 40% a la derecha junto a su cita, Times 10, márgenes 1,5 cm) → `Meta_Informe_CFA_v4` (vigente).
-- Entradas: `modelos/Meta_Datos_Graficos.xlsx`, `modelos/Meta_Conjeturas_y_Supuestos.docx` y `modelos/META_Bloomberg_RC_VF.xlsx` (estados financieros de los anexos).
-- Tablas: todas van en Anexos (A. Tablas), numeradas en el orden de su primera cita; en el texto se citan con `{T:clave}` (ver `ORDEN_TABLAS`). Las figuras de anexo (B. Figuras) siguen también el orden de cita.
+## Convenciones del informe
+- Paleta: AZUL identifica siempre a Meta; grises solo en ejes y grillas; series distinguidas por color, línea y marcador.
+- Tablas: todas en Anexos, numeradas por orden de primera cita (`{T:clave}` y `ORDEN_TABLAS`); figuras numeradas por orden de aparición.
+- Precios al cierre del lunes 23-11-2026 (USD 597,60, regla D08); lo pendiente va en amarillo entre `[[...]]`.

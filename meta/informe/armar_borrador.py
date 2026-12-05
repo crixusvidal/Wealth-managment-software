@@ -3,13 +3,14 @@
 Pauta: Times New Roman 12, interlineado 1,5, márgenes 2,5 cm, 10 páginas de contenido + 5 de anexos; portada con
 universidad, título, asignatura, semestre, estudiantes, profesor, ayudante, fecha y rúbrica.
 
-Cifras: Meta_Datos_Graficos.xlsx (hojas Fig_*, Res_*, Precio_Objetivo) y Meta_Conjeturas_y_Supuestos.docx.
+Cifras: modelos/Meta_Datos_Graficos.xlsx (hojas Fig_*, Res_*, Precio_Objetivo), valuacion/valor_meta.py y los 10-K citados.
+Entregables: informe/vigente/ (versión actual) e informe/anterior/ (penúltima).
 Lo pendiente va en amarillo entre [[...]]; **texto** sale en negrita.
 
 Dos formatos con el mismo contenido:
   python3 armar_borrador.py           → formato de la pauta (Times 12, 1,5)          Meta_Informe_Borrador_v1.docx
   python3 armar_borrador.py --cfa     → formato CFA: texto 60% a la izquierda y
-                                        gráficos 40% a la derecha, junto a su cita   Meta_Informe_CFA_v2.docx
+                                        gráficos 40% a la derecha, junto a su cita   vigente/Meta_Informe_CFA_v4.docx
 (antes: python3 ../graficos/figuras_borrador.py)
 """
 import re
@@ -27,7 +28,7 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 AQUI = Path(__file__).resolve().parent
 FIGS = AQUI / "figuras"
 CFA = "--cfa" in sys.argv
-SALIDA = AQUI / ("Meta_Informe_CFA_v4.docx" if CFA else "Meta_Informe_Pauta_v4.docx")
+SALIDA = AQUI / "vigente" / ("Meta_Informe_CFA_v4.docx" if CFA else "Meta_Informe_Pauta_v4.docx")
 IZQ, DER = Cm(11.3), Cm(7.29)          # CFA: columna de texto (~60%) y de gráficos (~40%) sobre 18,59 cm útiles
 ANCHO_FIG_CFA = Inches(2.5)
 AZUL = RGBColor(0x00, 0x64, 0xE0)
@@ -730,7 +731,7 @@ def anexos():
 
 def tablas_equipo():
     """Tablas cualitativas y de valoración (juicio del equipo y modelo), en el orden de ORDEN_TABLAS."""
-    sys.path.insert(0, str(AQUI.parent / "graficos"))
+    sys.path.insert(0, str(AQUI.parent / "valuacion"))
     import valor_meta
     V = valor_meta.precio_objetivo()
     P = valor_meta.pares()

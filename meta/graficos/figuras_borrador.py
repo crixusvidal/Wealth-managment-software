@@ -15,7 +15,9 @@ import openpyxl
 from estilo_meta import (AZUL, AZUL_OSCURO, BLANCO, NEGRO, TINTA_SECUNDARIA, ejes, figura, guardar, limpiar, num, pct,
                          tinte)
 from plantillas import barras, barras_linea, cascada, football, mapa_calor, tornado
-import valor_meta
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "valuacion"))
+import valor_meta  # noqa: E402
 
 V = valor_meta.precio_objetivo()          # precio objetivo con las reglas del equipo (20/80, GOOGL y AMZN)
 
@@ -406,10 +408,10 @@ def f23(wb):
 
 def f24(wb):
     """Participación evolutiva (área apilada al 100%) de los ingresos publicitarios de Meta, Google y Amazon.
-    Real 2019-2025 (10-K, modelos/ingresos_publicitarios.csv) y proyección 2026E-2030E con la CAGR 2023-2025 de cada
+    Real 2019-2025 (10-K, modelos/datos_10k/ingresos_publicitarios.csv) y proyección 2026E-2030E con la CAGR 2023-2025 de cada
     empresa (ESTIMACIÓN DEL EQUIPO). No usa la tabla 2026e del equipo porque es neta de costos de adquisición de tráfico."""
     import csv
-    ruta = RAIZ / "modelos" / "ingresos_publicitarios.csv"
+    ruta = RAIZ / "modelos" / "datos_10k" / "ingresos_publicitarios.csv"
     filas = [r for r in csv.DictReader(open(ruta, encoding="utf-8")) if not r["anio"].startswith("#")]
     emp = ["Meta", "Google", "Amazon"]
     anios = [int(r["anio"]) for r in filas]
@@ -493,7 +495,7 @@ def f25(wb):
 def f26(wb):
     """Mezcla de ingresos 2025 (100%) de Meta, Google y Amazon: publicidad en azul, resto en negro (10-K 2025)."""
     import csv
-    filas = [r for r in csv.DictReader(open(RAIZ / "modelos" / "mezcla_ingresos_2025.csv", encoding="utf-8"))
+    filas = [r for r in csv.DictReader(open(RAIZ / "modelos" / "datos_10k" / "mezcla_ingresos_2025.csv", encoding="utf-8"))
              if not r["empresa"].startswith("#")]
     emp = ["Meta", "Google", "Amazon"]
     fig = figura(1.55, A)
@@ -534,7 +536,7 @@ def main(libro=LIBRO, salida=SALIDA):
     for cod, fn in FIGURAS.items():
         try:
             guardar(fn(wb), Path(salida) / f"{cod}.png")
-        except FileNotFoundError as e:                       # p. ej. F24 sin modelos/ingresos_publicitarios.csv
+        except FileNotFoundError as e:                       # p. ej. F24 sin modelos/datos_10k/ingresos_publicitarios.csv
             print("omitida", cod, "→", e.filename)
             continue
         print("ok", cod)
