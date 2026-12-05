@@ -51,6 +51,7 @@ cd ../valuacion && python3 contexto_llm.py              # actualiza contexto_llm
 - Temporales y PDF de prueba van al scratchpad, nunca al repo.
 
 ## Convenciones del informe
+- **Presupuesto de páginas del cuerpo** (portada aparte; cada sección parte en página nueva): Resumen 1, Negocio 1, Industria 1, Valuación 2, Financiero 2, Riesgos 1 = 8; 2 páginas de margen (énfasis en Valuación y Financiero). Anexos: 5.
 - **Sin capturas de pantalla** (decisión del 05-12-2026): el texto solo cita Figuras y Anexo; las fuentes primarias están en la Tabla 1 de fuentes y en el pie de cada figura y tabla.
 - Paleta: AZUL identifica siempre a Meta; grises solo en ejes y grillas; series distinguidas por color, línea y marcador.
 - Tablas: todas en Anexos, numeradas por orden de primera cita (`{T:clave}` y `ORDEN_TABLAS`); figuras numeradas por orden de aparición.

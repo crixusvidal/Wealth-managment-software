@@ -150,7 +150,7 @@ def f05(wb):
     v["Rango 52 semanas (cierres)"] = [None, mer["Mínimo 52 semanas (BDP)"], None, mer["Máximo 52 semanas (BDP)"]]  # al 23-11-2026
     nombres["Rango 52 semanas (cierres)"] = "Rango 52 sem. (23-11-26)"
     filas = [(nombres[k], v[k][1], v[k][3], v[k][2] if k != "Rango 52 semanas (cierres)" else None) for k in orden]
-    fig = football(filas, L, precio=valor_meta.PRECIO, objetivo=V["objetivo"], alto=2.0, ancho=A,
+    fig = football(filas, L, precio=valor_meta.PRECIO, objetivo=V["objetivo"], alto=1.75, ancho=A,
                     etiqueta_precio=f"Precio {num(valor_meta.PRECIO, L)}", etiqueta_objetivo=f"Objetivo {num(V['objetivo'], L)}")
     return izq(fig, 0.40, 0.95)
 
@@ -224,7 +224,7 @@ def f12(wb):
     R = riesgo_capex.sensibilidades_po()["riesgos"]
     prob = {"R0": 2, "R1": 2, "R2": 2, "R3": 2, "R4": 2, "R5": 1, "R6": 2}
     banda = lambda d: 0 if abs(d) < 25 else 1 if abs(d) < 75 else 2
-    fig = figura(1.6, A)
+    fig = figura(1.9, A)
     ax = fig.add_axes([0.17, 0.38, 0.80, 0.52])
     for pr in range(3):
         for im in range(3):
@@ -401,7 +401,7 @@ def r09(wb):
 def f21(wb):
     """Cuotas del mercado publicitario global 2026e (datos entregados por el equipo)."""
     d = [("Meta", 243.5, 26.8), ("Google", 239.5, 26.4), ("Amazon", 82.1, 9.0), ("ByteDance", None, 7.9), ("Resto", None, 29.9)]
-    fig = barras([r[0] for r in d], {"Participación": [r[2] for r in d]}, L, horizontal=True, alto=1.45, ancho=A,
+    fig = barras([r[0] for r in d], {"Participación": [r[2] for r in d]}, L, horizontal=True, alto=1.3, ancho=A,
                  formato=lambda x: f"{num(x, L, 1)}%")
     ax = fig.axes[0]
     cols = [AZUL, NEGRO, NEGRO, NEGRO, tinte(AZUL_OSCURO, 0.3)]
@@ -430,7 +430,7 @@ def f22(wb):
                ("Deuda neta / EBITDA, x", lambda r: r["Deuda neta / EBITDA (x)"], 2),
                ("P/E forward, x", lambda r: r["P/E fwd (x)"], 1),
                ("EV/EBITDA forward, x", lambda r: r["EV/EBITDA fwd (x)"], 1)]
-    fig = figura(2.6, A)
+    fig = figura(1.8, A)
     for k, (tit, fn, dec) in enumerate(paneles):
         fila_, col = divmod(k, 2)
         ax = fig.add_axes([0.04 + col * 0.50, 0.70 - fila_ * 0.32, 0.43, 0.20])
