@@ -515,14 +515,14 @@ def negocio():
         "y comunidades, descubre contenido y ayuda a crecer a los negocios; casi todos sus ingresos vienen de la venta de "
         "publicidad. **Reality Labs** (RL) vende Quest, la tienda Horizon y gafas con IA. Ningún cliente representó 10% o "
         "más de los ingresos.")
-    par("**La publicidad aporta 97,5% de los ingresos.** En los últimos doce meses (LTM, 4T25-3T26) Meta ingresó USD "
+    par("**La publicidad aporta 97,5% de los ingresos LTM (97,6% en 2025).** En los últimos doce meses (LTM, 4T25-3T26) Meta ingresó USD "
         "241.606 millones, 27,5% más que el periodo previo. Otros ingresos de FoA (mensajería de negocios, pagos) pesan 1,6% "
         "y crecen 65%, y RL solo 0,9% (Figura {F:F26}). FoA generó USD 98.177 millones de resultado operacional LTM y RL "
         "perdió USD 18.797 millones, 19% de lo que gana FoA (§6.3, Figura {F:F19}). EE. UU. y Canadá concentran 44% de los "
         "ingresos y crecen 32%; Europa aporta 23%, Asia-Pacífico 19% y el resto del mundo 14% (Figura {F:F13}). Los usuarios "
         "casi no crecen: las personas activas diarias (DAP) son 3.640 millones, +3% frente a +8% un año antes; el ingreso "
         "crece por impresiones (de +19% en el 1T26 a +10% en el 3T26) y por precio por anuncio (+14%) (Figura {F:X07}).")
-    figuras(("F26", "Meta es la menos diversificada: 98% de sus ingresos de 2025 viene de publicidad"),
+    figuras(("F26", "Meta es la menos diversificada: 97,6% de sus ingresos de 2025 viene de publicidad"),
             ("F13", "EE. UU. y Canadá aportan 44% de los ingresos y crecen 32% (USD miles de MM)"),
             ("X07", "Los usuarios crecen 3%; el ingreso depende de impresiones y precio por anuncio"))
     par("**El margen depende del precio por anuncio, de la depreciación que dejará el capex y de las pérdidas de RL.** Meta "
@@ -614,10 +614,11 @@ def financiero():
         "mientras la rotación de activos cae de 0,71 a 0,50 veces y el ROA de 16,5% (2025) a 15,7%. El margen neto LTM "
         "(31,1%) incluye efectos tributarios atípicos. Meta conserva el mayor margen y ROIC del grupo, pero necesita más "
         "capital por dólar vendido (Figura {F:F22}).")
-    par("**Nuestro flujo libre queda bajo el del consenso.** Para 2027-2030 usamos el consenso; para 2031-2035, una "
-        "convergencia propia (capex a 24,15% de las ventas, depreciación a 17%; Anexo, Tabla {T:proyeccion}). El flujo "
+    par("**Nuestro flujo libre queda bajo el del consenso porque restamos la remuneración en acciones.** Para 2027-2030 "
+        "tomamos del consenso las ventas, el margen y el capex; para 2031-2035, una convergencia propia (capex a 24,15% de las ventas, depreciación a 17%; Anexo, Tabla {T:proyeccion}). El flujo "
         "libre a la firma es negativo en 2027-2028 y positivo desde 2029, y queda USD 16.000 a 30.000 millones por año bajo "
-        "el del consenso (Anexo, Figura {F:F18}).")
+        "el del consenso (Anexo, Figura {F:F18}): tratamos la remuneración en acciones como costo (§4.2), "
+        "mientras el flujo de consenso, como todo flujo operativo contable, la suma de vuelta.")
 
 
 def valuacion():
@@ -675,7 +676,7 @@ def valuacion():
     par("**El mercado queda entre nuestros dos valores; el consenso paga por Meta el múltiplo de Microsoft.** El precio "
         "queda sobre nuestro DCF y bajo el valor por múltiplos (Figura {F:F05}). Al cierre, Meta cotiza a 16,2 veces el P/E "
         "y 10,4 el EV/EBITDA forward, bajo la mediana de Google, Microsoft y Reddit (18,3 y 12,1; Figura {F:X04}), pero sobre "
-        "la de los seis pares (15,1 y 8,5): el descuento depende del grupo elegido, y con un P/E sobre 19,4 veces el objetivo "
+        "la de los seis pares de Bloomberg (Google, Amazon, Microsoft, Snap, Pinterest y Reddit: 15,1 y 8,5): el descuento depende del grupo elegido, y con un P/E sobre 19,4 veces el objetivo "
         "sería COMPRAR y bajo 13,4, VENDER. El objetivo de consenso (USD 843) equivale a 22,7 veces el BPA de 2027; como el "
         "BPA de consenso ya resta la remuneración en acciones, nuestra **conjetura** es que la diferencia es de múltiplo y no "
         "de flujo. El DCF inverso indica qué creer para justificar USD 597,60 solo con flujos, de a una variable: un capex "
@@ -688,7 +689,7 @@ def valuacion():
     par("**El supuesto decisivo es el múltiplo de los comparables.** El P/E es el driver que más mueve el precio objetivo "
         "(±20%: USD 547-765), seguido del margen operacional (±3 puntos: USD 592-720); la prima de riesgo mueve solo USD 55 "
         "(el DCF pesa 20%) (Figura {F:F27}; Anexo, Tabla {T:sensibilidad}). El set de comparables también pesa: Google y "
-        "Amazon darían USD 696 y Google y Microsoft USD 720 (Comprar); los cinco pares originales, USD 656. La Figura {F:X02} "
+        "Amazon darían USD 696 y Google y Microsoft USD 720 (Comprar); los cinco pares originales (sin Reddit) también dan USD 656, porque su mediana es el P/E de Google (18,3x). La Figura {F:X02} "
         "cruza la WACC (±1 punto) y g (2,5%-4,5%): el objetivo queda entre USD 631 y 700 y solo las dos celdas de borde "
         "punteado (WACC 9,3%) superan +15%. El mapa deja fijo el múltiplo, la variable a vigilar: la estabilidad refleja el "
         "peso de 20% del DCF, no un DCF poco sensible.")
@@ -696,10 +697,11 @@ def valuacion():
 def riesgos():
     h1("6. Riesgos de inversión")
     par("**Ningún riesgo por sí solo lleva a VENDER (USD 508), pero el principal, que el capex no rinda (R1), queda a USD 13 "
-        "del umbral.** Agrupamos los riesgos por tipo y medimos cada uno solo, como cambio del precio objetivo de USD 656 "
+        "del umbral.** Medimos cada riesgo solo, como cambio del objetivo de USD 656 "
         "(Figura {F:F12}; Anexo, Tabla {T:riesgos}): R1, R0 y R2 bajan el objetivo entre USD 107 y 135 y los otros cinco, "
         "menos de USD 35 cada uno (Figura {F:X06}); no se suman efectos. Las probabilidades de la matriz son juicio del "
-        "equipo; los riesgos sin cifra no están cuantificados.")
+        "equipo; los riesgos sin cifra no están cuantificados. **Al alza**, el P/E de Microsoft (USD 784) o un capex 20% "
+        "bajo el consenso (USD 675) acercarían el objetivo a COMPRAR (USD 687).")
     figuras(("F12", "Matriz de riesgo: probabilidad e impacto en el precio objetivo (R0-R7)"), ("X06", "R1, R0 y R2 bajan el objetivo USD 107-135; ninguno llega a VENDER (USD 508)"), ancho_cfa=Inches(2.45))
     h2("6.1 Político y regulatorio")
     par("**R7, autarquía y aranceles:** que EE. UU. se cierre y suba aranceles, con represalias, restricciones a los flujos "
@@ -726,8 +728,7 @@ def riesgos():
         "múltiplo:** 80% del objetivo depende del P/E de los comparables; −20% lo lleva a USD 547. **R4, más deuda y sin "
         "recompras** (beta 1,44, rating AA- con perspectiva negativa): USD 641. Sin cifra: tipo de cambio y tasas.")
     h2("6.5 Gobierno corporativo")
-    par("**R5, control del fundador** (60,8% del voto; prima de 0,5 puntos en la WACC): USD 645, probabilidad baja. "
-        "**Al alza:** múltiplo de Microsoft (USD 784) o capex −20% (USD 675).")
+    par("**R5, control del fundador** (60,8% del voto; prima de 0,5 puntos en la WACC): USD 645, probabilidad baja.")
 
 
 def anexos():
@@ -952,7 +953,7 @@ def tablas_equipo():
              ["Escenario alcista del DCF", "USD 706", "+18,2%", "Comprar"],
              ["Comparables: Google y Amazon", "USD 696", "+16,4%", "Comprar"],
              ["Comparables: Google y Microsoft (sin Reddit)", "USD 720", "+20,5%", "Comprar"],
-             ["Cinco pares originales", "USD 656", "+9,8%", "Mantener"],
+             ["Cinco pares originales (mediana: Google, 18,3x)", "USD 656", "+9,8%", "Mantener"],
              ["Preferentes y forward (BPA 2027 −2,7%)", "USD 641", "+7,3%", "Mantener"],
              ["P/E de comparables −20% (14,7x)", "USD 547", "−8,5%", "Mantener"],
              ["Ponderación 50/50 (o por inversa de varianza)", "USD 617", "+3,2%", "Mantener"],

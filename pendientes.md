@@ -29,7 +29,6 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [ ] Múltiplos de Trade Desk (Bloomberg): cumple 2 de 3 criterios (margen 20,3%) pero no entra sin P/E.
 - [x] Nota de arrendamientos leída (10-Q 3T26, Nota 10): el 10-Q condensado no revela el saldo de arrendamientos financieros (solo principal pagado 9M26: USD 2.769 MM); se sabrá en el 10-K 2026. Compromisos verificados: arriendos por iniciar USD 355.730 MM, no cancelables USD 454.520 MM (45.850 en 2026; 121.410 en 2027), compras contingentes de nube 14.720, caja restringida 10.800 en garantía. Pendiente: decidir si el stress de liquidez debe tratar los compromisos de 2027 por separado del capex de consenso.
 - [x] Cierre de USD 597,60 del 23-11-2026 verificado en Nasdaq. Sin capturas por decisión del equipo.
-- [ ] Revisión de narrativa (07-12) dejó dudas de coherencia: «seis pares» (§5.5) vs «cinco pares originales, USD 656» (§5.6) y si esos cinco dan justo USD 656; flujo libre propio «bajo el consenso» aunque 2027-2030 usa consenso (¿por la remuneración en acciones?); publicidad 97,5% (LTM) vs 97,6% (2025) vs 98% (pie de F26); riesgos al alza dentro de §6.5 Gobierno.
 - [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5).
 
 ## Valuación
@@ -60,6 +59,7 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [ ] Conservar solo dos versiones: al sacar la próxima versión de Valuación, borrar `secciones/valuacion/documento/anterior/` y mover la actual allí.
 
 ## Cerrados
+- [x] Meta, coherencia (07-12): seis pares = cinco originales + Reddit (mediana 15,1x); los cinco originales dan USD 656 porque su mediana es el P/E de Google (18,3x); el flujo propio queda bajo el de consenso porque resta la remuneración en acciones (Fig_18 del libro); publicidad 97,5% LTM y 97,6% 2025 (10-K), pie de F26 corregido; riesgos al alza movidos a la introducción de §6.
 - [x] Meta: precio del 23-11-2026 verificado (cierre USD 597,60); causas del G&A del 3T26 (cargo legal USD 9.890 MM) y de los impuestos del 3T25/1T26 identificadas en los 10-Q; liquidez, razón corriente, prueba ácida y vencimientos (10-Q 3T26); deuda corregida (+USD 2.747 MM), acciones 2.556 MM, provisiones legales como deuda, tasa 15,3%, valor terminal coherente; comparables por criterio explícito; C01 reformulada.
 - [x] 17-oct-26: portada con colores de Mallplaza, márgenes casi nulos, gráficos al costado en el PDF.
 - [x] 17-oct-26: TIR (firma y accionista, nominal y real) en Valuación y modelo v3.
