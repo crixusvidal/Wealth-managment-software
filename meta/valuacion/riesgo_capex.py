@@ -26,8 +26,8 @@ CONTINGENTE = 5300        # pagos contingentes del acuerdo multiestatal no provi
 VENCIMIENTOS = 2750 + 1500  # bonos 2027 y 2028 (10-Q 3T26, R54)
 EBITDA_LTM = 104300
 # Financiamiento de octubre-noviembre de 2026 (datos verificados 06-12-2026; insumos/Meta_datos_verificados_2026-12-06.md)
-PREFERENTES = 12500.0              # 250 MM de depositarias × USD 50 (424B5, 28-10-2026). La sobreasignación (hasta 1.875) NO está verificada
-PREFERENTES_NETO = 12458.375       # antes de gastos (portada del 424B5)
+PREFERENTES = 14375.0              # 287,5 MM de depositarias × USD 50: 250 MM base + 37,5 MM de sobreasignación ejercida el 29-10-2026 (424B5, Reg. 333-295425)
+PREFERENTES_NETO = 14327.375       # base 12.458,4 (portada del 424B5) + ≈1.869 de la sobreasignación
 DIV_PREFERENTE = 0.065 * PREFERENTES   # USD 812,5 MM al año; pagos trimestrales desde el 15-02-2027
 FORWARD_ACC = 46.0                 # 40 MM + 6 MM de la opción ejercida el 04-11-2026 (8-K 05-11-2026)
 FORWARD_PRECIO = 622.91875         # precio forward inicial; se ajusta a diario (OBFR menos un spread); liquida a más tardar el 19-11-2027
