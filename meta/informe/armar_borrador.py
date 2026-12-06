@@ -662,6 +662,7 @@ def valuacion():
         "unos 5 puntos sobre la WACC. Ese es el retorno que el ciclo de capex aún debe demostrar en flujo libre: si no rinde "
         "sobre la WACC (R1), la creación de valor se anula y el DCF cae USD 178.")
     figuras(("F28", "El retorno sobre el capital nuevo supera a la WACC; si el capex no rinde (R1), la creación de valor se anula"),)
+    cerrar()                                     # bloque nuevo: la Figura de múltiplos queda junto a su texto
     h2("5.4 Del valor de la empresa al precio objetivo")
     par("El valor presente de los flujos es USD 1.298.811 millones: −23.410 del 4T26, −83.809 de 2027-2030, +293.266 de "
         "2031-2035 y +1.112.764 del valor terminal. Restamos la deuda neta sin arrendamientos (USD 1.220 millones) y las "
@@ -682,17 +683,16 @@ def valuacion():
         "de flujo. El DCF inverso indica qué creer para justificar USD 597,60 solo con flujos, de a una variable: un capex "
         "23% bajo el consenso, un margen 4,4 puntos mayor, un WACC de 9,5% o un crecimiento perpetuo de 5,3% (Anexo, Tabla "
         "{T:dcf_inverso}).")
-    figuras(("X04", "Meta cotiza bajo Google y Microsoft en P/E y EV/EBITDA (x, forward)"),)
+    figuras(("X04", "Meta cotiza bajo Google y Microsoft en P/E y EV/EBITDA (x, forward)"), ancho_cfa=Inches(2.1))
     h2("5.6 Sensibilidad")
     figuras(("F27", "El P/E de los comparables y el margen mueven el precio objetivo más que cualquier otro driver (USD)"),
-            ("X02", "El objetivo queda entre USD 631 y 700 con WACC ±1 punto y g de 2,5% a 4,5% (USD)"))
+            ("X02", "El objetivo queda entre USD 631 y 700 con WACC ±1 punto y g de 2,5% a 4,5% (USD)"), ancho_cfa=Inches(2.2))
     par("**El supuesto decisivo es el múltiplo de los comparables.** El P/E es el driver que más mueve el precio objetivo "
         "(±20%: USD 547-765), seguido del margen operacional (±3 puntos: USD 592-720); la prima de riesgo mueve solo USD 55 "
         "(el DCF pesa 20%) (Figura {F:F27}; Anexo, Tabla {T:sensibilidad}). El set de comparables también pesa: Google y "
         "Amazon darían USD 696 y Google y Microsoft USD 720 (Comprar); los cinco pares originales (sin Reddit) también dan USD 656, porque su mediana es el P/E de Google (18,3x). La Figura {F:X02} "
         "cruza la WACC (±1 punto) y g (2,5%-4,5%): el objetivo queda entre USD 631 y 700 y solo las dos celdas de borde "
-        "punteado (WACC 9,3%) superan +15%. El mapa deja fijo el múltiplo, la variable a vigilar: la estabilidad refleja el "
-        "peso de 20% del DCF, no un DCF poco sensible.")
+        "punteado (WACC 9,3%) superan +15%; la estabilidad refleja el peso de 20% del DCF.")
 
 def riesgos():
     h1("6. Riesgos de inversión")
