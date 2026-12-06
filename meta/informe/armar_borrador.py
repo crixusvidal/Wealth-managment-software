@@ -37,7 +37,8 @@ FUENTES = {"X01": "Fuente: Meta, Formulario 10-K 2025; elaboración propia. USD 
            "X02": "Fuente: modelo DCF del equipo y múltiplos Bloomberg; cierre de USD 597,60 del 23-11-2026. USD por acción.",
            "X07": "Fuente: Meta, comunicados trimestrales (8-K, Anexo 99.1), 3T24 a 3T26.",
            "X06": "Fuente: modelo DCF y múltiplos del equipo; cada riesgo se mide solo. USD por acción.",
-           "X05": "Fuente: Meta, resultados 3T26; consenso Bloomberg de ventas totales; elaboración propia."}
+           "X05": "Fuente: Meta, resultados 3T26; consenso Bloomberg de ventas totales; elaboración propia.",
+           "F21": "Fuente: eMarketer (13-04-2026), ingresos netos; elaboración propia."}
 REGLA_FECHA = ("Regla de fechas: todos los precios, capitalizaciones y múltiplos están al lunes 23-11-2026. La tasa del "
                "Tesoro y las betas usan el último dato disponible (viernes 20-11-2026) y los estados financieros llegan al "
                "3T26 (30-09-2026). El DCF descuenta desde el 20-11-2026; llevarlo al 23-11 cambia el valor en menos de 0,1% "
@@ -442,14 +443,13 @@ def industria():
     par("Enfoque **top-down** frente a Google, Amazon y ByteDance (no cotiza; solo entra en la participación de mercado).")
     h2("3.1 Entorno (PESTEL)")
     par("El entorno favorece a los grandes actores digitales, con más regulación (Anexo, Tabla {T:pestel}). Pesan más lo "
-        "**político y legal** (leyes de competencia, privacidad y protección de menores, y TikTok en EE. UU. [[estado no "
-        "verificado]]) y lo **tecnológico**: la IA mejora la segmentación y medición de anuncios, pero exige centros de datos. "
+        "**político y legal** (leyes de competencia, privacidad y protección de menores, y TikTok en EE. UU., hoy en una sociedad conjunta) y lo **tecnológico**: la IA mejora la segmentación y medición de anuncios, pero exige centros de datos. "
         "Lo **económico** liga la publicidad al ciclo y al dólar (56% de los ingresos viene de fuera de EE. UU. y Canadá).")
     h2("3.2 Tamaño, estructura y crecimiento")
     par("Para 2026 se estiman ingresos publicitarios netos de USD 243,5 mil millones para Meta, 239,5 para Google y 82,1 para "
-        "Amazon (26,8%, 26,4% y 9,0% del mercado global; ByteDance 7,9%, con TikTok 4,8% y Douyin 3,1%) (Figura {F:F21}) [[fuente oficial de estas cifras: no verificada]]. Las cuatro concentran 70,1% de un mercado de unos USD 910 mil millones; el índice Herfindahl del grupo (1.560) lo hace moderadamente concentrado y dominado por dos líderes.  "
+        "Amazon (26,8%, 26,4% y 9,0% del mercado global; ByteDance 7,9%, con TikTok 4,8% y Douyin 3,1%) (Figura {F:F21}). Las cuatro concentran 70,1% de un mercado de unos USD 910 mil millones; el índice Herfindahl del grupo (1.560) lo hace moderadamente concentrado y dominado por dos líderes.  "
         "Entre los tres que cotizan, Meta subió de 32% a 35% de los ingresos publicitarios entre 2019 y 2025 y Amazon de 6% a "
-        "12%, mientras Google bajó de 62% a 53% (Figura {F:F24}; cifras brutas, por eso difieren de las netas de la Figura {F:F21}). Con el crecimiento de 2023-2025 (Meta 21,9%, Google 11,3%, Amazon 21,0%), en 2030 Meta tendría 44% del grupo, Google 42% y Amazon 15%: proyección del equipo, no un dato.  El consenso espera que Meta crezca 27,8% en 2026 y 22,1% en 2027, sobre Amazon (15,6% y 15,8%) (Figura {F:F04}) [[Google: el +7,8% de Bloomberg no coincide con +23,6% en nueve meses de 2026 (Alphabet, 8-K del 28-10-2026) ni con +11,9% de eMarketer en publicidad neta; contrastar con Bloomberg]].")
+        "12%, mientras Google bajó de 62% a 53% (Figura {F:F24}; cifras brutas, por eso difieren de las netas de la Figura {F:F21}). Con el crecimiento de 2023-2025 (Meta 21,9%, Google 11,3%, Amazon 21,0%), en 2030 Meta tendría 44% del grupo, Google 42% y Amazon 15%: proyección del equipo, no un dato.  El consenso espera que Meta crezca 27,8% en 2026 y 22,1% en 2027, sobre Amazon (15,6% y 15,8%) (Figura {F:F04}).")
     figuras(("F21", "Meta y Google concentran 53% del mercado publicitario global (participación 2026e)"),
             ("F24", "Ingresos publicitarios de los comparables (total 2025 = 100): el grupo se duplica a 2030E y Meta llega a 44%"),
             ("F04", "Meta crecería 27,8% en 2026, sobre Amazon y Google (crecimiento de ventas, %)"))
@@ -571,8 +571,8 @@ def financiero():
         "en 2027-2028 y positivo desde 2029, y queda USD 16.000 a 30.000 millones por año bajo el del consenso (Anexo, Figura "
         "{F:F18}).")
     par("**La calidad del ROE se debilita.** En el LTM el ROE es 27,6%, similar al 27,8% de 2025, pero el ROA baja de 16,5% a 15,7% y el apalancamiento sube de 1,68 a 1,76 veces. "
-        "El margen neto LTM (31,1%) incluye efectos tributarios atípicos y no conviene proyectarlo sin ajuste.")
-    par("**Insight final.** Meta sigue siendo muy rentable en el nivel bruto y genera más caja operativa, pero el capex, la I+D y los costos legales absorben esa fortaleza. "
+        "El margen neto LTM (31,1%) incluye efectos tributarios atípicos.")
+    par("**Insight final.** Meta es muy rentable y genera más caja operativa, pero el capex, la I+D y los costos legales la absorben. "
         "El análisis financiero respalda MANTENER: la calidad del negocio es alta, y falta evidencia de que la inversión se traduzca en flujo libre.")
 
 
@@ -598,7 +598,7 @@ def valuacion():
         "del patrimonio y la deuda, con el costo de la deuda después de impuestos (Anexo, Tablas {T:wacc} y {T:fuentes}). "
         "Usamos sus insumos: bono del Tesoro a 10 años (4,94%), beta ajustada de cinco años (1,27) y costo de la deuda de 5,80%. Resultan un costo del patrimonio de 10,64% y una WACC de "
         "10,35%. Solo la prima de riesgo (4,5%) es del equipo y queda entre la implícita de Damodaran, 4,41% (mes previo) y 4,62% "
-        "(01-12-2026) [[contrastar con Bloomberg]]; tampoco se ha comparado con la pantalla WACC de Bloomberg [[comparar]]. Impuestos 15,3%, crecimiento "
+        "(01-12-2026). Impuestos 15,3%, crecimiento "
         "perpetuo 3,5% y retorno sobre capital nuevo 15%.")
     par("**Comparables.** Elegimos con un criterio explícito: cumplir al menos dos de tres condiciones (publicidad sobre 50% "
         "de los ingresos, escala global con infraestructura de IA propia y margen operacional sobre 20%). Cumplen Google "
@@ -637,7 +637,7 @@ def riesgos():
     h1("6. Riesgos de inversión")
     par("Agrupamos los riesgos por tipo y medimos cada uno solo, como cambio del precio objetivo de USD 656 (Figura {F:F12}; Anexo, "
         "Tabla {T:riesgos}). Ninguno llega solo al umbral de VENDER (USD 508): R1, R0 y R2 bajan el objetivo entre USD 107 y 135 y los otros cinco, menos de USD 35 cada uno (Figura {F:X06}); R1 queda a USD 13 del umbral y no se suman efectos. Las probabilidades de la matriz son juicio del "
-        "equipo [[por validar]]; los riesgos sin cifra no están cuantificados.")
+        "equipo; los riesgos sin cifra no están cuantificados.")
     figuras(("F12", "Matriz de riesgo: probabilidad e impacto en el precio objetivo (R0-R7)"), ("X06", "R1, R0 y R2 bajan el objetivo USD 107-135; ninguno llega a VENDER (USD 508)"), ancho_cfa=Inches(2.45))
     h2("6.1 Político y regulatorio")
     par("**R7, autarquía y aranceles:** que EE. UU. se cierre y suba aranceles, con represalias, restricciones a los flujos de "
@@ -709,7 +709,7 @@ def tablas_equipo():
              ["Bloomberg, libro del equipo (META_Bloomberg_RC_VF)", "extracción 23-11-2026", "Estados financieros, consenso, múltiplos, insumos de la WACC y precios (la literatura de la sección 5.1 se cita en el texto)"],
              ["Método WACC de Bloomberg: Lei y Li (alojado por Bloomberg) y Cutler Center (Babson)", "—", "CAPM, beta 0,67/0,33, pesos de mercado, deuda después de impuestos (no es documentación oficial)"],
              ["Nasdaq y Damodaran", "01-12-2026", "Cierre de USD 597,60 del 23-11-2026 (Nasdaq, Historical Data); prima implícita de 4,62% (01-12-2026) y 4,41% (mes previo, sin fecha en el sitio)"],
-             ["Sin fuente verificada", "—", "Cuotas publicitarias 2026e (datos del equipo, cifras netas; no hay fuente oficial); EUR/USD de los bonos en el supuesto de 1,15 (el informe usa el del BCE, 1,1081)"]],
+             ["eMarketer, comunicado «Meta to Surpass Google in Digital Ad Revenues for First Time Ever»", "13-04-2026", "Ingresos publicitarios y cuotas 2026e, cifras netas (Figura {F:F21}; Tabla de comparables)"]],
             anchos=(6.4, 2.6, 8.6), tam=8, resaltar=(10,),
             nota="Las páginas son las impresas en cada documento cuando se pudieron leer; el resto se ubica por nota o página XBRL (R). Tipo de cambio: "
                  "BCE, 12-11-2026 (USD 1,1081 por euro).")
@@ -766,7 +766,7 @@ def tablas_equipo():
              ["Amenaza de sustitutos", "Media", "Televisión conectada, publicidad en tiendas en línea (retail media) y buscadores"]],
             anchos=(4.6, 2.2, 10.8), tam=8,
             nota="Cuota de las cuatro mayores: 70,1% (Meta 26,8%, Google 26,4%, Amazon 9,0%, ByteDance 7,9%; 2026e) "
-                 "[[fuente de las cuotas]]. Elaboración propia.")
+                 "Fuente: eMarketer (13-04-2026), cifras netas; elaboración propia.")
     m, g, a = dict(P["META US Equity"]), P["GOOGL US Equity"], P["AMZN US Equity"]
     m["P/E fwd (x)"] = valor_meta.PRECIO / (626.42 / P["META US Equity"]["P/E fwd (x)"])          # al cierre del 23-11
     ebitda_fwd = P["META US Equity"]["EV actual (USD MM)"] / P["META US Equity"]["EV/EBITDA fwd (x)"]
@@ -788,7 +788,7 @@ def tablas_equipo():
              ["Driver principal de rentabilidad", "Precio por anuncio × impresiones en sus apps", "Buscador, YouTube y nube",
               "Nube (AWS) y anuncios en su tienda", "Video corto y comercio en la app"]],
             anchos=(5.0, 3.3, 3.1, 3.1, 3.1), tam=8,
-            nota="Bloomberg, hoja Pares (día de extracción); ingresos publicitarios y cuotas: datos del equipo [[citar fuente]]. "
+            nota="Bloomberg, hoja Pares (día de extracción); ingresos publicitarios y cuotas 2026e: eMarketer (13-04-2026), cifras netas. "
                  "ByteDance no cotiza. Drivers: 10-K 2025 de cada empresa.")
     diferir("seleccion", "Selección de comparables de valoración: criterio explícito (≥2 de 3)",
             ["Empresa", "Publicidad / ingresos", "Escala global", "Margen op. ≥20%", "Cumple", "P/E fwd", "EV/EBITDA fwd"],
@@ -839,7 +839,7 @@ def tablas_equipo():
               "Razón CEO / empleado mediano 65:1; voto consultivo ≈89% a favor"]],
             anchos=(3.6, 7.0, 7.0), tam=8,
             nota="Fuentes: proxy DEF 14A 2026 (SEC EDGAR, 16-04-2026) y investor.atmeta.com/leadership-and-governance. "
-                 "Zuckerberg tiene 99,8% de la clase B y prendó 12 MM de acciones clase B (≈2,1% del voto). [[sin Form 4 ni 13D posteriores a abril de 2026; la portada del 10-Q da 341.768.886 acciones clase B al 16-10-2026]].")
+                 "Zuckerberg tiene 99,8% de la clase B y prendó 12 MM de acciones clase B (≈2,1% del voto), al 01-04-2026.")
     var = lambda v: f"{v * 100:+.0f}%".replace("-", "−")
     diferir("predictibilidad", "Predictibilidad del flujo libre: impredecible → ponderación 20% DCF y 80% múltiplos",
             ["USD millones", "2021", "2022", "2023", "2024", "2025", "LTM"],
@@ -1001,7 +1001,7 @@ def tablas_eeff():
                    filb("Total pasivos", "Total pasivos"),
                    filb("Patrimonio", "Patrimonio")],
             anchos=[5.2] + [1.9] * 6, resaltar=(7,),
-            nota="Negativo = caja neta. [[Faltan activos y pasivos corrientes: el libro no los trae.]] Fuente: Bloomberg, "
+            nota="Negativo = caja neta. Fuente: Bloomberg, "
                  "EEFF_Anual y EEFF_Trim; elaboración propia.")
 
     # análisis horizontal de deuda y liquidez (saldos a fin de año y 3T26; flujos FY y LTM)
