@@ -14,6 +14,7 @@ Una sola lista para todo lo que sigue abierto. Al cerrar un pendiente, pasarlo a
 
 ## Meta Platforms (ruta `meta/`)
 Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Lo pendiente está en amarillo dentro del Word.
+- [ ] 2.ª ronda de verificación (07-12, `meta/contexto_llm/prompt_verificar_pendientes.md`): sin hallar en documentos primarios, monto provisionado de Nuevo México, juez y resolución de la FTC, Form 4/13D de Zuckerberg posteriores a abril, saldo de arrendamientos al 30-09-2026, demandantes de la clase C (el 8-K no los nombra: no citar CalSTRS ni PFA) y fecha del 4,41% de Damodaran (mes previo).
 - [ ] Confirmar en el original cada cifra de `insumos/Meta_datos_verificados_2026-12-05.md` (el chat leyó tramos y resúmenes; páginas impresas no verificadas salvo proxy p. 64).
 - [x] Financiamiento oct-nov verificado en EDGAR (07-12): bonos USD 15.000 MM (5 series, 5,85-7,50%) y EUR 9.000 MM (6 series, 4,30-6,40%); EUR/USD 1,1081 (BCE 12-11). Sobreasignación de las preferentes: ejercida en su totalidad el 29-10-2026 (total USD 14.375 MM; verificación del 06-12, 424B5 Reg. 333-295425); el modelo ya la incluye (objetivo con instrumentos: USD 641, +7,3%).
 - [ ] Decidir si el puente del DCF incorpora preferentes (neutras) y forward (+USD 2) en la base; hoy son sensibilidad (objetivo USD 642, +7,4%).
