@@ -29,6 +29,7 @@ Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656,
 - [ ] Múltiplos de Trade Desk (Bloomberg): cumple 2 de 3 criterios (margen 20,3%) pero no entra sin P/E.
 - [x] Nota de arrendamientos leída (10-Q 3T26, Nota 10): el 10-Q condensado no revela el saldo de arrendamientos financieros (solo principal pagado 9M26: USD 2.769 MM); se sabrá en el 10-K 2026. Compromisos verificados: arriendos por iniciar USD 355.730 MM, no cancelables USD 454.520 MM (45.850 en 2026; 121.410 en 2027), compras contingentes de nube 14.720, caja restringida 10.800 en garantía. Pendiente: decidir si el stress de liquidez debe tratar los compromisos de 2027 por separado del capex de consenso.
 - [x] Cierre de USD 597,60 del 23-11-2026 verificado en Nasdaq. Sin capturas por decisión del equipo.
+- [ ] Revisión de narrativa (07-12) dejó dudas de coherencia: «seis pares» (§5.5) vs «cinco pares originales, USD 656» (§5.6) y si esos cinco dan justo USD 656; flujo libre propio «bajo el consenso» aunque 2027-2030 usa consenso (¿por la remuneración en acciones?); publicidad 97,5% (LTM) vs 97,6% (2025) vs 98% (pie de F26); riesgos al alza dentro de §6.5 Gobierno.
 - [ ] ¿Se acepta el formato CFA? (la pauta pide Times 12 e interlineado 1,5).
 
 ## Valuación
