@@ -345,7 +345,7 @@ def portada():
     doc.add_paragraph()
     datos = [("Asignatura", "Análisis de Inversiones II"), ("Semestre", "II - 2026"),
              ("Estudiantes", "Cristian Vidal y Mario Trebilcock"), ("Profesor", "Cristian Muñoz U."),
-             ("Ayudante", "Claudio San Martín B."), ("Fecha de entrega", "4 de diciembre de 2026")]
+             ("Ayudante", "Claudio San Martín B."), ("Fecha de entrega", "6 de diciembre de 2026")]
     t = doc.add_table(rows=len(datos), cols=2); sin_bordes(t); t.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, (a, b) in enumerate(datos):
         runs(t.cell(i, 0).paragraphs[0], f"**{a}:**"); runs(t.cell(i, 1).paragraphs[0], b)
