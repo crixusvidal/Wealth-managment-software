@@ -94,6 +94,7 @@ Las cifras vigentes con su celda de origen están en `contexto_llm/cifras_clave.
 | Texto del cuerpo de Valuación, FA, Resumen y Abstract | `valuacion/documento/texto_valuacion.js`, `analisis_financiero/documento/texto_fa.js`, `informe_final/documento/texto_resumen.js` (cifras desde `cifras.json`) | texto anterior (en el historial de git) |
 | Anexos de Valuación 15–19 y de FA 9–14 | `valuacion/documento/anexo_valuacion.js`, `analisis_financiero/documento/anexo_fa.js` | (primera versión) |
 | Industria: cuota de mercado por país (Figura 2, horizontal) | `industria/.../es_/en_ind5_market_share_paises.png` | `..._ind5b_market_share_paises_vertical.png` |
+| Informe de Meta (Word y PDF, formato CFA) | `meta/informe/vigente/Meta_Informe_CFA_VF.*` (versión final, 07-12-2026) | `meta/informe/anterior/Meta_Informe_CFA_v4.*` |
 | FA: perfil de vencimientos (Figura 18) y capex incremental (Figura 19) a ancho completo | `analisis_financiero/graficos/figuras/es_/en_FA6_vencimientos_ancha.png`, `..._FA7_capex_ancha.png` | `..._FA6_vencimientos.png`, `..._FA7_capex.png` |
 
 Eliminadas por esta regla: figuras sueltas de Riesgos (`matriz_riesgo`, `tornado_operacional`, `heatmap_sensibilidad_wacc`, `reajuste_uf`) y la grilla `sensibilidad_wacc` de Valuación (modelo VF), con `matriz_riesgo.py` y `sensibilidad_wacc.py`. `tornado_operacional.py`, `heatmap_sensibilidad_wacc.py` y `reajuste_uf.py` quedan solo como bibliotecas de cálculo de `pagina_riesgos.py`.
@@ -156,7 +157,7 @@ secciones/
     documento/texto_resumen.js  Abstract y Resumen de inversión (ES/EN) calculados desde cifras.json
     typst/                    informe.typ (diseño del PDF A4: 10 páginas de cuerpo + 10 de anexos), exportar.js (textos → JSON), armar.py (PDF final)
     typst/datos/              cuerpo_<lang>.json exportado para Typst
-meta/                         ruta INDEPENDIENTE para el informe de Meta (no usa secciones/): insumos/ (originales del equipo), modelos/ (libros + datos_10k/), valuacion/ (dcf_meta.py, valor_meta.py, riesgo_capex.py, contexto_llm.py), contexto_llm/ (cifras_clave_meta.md para un chat), graficos/ (estilo, plantillas, figuras_borrador.py, figuras_extra.py → informe/figuras/extra/), informe/ (armar_borrador.py, figuras/, vigente/ = CFA v4, anterior/ = CFA v3); ver meta/README.md
+meta/                         ruta INDEPENDIENTE para el informe de Meta (no usa secciones/): insumos/ (originales del equipo), modelos/ (libros + datos_10k/), valuacion/ (dcf_meta.py, valor_meta.py, riesgo_capex.py, contexto_llm.py), contexto_llm/ (cifras_clave_meta.md para un chat), graficos/ (estilo, plantillas, figuras_borrador.py, figuras_extra.py → informe/figuras/extra/), informe/ (armar_borrador.py, figuras/, vigente/ = CFA VF, anterior/ = CFA v4); ver meta/README.md
 ```
 
 **Entregables finales:** `informe_consolidado/vigente/Mallplaza_Informe_CFA_{ES,EN}.pdf` (para entregar; cuerpo en Typst + anexos) y `.docx` (para editar). `secciones/informe_final/` es la carpeta de trabajo que los arma.

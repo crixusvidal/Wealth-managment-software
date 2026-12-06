@@ -52,7 +52,7 @@ def main():
     w(f"Generado {date.today().isoformat()} por `meta/valuacion/contexto_llm.py` desde `meta/modelos/{MODELO}` y `meta/valuacion/valor_meta.py`. "
       "**No editar a mano**: se reemplaza completo al regenerar.\n")
     w("Si un texto contradice esta tabla, está mal el texto. Todas las cifras son USD nominales. "
-      "Informe vigente: `meta/informe/vigente/Meta_Informe_CFA_v4.docx`.\n")
+      "Informe vigente: `meta/informe/vigente/Meta_Informe_CFA_VF.docx`.\n")
     w("## Reglas para quien use este archivo (LLM)\n")
     w("- **No inventes ni cambies cifras.** Si falta un dato, dilo y marca `[verificar]`. Cita siempre documento, página y fecha (10-K 2025, 10-Q 3T26, release 3T26, proxy 2026).")
     w("- Usa solo fuentes oficiales (SEC, sitio de inversionistas, Bloomberg del equipo). Sin columnas de opinión de medios no estadounidenses.")

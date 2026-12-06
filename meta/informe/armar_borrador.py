@@ -10,7 +10,7 @@ Lo pendiente va en amarillo entre [[...]]; **texto** sale en negrita.
 Dos formatos con el mismo contenido:
   python3 armar_borrador.py           → formato de la pauta (Times 12, 1,5)          Meta_Informe_Borrador_v1.docx
   python3 armar_borrador.py --cfa     → formato CFA: texto 60% a la izquierda y
-                                        gráficos 40% a la derecha, junto a su cita   vigente/Meta_Informe_CFA_v4.docx
+                                        gráficos 40% a la derecha, junto a su cita   vigente/Meta_Informe_CFA_VF.docx
 (antes: python3 ../graficos/figuras_borrador.py)
 """
 import re
@@ -28,7 +28,7 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 AQUI = Path(__file__).resolve().parent
 FIGS = AQUI / "figuras"
 CFA = "--cfa" in sys.argv
-SALIDA = AQUI / "vigente" / ("Meta_Informe_CFA_v4.docx" if CFA else "Meta_Informe_Pauta_v4.docx")
+SALIDA = AQUI / "vigente" / ("Meta_Informe_CFA_VF.docx" if CFA else "Meta_Informe_Pauta_VF.docx")
 IZQ, DER = Cm(11.3), Cm(7.29)          # CFA: columna de texto (~60%) y de gráficos (~40%) sobre 18,59 cm útiles
 ANCHO_FIG_CFA = Inches(2.78)
 AZUL = RGBColor(0x00, 0x64, 0xE0)
@@ -323,7 +323,7 @@ def pie_pagina():
     s.different_first_page_header_footer = True
     h = s.header.paragraphs[0]
     h.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    rr = h.add_run("Meta Platforms, Inc. (META US) · Análisis fundamental · " + ("BORRADOR v4 (formato CFA)" if CFA else "BORRADOR v4"))
+    rr = h.add_run("Meta Platforms, Inc. (META US) · Análisis fundamental · " + ("Informe de inversión" if CFA else "Informe de inversión"))
     rr.font.size = Pt(9); rr.font.color.rgb = RGBColor(0x5F, 0x5F, 0x5F)
 
 

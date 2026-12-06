@@ -2,7 +2,7 @@
 
 Generado 2026-12-06 por `meta/valuacion/contexto_llm.py` desde `meta/modelos/Meta_Datos_Graficos.xlsx` y `meta/valuacion/valor_meta.py`. **No editar a mano**: se reemplaza completo al regenerar.
 
-Si un texto contradice esta tabla, está mal el texto. Todas las cifras son USD nominales. Informe vigente: `meta/informe/vigente/Meta_Informe_CFA_v4.docx`.
+Si un texto contradice esta tabla, está mal el texto. Todas las cifras son USD nominales. Informe vigente: `meta/informe/vigente/Meta_Informe_CFA_VF.docx`.
 
 ## Reglas para quien use este archivo (LLM)
 
@@ -129,9 +129,10 @@ C01 reformulada: la brecha con el consenso (USD 843 = 22,7x el BPA 2027, el P/E 
 
 ## Pendientes de Meta (de `pendientes.md`)
 
-Vigente: `meta/informe/vigente/Meta_Informe_CFA_v4` (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v3`. Lo pendiente está en amarillo dentro del Word.
+Vigente: `meta/informe/vigente/Meta_Informe_CFA_VF` (versión final, 07-12-2026) (MANTENER, objetivo USD 656, +9,8% sobre el cierre de USD 597,60 del 23-11-2026; 20% DCF / 80% P/E de Google, Microsoft y Reddit). Penúltima: `meta/informe/anterior/Meta_Informe_CFA_v4`. Lo pendiente está en amarillo dentro del Word.
+- [ ] 2.ª ronda de verificación (07-12, `meta/contexto_llm/prompt_verificar_pendientes.md`): sin hallar en documentos primarios, monto provisionado de Nuevo México, juez y resolución de la FTC, Form 4/13D de Zuckerberg posteriores a abril, saldo de arrendamientos al 30-09-2026, demandantes de la clase C (el 8-K no los nombra: no citar CalSTRS ni PFA) y fecha del 4,41% de Damodaran (mes previo).
 - [ ] Confirmar en el original cada cifra de `insumos/Meta_datos_verificados_2026-12-05.md` (el chat leyó tramos y resúmenes; páginas impresas no verificadas salvo proxy p. 64).
-- [x] Financiamiento oct-nov verificado en EDGAR (07-12): bonos USD 15.000 MM (5 series, 5,85-7,50%) y EUR 9.000 MM (6 series, 4,30-6,40%); EUR/USD 1,1081 (BCE 12-11). Falta solo saber si se ejerció la sobreasignación de las preferentes (opción de USD 1.875 MM; ningún 8-K la informa; saldrá en el 10-K 2026).
+- [x] Financiamiento oct-nov verificado en EDGAR (07-12): bonos USD 15.000 MM (5 series, 5,85-7,50%) y EUR 9.000 MM (6 series, 4,30-6,40%); EUR/USD 1,1081 (BCE 12-11). Sobreasignación de las preferentes: ejercida en su totalidad el 29-10-2026 (total USD 14.375 MM; verificación del 06-12, 424B5 Reg. 333-295425); el modelo ya la incluye (objetivo con instrumentos: USD 641, +7,3%).
 - [ ] Decidir si el puente del DCF incorpora preferentes (neutras) y forward (+USD 2) en la base; hoy son sensibilidad (objetivo USD 642, +7,4%).
 - [ ] Resultado de la audiencia del 12-11-2026 (búsqueda web 08-12: sin noticias de 2026, solo la audiencia homónima de 2024; revisar el expediente c-4365 de la FTC) (es sobre la orden de consentimiento de privacidad de la FTC de 2020, no el caso antimonopolio): buscar la resolución del tribunal (PACER/CourtListener) o el 10-K 2026. Monto provisionado por Nuevo México: el 10-Q solo dice «accrued an amount».
 - [ ] Mitigaciones: el 10-K 2025 solo declara diálogo con reguladores por DMA/GDPR (pp. 17 y 40); las demás son juicio del equipo (marcado en la Tabla 21).
